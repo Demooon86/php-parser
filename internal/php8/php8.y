@@ -161,6 +161,7 @@ import (
 %token <token> T_NAME_QUALIFIED
 %token <token> T_NAME_FULLY_QUALIFIED
 %token <token> T_READONLY
+%token <token> T_SET
 %token <token> T_ENUM
 %token <token> T_AMPERSAND_FOLLOWED_BY_VAR_OR_VARARG
 %token <token> T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG
@@ -292,8 +293,8 @@ import (
 %type <node> enum_declaration_statement enum_case_expr enum_scalar_type
 
 %type <node> member_modifier
+%type <node> set_visibility
 %type <node> foreach_variable
-
 
 %type <list> encaps_list backticks_expr
 %type <list> case_list trait_adaptation_list
@@ -1309,6 +1310,21 @@ parameter:
             { $$ = yylex.(*Parser).builder.NewParameter($1, $2, $3, $4, $5, $6, $7, $8, true) }
 ;
 
+set_visibility:
+        T_PUBLIC '(' T_SET ')'
+            {
+                $$ = yylex.(*Parser).builder.NewSetVisibility($1, $2, $3, $4)
+            }
+    |   T_PROTECTED '(' T_SET ')'
+            {
+                $$ = yylex.(*Parser).builder.NewSetVisibility($1, $2, $3, $4)
+            }
+    |   T_PRIVATE '(' T_SET ')'
+            {
+                $$ = yylex.(*Parser).builder.NewSetVisibility($1, $2, $3, $4)
+            }
+;
+
 type_expr:
         type                { $$ = $1 }
     |   '?' type            { $$ = yylex.(*Parser).builder.NewNullableType($1, $2) }
@@ -1688,7 +1704,9 @@ method_modifiers:
 
 non_empty_member_modifiers:
         member_modifier                            { $$ = []ast.Vertex{$1} }
+    |   set_visibility                             { $$ = []ast.Vertex{$1} }
     |   non_empty_member_modifiers member_modifier { $$ = append($1, $2) }
+    |   non_empty_member_modifiers set_visibility  { $$ = append($1, $2) }
 ;
 
 member_modifier:

@@ -1337,22 +1337,37 @@ func (b *Builder) NewPropertyList(
 	Type ast.Vertex,
 	PropsList ast.Vertex,
 	SemiColonTkn *token.Token,
-) *ast.StmtPropertyList {
+) *StmtPropertyList {
 	props, sepTkns := b.SeparatedListItems(PropsList)
 
-	var pos *position2.Position
+	var regularModifiers []ast.Vertex
+	var setVisibility *SetVisibility
 
+	for _, mod := range Modifiers {
+		if sv, ok := mod.(*SetVisibility); ok {
+			if setVisibility != nil {
+				b.Parser.Error("Multiple set visibility modifiers are not allowed")
+				continue
+			}
+			setVisibility = sv
+		} else {
+			regularModifiers = append(regularModifiers, mod)
+		}
+	}
+
+	var pos *position2.Position
 	if AttrGroups != nil {
 		pos = b.Pos.NewNodeListTokenPosition(AttrGroups, SemiColonTkn)
 	} else {
-		pos = b.Pos.NewNodeListTokenPosition(Modifiers, SemiColonTkn)
+		pos = b.Pos.NewNodeListTokenPosition(regularModifiers, SemiColonTkn)
 	}
 
-	return &ast.StmtPropertyList{
+	return &StmtPropertyList{
 		Position:      pos,
 		AttrGroups:    AttrGroups,
-		Modifiers:     Modifiers,
+		Modifiers:     regularModifiers,
 		Type:          Type,
+		SetVisibility: setVisibility,
 		Props:         props,
 		SeparatorTkns: sepTkns,
 		SemiColonTkn:  SemiColonTkn,
@@ -1627,4 +1642,19 @@ func (b *Builder) NewArgumentList(
 		SeparatorTkns:       sepTkns,
 		CloseParenthesisTkn: CloseParenthesisTkn,
 	}
+}
+
+func (b *Builder) NewSetVisibility(
+	Modifier *token.Token,
+	OpenParenthesisTkn *token.Token,
+	SetTkn *token.Token,
+	CloseParenthesisTkn *token.Token,
+) *SetVisibility {
+	return &SetVisibility{
+		Position:            b.Pos.NewTokensPosition(OpenParenthesisTkn, CloseParenthesisTkn),
+		Modifier:            b.NewIdentifier(Modifier).(*ast.Identifier),
+		OpenParenthesisTkn:  OpenParenthesisTkn,
+		SetTkn:              SetTkn,
+		CloseParenthesisTkn: CloseParenthesisTkn,
+	} // todo: cannot use yylex.(*Parser).builder.NewSetVisibility(yyDollar[1].token, yyDollar[2].token, yyDollar[3].token, yyDollar[4].token) (value of type *SetVisibility) as []ast.Vertex value in assignment
 }

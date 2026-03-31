@@ -140,3 +140,38 @@ func (n *TraitMethodRef) GetPosition() *position.Position {
 func (n *TraitMethodRef) GetType() ast.Type {
 	return ast.TypeNone
 }
+
+type SetVisibility struct {
+	Position            *position.Position
+	Modifier            *ast.Identifier
+	OpenParenthesisTkn  *token.Token
+	SetTkn              *token.Token
+	CloseParenthesisTkn *token.Token
+}
+
+func (s *SetVisibility) Accept(v ast.Visitor) {
+	// do nothing
+}
+
+func (s *SetVisibility) GetPosition() *position.Position {
+	return s.Position
+}
+
+func (s *SetVisibility) GetType() ast.Type {
+	return ast.TypeNone
+}
+
+type StmtPropertyList struct {
+	Position      *position.Position
+	AttrGroups    []ast.Vertex
+	Modifiers     []ast.Vertex
+	Type          ast.Vertex
+	SetVisibility *SetVisibility
+	Props         []ast.Vertex
+	SeparatorTkns []*token.Token
+	SemiColonTkn  *token.Token
+}
+
+func (s *StmtPropertyList) Accept(v ast.Visitor) {
+	// do nothing
+}

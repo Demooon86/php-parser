@@ -1,6 +1,5 @@
+// line internal/php8/scanner.rl:1
 // ragel_subtype=go
-//
-// line scanner.rl:1
 package php8
 
 import (
@@ -11,7 +10,7 @@ import (
 	"github.com/Demooon86/php-parser/pkg/token"
 )
 
-// line scanner.go:16
+// line internal/php8/scanner.go:14
 const lexer_start int = 138
 const lexer_first_final int = 138
 const lexer_error int = 0
@@ -19,25 +18,25 @@ const lexer_error int = 0
 const lexer_en_main int = 138
 const lexer_en_html int = 141
 const lexer_en_php int = 148
-const lexer_en_property int = 518
-const lexer_en_nowdoc int = 525
-const lexer_en_heredoc int = 529
-const lexer_en_backqote int = 536
-const lexer_en_template_string int = 542
-const lexer_en_heredoc_end int = 548
-const lexer_en_string_var int = 550
-const lexer_en_string_var_index int = 556
-const lexer_en_string_var_name int = 567
-const lexer_en_halt_compiller_open_parenthesis int = 569
-const lexer_en_halt_compiller_close_parenthesis int = 573
-const lexer_en_halt_compiller_close_semicolon int = 577
-const lexer_en_halt_compiller_end int = 581
+const lexer_en_property int = 519
+const lexer_en_nowdoc int = 526
+const lexer_en_heredoc int = 530
+const lexer_en_backqote int = 537
+const lexer_en_template_string int = 543
+const lexer_en_heredoc_end int = 549
+const lexer_en_string_var int = 551
+const lexer_en_string_var_index int = 557
+const lexer_en_string_var_name int = 568
+const lexer_en_halt_compiller_open_parenthesis int = 570
+const lexer_en_halt_compiller_close_parenthesis int = 574
+const lexer_en_halt_compiller_close_semicolon int = 578
+const lexer_en_halt_compiller_end int = 582
 
-// line scanner.rl:18
+// line internal/php8/scanner.rl:18
 
 func initLexer(lex *Lexer) {
 
-	// line scanner.go:44
+	// line internal/php8/scanner.go:40
 	{
 		lex.cs = lexer_start
 		lex.top = 0
@@ -46,7 +45,7 @@ func initLexer(lex *Lexer) {
 		lex.act = 0
 	}
 
-	// line scanner.rl:22
+	// line internal/php8/scanner.rl:22
 }
 
 func (lex *Lexer) Lex() *token.Token {
@@ -60,7 +59,7 @@ func (lex *Lexer) Lex() *token.Token {
 
 	_, _ = lblStart, lblEnd
 
-	// line scanner.go:68
+	// line internal/php8/scanner.go:62
 	{
 		var _widec int16
 		if (lex.p) == (lex.pe) {
@@ -916,6 +915,8 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st447
 		case 448:
 			goto st448
+		case 449:
+			goto st449
 		case 113:
 			goto st113
 		case 114:
@@ -928,14 +929,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st117
 		case 118:
 			goto st118
-		case 449:
-			goto st449
 		case 450:
 			goto st450
-		case 119:
-			goto st119
 		case 451:
 			goto st451
+		case 119:
+			goto st119
 		case 452:
 			goto st452
 		case 453:
@@ -1074,24 +1073,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st519
 		case 520:
 			goto st520
-		case 120:
-			goto st120
 		case 521:
 			goto st521
+		case 120:
+			goto st120
 		case 522:
 			goto st522
 		case 523:
 			goto st523
-		case 121:
-			goto st121
 		case 524:
 			goto st524
+		case 121:
+			goto st121
 		case 525:
 			goto st525
-		case 0:
-			goto st0
 		case 526:
 			goto st526
+		case 0:
+			goto st0
 		case 527:
 			goto st527
 		case 528:
@@ -1100,10 +1099,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st529
 		case 530:
 			goto st530
-		case 122:
-			goto st122
 		case 531:
 			goto st531
+		case 122:
+			goto st122
 		case 532:
 			goto st532
 		case 533:
@@ -1114,12 +1113,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st535
 		case 536:
 			goto st536
+		case 537:
+			goto st537
 		case 123:
 			goto st123
 		case 124:
 			goto st124
-		case 537:
-			goto st537
 		case 538:
 			goto st538
 		case 539:
@@ -1130,12 +1129,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st541
 		case 542:
 			goto st542
+		case 543:
+			goto st543
 		case 125:
 			goto st125
 		case 126:
 			goto st126
-		case 543:
-			goto st543
 		case 544:
 			goto st544
 		case 545:
@@ -1156,16 +1155,16 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st552
 		case 553:
 			goto st553
-		case 127:
-			goto st127
 		case 554:
 			goto st554
+		case 127:
+			goto st127
+		case 555:
+			goto st555
 		case 128:
 			goto st128
 		case 129:
 			goto st129
-		case 555:
-			goto st555
 		case 556:
 			goto st556
 		case 557:
@@ -1180,58 +1179,58 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st561
 		case 562:
 			goto st562
+		case 563:
+			goto st563
 		case 130:
 			goto st130
 		case 131:
 			goto st131
-		case 563:
-			goto st563
-		case 132:
-			goto st132
 		case 564:
 			goto st564
-		case 133:
-			goto st133
+		case 132:
+			goto st132
 		case 565:
 			goto st565
+		case 133:
+			goto st133
 		case 566:
 			goto st566
 		case 567:
 			goto st567
 		case 568:
 			goto st568
-		case 134:
-			goto st134
 		case 569:
 			goto st569
+		case 134:
+			goto st134
 		case 570:
 			goto st570
 		case 571:
 			goto st571
-		case 135:
-			goto st135
 		case 572:
 			goto st572
+		case 135:
+			goto st135
 		case 573:
 			goto st573
 		case 574:
 			goto st574
 		case 575:
 			goto st575
-		case 136:
-			goto st136
 		case 576:
 			goto st576
+		case 136:
+			goto st136
 		case 577:
 			goto st577
 		case 578:
 			goto st578
 		case 579:
 			goto st579
-		case 137:
-			goto st137
 		case 580:
 			goto st580
+		case 137:
+			goto st137
 		case 581:
 			goto st581
 		case 582:
@@ -1240,6 +1239,8 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st583
 		case 584:
 			goto st584
+		case 585:
+			goto st585
 		}
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
@@ -2093,6 +2094,8 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_447
 		case 448:
 			goto st_case_448
+		case 449:
+			goto st_case_449
 		case 113:
 			goto st_case_113
 		case 114:
@@ -2105,14 +2108,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_117
 		case 118:
 			goto st_case_118
-		case 449:
-			goto st_case_449
 		case 450:
 			goto st_case_450
-		case 119:
-			goto st_case_119
 		case 451:
 			goto st_case_451
+		case 119:
+			goto st_case_119
 		case 452:
 			goto st_case_452
 		case 453:
@@ -2251,24 +2252,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_519
 		case 520:
 			goto st_case_520
-		case 120:
-			goto st_case_120
 		case 521:
 			goto st_case_521
+		case 120:
+			goto st_case_120
 		case 522:
 			goto st_case_522
 		case 523:
 			goto st_case_523
-		case 121:
-			goto st_case_121
 		case 524:
 			goto st_case_524
+		case 121:
+			goto st_case_121
 		case 525:
 			goto st_case_525
-		case 0:
-			goto st_case_0
 		case 526:
 			goto st_case_526
+		case 0:
+			goto st_case_0
 		case 527:
 			goto st_case_527
 		case 528:
@@ -2277,10 +2278,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_529
 		case 530:
 			goto st_case_530
-		case 122:
-			goto st_case_122
 		case 531:
 			goto st_case_531
+		case 122:
+			goto st_case_122
 		case 532:
 			goto st_case_532
 		case 533:
@@ -2291,12 +2292,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_535
 		case 536:
 			goto st_case_536
+		case 537:
+			goto st_case_537
 		case 123:
 			goto st_case_123
 		case 124:
 			goto st_case_124
-		case 537:
-			goto st_case_537
 		case 538:
 			goto st_case_538
 		case 539:
@@ -2307,12 +2308,12 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_541
 		case 542:
 			goto st_case_542
+		case 543:
+			goto st_case_543
 		case 125:
 			goto st_case_125
 		case 126:
 			goto st_case_126
-		case 543:
-			goto st_case_543
 		case 544:
 			goto st_case_544
 		case 545:
@@ -2333,16 +2334,16 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_552
 		case 553:
 			goto st_case_553
-		case 127:
-			goto st_case_127
 		case 554:
 			goto st_case_554
+		case 127:
+			goto st_case_127
+		case 555:
+			goto st_case_555
 		case 128:
 			goto st_case_128
 		case 129:
 			goto st_case_129
-		case 555:
-			goto st_case_555
 		case 556:
 			goto st_case_556
 		case 557:
@@ -2357,58 +2358,58 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_561
 		case 562:
 			goto st_case_562
+		case 563:
+			goto st_case_563
 		case 130:
 			goto st_case_130
 		case 131:
 			goto st_case_131
-		case 563:
-			goto st_case_563
-		case 132:
-			goto st_case_132
 		case 564:
 			goto st_case_564
-		case 133:
-			goto st_case_133
+		case 132:
+			goto st_case_132
 		case 565:
 			goto st_case_565
+		case 133:
+			goto st_case_133
 		case 566:
 			goto st_case_566
 		case 567:
 			goto st_case_567
 		case 568:
 			goto st_case_568
-		case 134:
-			goto st_case_134
 		case 569:
 			goto st_case_569
+		case 134:
+			goto st_case_134
 		case 570:
 			goto st_case_570
 		case 571:
 			goto st_case_571
-		case 135:
-			goto st_case_135
 		case 572:
 			goto st_case_572
+		case 135:
+			goto st_case_135
 		case 573:
 			goto st_case_573
 		case 574:
 			goto st_case_574
 		case 575:
 			goto st_case_575
-		case 136:
-			goto st_case_136
 		case 576:
 			goto st_case_576
+		case 136:
+			goto st_case_136
 		case 577:
 			goto st_case_577
 		case 578:
 			goto st_case_578
 		case 579:
 			goto st_case_579
-		case 137:
-			goto st_case_137
 		case 580:
 			goto st_case_580
+		case 137:
+			goto st_case_137
 		case 581:
 			goto st_case_581
 		case 582:
@@ -2417,11 +2418,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto st_case_583
 		case 584:
 			goto st_case_584
+		case 585:
+			goto st_case_585
 		}
 		goto st_out
 	tr0:
 		lex.cs = 138
-		// line scanner.rl:132
+		// line internal/php8/scanner.rl:132
 		(lex.p) = (lex.te) - 1
 		{
 			lex.cs = 141
@@ -2430,7 +2433,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr206:
 		lex.cs = 138
-		// line scanner.rl:132
+		// line internal/php8/scanner.rl:132
 		lex.te = (lex.p) + 1
 		{
 			lex.cs = 141
@@ -2439,7 +2442,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr208:
 		lex.cs = 138
-		// line scanner.rl:132
+		// line internal/php8/scanner.rl:132
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2448,9 +2451,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr209:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:129
+		// line internal/php8/scanner.rl:129
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2468,7 +2471,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:2476
+		// line internal/php8/scanner.go:2474
 		if lex.data[(lex.p)] == 35 {
 			goto tr207
 		}
@@ -2483,13 +2486,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof139
 		}
 	st_case_139:
-		// line scanner.go:2491
+		// line internal/php8/scanner.go:2489
 		if lex.data[(lex.p)] == 33 {
 			goto st1
 		}
 		goto tr208
 	tr3:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2505,7 +2508,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof1
 		}
 	st_case_1:
-		// line scanner.go:2513
+		// line internal/php8/scanner.go:2511
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr2
@@ -2514,7 +2517,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st1
 	tr2:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2530,11 +2533,11 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof140
 		}
 	st_case_140:
-		// line scanner.go:2538
+		// line internal/php8/scanner.go:2536
 		goto tr209
 	tr4:
 		lex.cs = 141
-		// line scanner.rl:145
+		// line internal/php8/scanner.rl:145
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_OPEN_TAG, lex.ts, lex.te)
@@ -2543,7 +2546,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr7:
 		lex.cs = 141
-		// line scanner.rl:149
+		// line internal/php8/scanner.rl:149
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(lex.te - lex.ts - 5)
@@ -2552,7 +2555,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr214:
-		// line scanner.rl:139
+		// line internal/php8/scanner.rl:139
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2567,9 +2570,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st141
 	tr216:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:139
+		// line internal/php8/scanner.rl:139
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2585,7 +2588,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st141
 	tr222:
 		lex.cs = 141
-		// line scanner.rl:145
+		// line internal/php8/scanner.rl:145
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2595,7 +2598,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr223:
 		lex.cs = 141
-		// line scanner.rl:154
+		// line internal/php8/scanner.rl:154
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -2609,9 +2612,9 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr225:
 		lex.cs = 141
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:149
+		// line internal/php8/scanner.rl:149
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -2631,7 +2634,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:2628
+		// line internal/php8/scanner.go:2626
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr211
@@ -2642,7 +2645,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st142
 	tr212:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2654,13 +2657,13 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st142
 	tr217:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st142
 	tr219:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2676,7 +2679,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof142
 		}
 	st_case_142:
-		// line scanner.go:2673
+		// line internal/php8/scanner.go:2671
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr211
@@ -2687,7 +2690,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st142
 	tr211:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2699,9 +2702,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st143
 	tr218:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2717,7 +2720,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof143
 		}
 	st_case_143:
-		// line scanner.go:2714
+		// line internal/php8/scanner.go:2712
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr218
@@ -2728,7 +2731,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr217
 	tr220:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st144
 	st144:
@@ -2736,7 +2739,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof144
 		}
 	st_case_144:
-		// line scanner.go:2733
+		// line internal/php8/scanner.go:2731
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr211
@@ -2774,7 +2777,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof146
 		}
 	st_case_146:
-		// line scanner.go:2771
+		// line internal/php8/scanner.go:2769
 		switch lex.data[(lex.p)] {
 		case 61:
 			goto tr223
@@ -2825,7 +2828,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr4
 	tr8:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2841,10 +2844,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof147
 		}
 	st_case_147:
-		// line scanner.go:2838
+		// line internal/php8/scanner.go:2836
 		goto tr225
 	tr9:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -2860,13 +2863,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof5
 		}
 	st_case_5:
-		// line scanner.go:2857
+		// line internal/php8/scanner.go:2855
 		if lex.data[(lex.p)] == 10 {
 			goto tr8
 		}
 		goto tr4
 	tr10:
-		// line scanner.rl:163
+		// line internal/php8/scanner.rl:163
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
@@ -3497,7 +3500,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_STATIC
+				tok = token.T_SET
 				{
 					(lex.p)++
 					goto _out
@@ -3507,7 +3510,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_SWITCH
+				tok = token.T_STATIC
 				{
 					(lex.p)++
 					goto _out
@@ -3517,7 +3520,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_MATCH
+				tok = token.T_SWITCH
 				{
 					(lex.p)++
 					goto _out
@@ -3527,7 +3530,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_THROW
+				tok = token.T_MATCH
 				{
 					(lex.p)++
 					goto _out
@@ -3537,7 +3540,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_TRAIT
+				tok = token.T_THROW
 				{
 					(lex.p)++
 					goto _out
@@ -3547,7 +3550,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_TRY
+				tok = token.T_TRAIT
 				{
 					(lex.p)++
 					goto _out
@@ -3557,7 +3560,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_UNSET
+				tok = token.T_TRY
 				{
 					(lex.p)++
 					goto _out
@@ -3567,7 +3570,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_USE
+				tok = token.T_UNSET
 				{
 					(lex.p)++
 					goto _out
@@ -3577,7 +3580,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_VAR
+				tok = token.T_USE
 				{
 					(lex.p)++
 					goto _out
@@ -3587,17 +3590,17 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_WHILE
+				tok = token.T_VAR
 				{
 					(lex.p)++
 					goto _out
 				}
 			}
-		case 81:
+		case 80:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_YIELD
+				tok = token.T_WHILE
 				{
 					(lex.p)++
 					goto _out
@@ -3607,7 +3610,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_INCLUDE
+				tok = token.T_YIELD
 				{
 					(lex.p)++
 					goto _out
@@ -3617,7 +3620,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_INCLUDE_ONCE
+				tok = token.T_INCLUDE
 				{
 					(lex.p)++
 					goto _out
@@ -3627,7 +3630,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_REQUIRE
+				tok = token.T_INCLUDE_ONCE
 				{
 					(lex.p)++
 					goto _out
@@ -3637,7 +3640,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_REQUIRE_ONCE
+				tok = token.T_REQUIRE
 				{
 					(lex.p)++
 					goto _out
@@ -3647,7 +3650,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_CLASS_C
+				tok = token.T_REQUIRE_ONCE
 				{
 					(lex.p)++
 					goto _out
@@ -3657,7 +3660,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_DIR
+				tok = token.T_CLASS_C
 				{
 					(lex.p)++
 					goto _out
@@ -3667,7 +3670,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_FILE
+				tok = token.T_DIR
 				{
 					(lex.p)++
 					goto _out
@@ -3677,7 +3680,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_FUNC_C
+				tok = token.T_FILE
 				{
 					(lex.p)++
 					goto _out
@@ -3687,7 +3690,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_LINE
+				tok = token.T_FUNC_C
 				{
 					(lex.p)++
 					goto _out
@@ -3697,7 +3700,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_NS_C
+				tok = token.T_LINE
 				{
 					(lex.p)++
 					goto _out
@@ -3707,7 +3710,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_METHOD_C
+				tok = token.T_NS_C
 				{
 					(lex.p)++
 					goto _out
@@ -3717,7 +3720,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_TRAIT_C
+				tok = token.T_METHOD_C
 				{
 					(lex.p)++
 					goto _out
@@ -3727,8 +3730,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_HALT_COMPILER
-				lex.cs = 569
+				tok = token.T_TRAIT_C
 				{
 					(lex.p)++
 					goto _out
@@ -3738,7 +3740,8 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_NEW
+				tok = token.T_HALT_COMPILER
+				lex.cs = 570
 				{
 					(lex.p)++
 					goto _out
@@ -3748,7 +3751,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_LOGICAL_AND
+				tok = token.T_NEW
 				{
 					(lex.p)++
 					goto _out
@@ -3758,7 +3761,7 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
-				tok = token.T_LOGICAL_OR
+				tok = token.T_LOGICAL_AND
 				{
 					(lex.p)++
 					goto _out
@@ -3768,13 +3771,23 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
+				tok = token.T_LOGICAL_OR
+				{
+					(lex.p)++
+					goto _out
+				}
+			}
+		case 99:
+			{
+				(lex.p) = (lex.te) - 1
+				lex.setTokenPosition(tkn)
 				tok = token.T_LOGICAL_XOR
 				{
 					(lex.p)++
 					goto _out
 				}
 			}
-		case 126:
+		case 127:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
@@ -3784,7 +3797,7 @@ func (lex *Lexer) Lex() *token.Token {
 					goto _out
 				}
 			}
-		case 151:
+		case 152:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
@@ -3794,12 +3807,12 @@ func (lex *Lexer) Lex() *token.Token {
 					goto _out
 				}
 			}
-		case 157:
+		case 158:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
 				tok = token.ID(int('"'))
-				lex.cs = 542
+				lex.cs = 543
 				{
 					(lex.p)++
 					goto _out
@@ -3809,7 +3822,7 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto _again
 	tr15:
-		// line scanner.rl:388
+		// line internal/php8/scanner.rl:389
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3822,7 +3835,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr19:
-		// line scanner.rl:376
+		// line internal/php8/scanner.rl:377
 		(lex.p) = (lex.te) - 1
 		{
 			lex.ungetWhile('&')
@@ -3836,9 +3849,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr20:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:376
+		// line internal/php8/scanner.rl:377
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetWhile('&')
@@ -3852,9 +3865,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr24:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:374
+		// line internal/php8/scanner.rl:375
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetWhile('&')
@@ -3868,7 +3881,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr26:
-		// line scanner.rl:375
+		// line internal/php8/scanner.rl:376
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetWhile('&')
@@ -3882,7 +3895,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr27:
-		// line scanner.rl:411
+		// line internal/php8/scanner.rl:412
 		(lex.p) = (lex.te) - 1
 		{
 			c := lex.data[lex.p]
@@ -3890,7 +3903,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr31:
-		// line scanner.rl:368
+		// line internal/php8/scanner.rl:369
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3903,7 +3916,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr46:
-		// line scanner.rl:331
+		// line internal/php8/scanner.rl:332
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3916,7 +3929,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr53:
-		// line scanner.rl:337
+		// line internal/php8/scanner.rl:338
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3929,7 +3942,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr57:
-		// line scanner.rl:332
+		// line internal/php8/scanner.rl:333
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3942,7 +3955,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr65:
-		// line scanner.rl:334
+		// line internal/php8/scanner.rl:335
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3955,7 +3968,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr72:
-		// line scanner.rl:335
+		// line internal/php8/scanner.rl:336
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3968,7 +3981,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr81:
-		// line scanner.rl:336
+		// line internal/php8/scanner.rl:337
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -3981,7 +3994,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr85:
-		// line scanner.rl:333
+		// line internal/php8/scanner.rl:334
 		lex.te = (lex.p) + 1
 		{
 			lex.error(fmt.Sprintf("The (real) cast has been removed, use (float) instead"))
@@ -3993,7 +4006,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr94:
-		// line scanner.rl:338
+		// line internal/php8/scanner.rl:339
 		lex.te = (lex.p) + 1
 		{
 			lex.error(fmt.Sprintf("The (unset) cast is no longer supported"))
@@ -4005,7 +4018,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr95:
-		// line scanner.rl:379
+		// line internal/php8/scanner.rl:380
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4018,7 +4031,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr98:
-		// line scanner.rl:167
+		// line internal/php8/scanner.rl:167
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4031,7 +4044,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr108:
-		// line scanner.rl:355
+		// line internal/php8/scanner.rl:356
 		lex.te = (lex.p) + 1
 		{
 			isDocComment := false
@@ -4047,7 +4060,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr109:
-		// line scanner.rl:178
+		// line internal/php8/scanner.rl:178
 		(lex.p) = (lex.te) - 1
 		{
 			base := 10
@@ -4079,7 +4092,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr123:
 		lex.cs = 148
-		// line scanner.rl:165
+		// line internal/php8/scanner.rl:165
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4093,12 +4106,12 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr139:
 		lex.cs = 148
-		// line scanner.rl:386
+		// line internal/php8/scanner.rl:387
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_NULLSAFE_OBJECT_OPERATOR
-			lex.cs = 518
+			lex.cs = 519
 			{
 				(lex.p)++
 				goto _out
@@ -4107,7 +4120,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr140:
 		lex.cs = 148
-		// line scanner.rl:164
+		// line internal/php8/scanner.rl:164
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4120,7 +4133,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr143:
-		// line scanner.rl:383
+		// line internal/php8/scanner.rl:384
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4133,7 +4146,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr146:
-		// line scanner.rl:243
+		// line internal/php8/scanner.rl:243
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPrefixPosition(tkn, 4)
@@ -4147,7 +4160,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr149:
-		// line scanner.rl:243
+		// line internal/php8/scanner.rl:243
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPrefixPosition(tkn, 4)
@@ -4161,7 +4174,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr154:
-		// line scanner.rl:244
+		// line internal/php8/scanner.rl:244
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPrefixPosition(tkn, 4)
@@ -4175,7 +4188,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr162:
-		// line scanner.rl:281
+		// line internal/php8/scanner.rl:282
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4188,7 +4201,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr173:
-		// line scanner.rl:280
+		// line internal/php8/scanner.rl:281
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4201,7 +4214,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr174:
-		// line scanner.rl:216
+		// line internal/php8/scanner.rl:216
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4214,7 +4227,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr226:
-		// line scanner.rl:411
+		// line internal/php8/scanner.rl:412
 		lex.te = (lex.p) + 1
 		{
 			c := lex.data[lex.p]
@@ -4222,7 +4235,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr237:
-		// line scanner.rl:368
+		// line internal/php8/scanner.rl:369
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4236,12 +4249,12 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr275:
 		lex.cs = 148
-		// line scanner.rl:408
+		// line internal/php8/scanner.rl:409
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int('`'))
-			lex.cs = 536
+			lex.cs = 537
 			{
 				(lex.p)++
 				goto _out
@@ -4249,7 +4262,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr276:
-		// line scanner.rl:380
+		// line internal/php8/scanner.rl:381
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4259,7 +4272,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr278:
-		// line scanner.rl:381
+		// line internal/php8/scanner.rl:382
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4269,7 +4282,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr279:
-		// line scanner.rl:163
+		// line internal/php8/scanner.rl:163
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4277,9 +4290,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr281:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:163
+		// line internal/php8/scanner.rl:163
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4287,7 +4300,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr285:
-		// line scanner.rl:411
+		// line internal/php8/scanner.rl:412
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4296,7 +4309,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr286:
-		// line scanner.rl:368
+		// line internal/php8/scanner.rl:369
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4310,7 +4323,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr288:
-		// line scanner.rl:317
+		// line internal/php8/scanner.rl:318
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4324,7 +4337,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr289:
-		// line scanner.rl:318
+		// line internal/php8/scanner.rl:319
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4338,13 +4351,13 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr290:
 		lex.cs = 148
-		// line scanner.rl:409
+		// line internal/php8/scanner.rl:410
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int('"'))
-			lex.cs = 542
+			lex.cs = 543
 			{
 				(lex.p)++
 				goto _out
@@ -4352,7 +4365,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr291:
-		// line scanner.rl:351
+		// line internal/php8/scanner.rl:352
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4360,7 +4373,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr293:
-		// line scanner.rl:299
+		// line internal/php8/scanner.rl:300
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4373,7 +4386,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr296:
-		// line scanner.rl:346
+		// line internal/php8/scanner.rl:347
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4382,9 +4395,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr299:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:346
+		// line internal/php8/scanner.rl:347
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4393,9 +4406,9 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr303:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:341
+		// line internal/php8/scanner.rl:342
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4404,7 +4417,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr304:
-		// line scanner.rl:341
+		// line internal/php8/scanner.rl:342
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4413,7 +4426,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr306:
-		// line scanner.rl:382
+		// line internal/php8/scanner.rl:383
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4427,7 +4440,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr307:
-		// line scanner.rl:312
+		// line internal/php8/scanner.rl:313
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4440,7 +4453,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr308:
-		// line scanner.rl:376
+		// line internal/php8/scanner.rl:377
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetWhile('&')
@@ -4454,7 +4467,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr312:
-		// line scanner.rl:374
+		// line internal/php8/scanner.rl:375
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetWhile('&')
@@ -4468,7 +4481,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr313:
-		// line scanner.rl:301
+		// line internal/php8/scanner.rl:302
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4481,7 +4494,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr315:
-		// line scanner.rl:303
+		// line internal/php8/scanner.rl:304
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4494,7 +4507,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr316:
-		// line scanner.rl:376
+		// line internal/php8/scanner.rl:377
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4509,7 +4522,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr320:
-		// line scanner.rl:306
+		// line internal/php8/scanner.rl:307
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4522,7 +4535,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr321:
-		// line scanner.rl:325
+		// line internal/php8/scanner.rl:326
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4536,7 +4549,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr322:
-		// line scanner.rl:307
+		// line internal/php8/scanner.rl:308
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4549,7 +4562,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr323:
-		// line scanner.rl:314
+		// line internal/php8/scanner.rl:315
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4562,7 +4575,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr324:
-		// line scanner.rl:309
+		// line internal/php8/scanner.rl:310
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4575,7 +4588,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr325:
-		// line scanner.rl:313
+		// line internal/php8/scanner.rl:314
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4588,7 +4601,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr326:
-		// line scanner.rl:310
+		// line internal/php8/scanner.rl:311
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4602,12 +4615,12 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr327:
 		lex.cs = 148
-		// line scanner.rl:385
+		// line internal/php8/scanner.rl:386
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_OBJECT_OPERATOR
-			lex.cs = 518
+			lex.cs = 519
 			{
 				(lex.p)++
 				goto _out
@@ -4615,7 +4628,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr329:
-		// line scanner.rl:305
+		// line internal/php8/scanner.rl:306
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4628,7 +4641,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr330:
-		// line scanner.rl:167
+		// line internal/php8/scanner.rl:167
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4642,7 +4655,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr333:
-		// line scanner.rl:308
+		// line internal/php8/scanner.rl:309
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4655,7 +4668,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr334:
-		// line scanner.rl:178
+		// line internal/php8/scanner.rl:178
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4687,7 +4700,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr340:
-		// line scanner.rl:168
+		// line internal/php8/scanner.rl:168
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4714,7 +4727,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr341:
-		// line scanner.rl:203
+		// line internal/php8/scanner.rl:203
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4741,7 +4754,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr342:
-		// line scanner.rl:193
+		// line internal/php8/scanner.rl:193
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4768,7 +4781,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr343:
-		// line scanner.rl:300
+		// line internal/php8/scanner.rl:301
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4782,7 +4795,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr344:
 		lex.cs = 148
-		// line scanner.rl:165
+		// line internal/php8/scanner.rl:165
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4797,9 +4810,9 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr346:
 		lex.cs = 148
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:165
+		// line internal/php8/scanner.rl:165
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4813,7 +4826,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr349:
-		// line scanner.rl:317
+		// line internal/php8/scanner.rl:318
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4826,7 +4839,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr350:
-		// line scanner.rl:326
+		// line internal/php8/scanner.rl:327
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4840,7 +4853,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr351:
-		// line scanner.rl:321
+		// line internal/php8/scanner.rl:322
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4854,9 +4867,9 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr352:
 		lex.cs = 148
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:394
+		// line internal/php8/scanner.rl:395
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4865,11 +4878,11 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_START_HEREDOC
 
 			if lex.isHeredocEnd(lex.p + 1) {
-				lex.cs = 548
+				lex.cs = 549
 			} else if lex.data[lblStart-1] == '\'' {
-				lex.cs = 525
+				lex.cs = 526
 			} else {
-				lex.cs = 529
+				lex.cs = 530
 			}
 			{
 				(lex.p)++
@@ -4878,7 +4891,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr353:
-		// line scanner.rl:324
+		// line internal/php8/scanner.rl:325
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4892,7 +4905,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr354:
-		// line scanner.rl:316
+		// line internal/php8/scanner.rl:317
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4905,7 +4918,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr356:
-		// line scanner.rl:315
+		// line internal/php8/scanner.rl:316
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4918,7 +4931,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr357:
-		// line scanner.rl:319
+		// line internal/php8/scanner.rl:320
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4932,7 +4945,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr358:
-		// line scanner.rl:320
+		// line internal/php8/scanner.rl:321
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4945,7 +4958,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr359:
-		// line scanner.rl:323
+		// line internal/php8/scanner.rl:324
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4958,7 +4971,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr361:
-		// line scanner.rl:327
+		// line internal/php8/scanner.rl:328
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -4972,7 +4985,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr362:
-		// line scanner.rl:322
+		// line internal/php8/scanner.rl:323
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -4986,7 +4999,7 @@ func (lex *Lexer) Lex() *token.Token {
 		goto st148
 	tr366:
 		lex.cs = 148
-		// line scanner.rl:164
+		// line internal/php8/scanner.rl:164
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5001,9 +5014,9 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _again
 	tr368:
 		lex.cs = 148
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:164
+		// line internal/php8/scanner.rl:164
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5017,7 +5030,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr369:
-		// line scanner.rl:328
+		// line internal/php8/scanner.rl:329
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5031,7 +5044,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr370:
-		// line scanner.rl:329
+		// line internal/php8/scanner.rl:330
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -5044,7 +5057,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr371:
-		// line scanner.rl:383
+		// line internal/php8/scanner.rl:384
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5058,7 +5071,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr377:
-		// line scanner.rl:215
+		// line internal/php8/scanner.rl:215
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5072,7 +5085,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr453:
-		// line scanner.rl:234
+		// line internal/php8/scanner.rl:234
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5086,7 +5099,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr474:
-		// line scanner.rl:238
+		// line internal/php8/scanner.rl:238
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5100,7 +5113,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr490:
-		// line scanner.rl:243
+		// line internal/php8/scanner.rl:243
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5115,7 +5128,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr507:
-		// line scanner.rl:248
+		// line internal/php8/scanner.rl:248
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5129,7 +5142,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr511:
-		// line scanner.rl:250
+		// line internal/php8/scanner.rl:250
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5143,7 +5156,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr543:
-		// line scanner.rl:282
+		// line internal/php8/scanner.rl:283
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5157,7 +5170,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr586:
-		// line scanner.rl:263
+		// line internal/php8/scanner.rl:263
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5171,7 +5184,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr588:
-		// line scanner.rl:214
+		// line internal/php8/scanner.rl:214
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5185,7 +5198,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st148
 	tr624:
-		// line scanner.rl:284
+		// line internal/php8/scanner.rl:285
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5198,8 +5211,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr670:
-		// line scanner.rl:281
+	tr672:
+		// line internal/php8/scanner.rl:282
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5212,8 +5225,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr671:
-		// line scanner.rl:217
+	tr673:
+		// line internal/php8/scanner.rl:217
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5226,8 +5239,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr672:
-		// line scanner.rl:216
+	tr674:
+		// line internal/php8/scanner.rl:216
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -5240,8 +5253,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr674:
-		// line scanner.rl:311
+	tr676:
+		// line internal/php8/scanner.rl:312
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -5253,8 +5266,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr748:
-		// line scanner.rl:304
+	tr750:
+		// line internal/php8/scanner.rl:305
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -5266,8 +5279,8 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto st148
-	tr749:
-		// line scanner.rl:302
+	tr751:
+		// line internal/php8/scanner.rl:303
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -5290,7 +5303,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:3900
+		// line internal/php8/scanner.go:3901
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr11
@@ -5383,9 +5396,9 @@ func (lex *Lexer) Lex() *token.Token {
 		case 89:
 			goto tr271
 		case 92:
-			goto st449
+			goto st450
 		case 94:
-			goto st451
+			goto st452
 		case 95:
 			goto tr274
 		case 96:
@@ -5435,7 +5448,7 @@ func (lex *Lexer) Lex() *token.Token {
 		case 123:
 			goto tr276
 		case 124:
-			goto st517
+			goto st518
 		case 125:
 			goto tr278
 		case 126:
@@ -5474,7 +5487,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st149
 	tr227:
@@ -5487,7 +5500,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof149
 		}
 	st_case_149:
-		// line scanner.go:4097
+		// line internal/php8/scanner.go:4098
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr11
@@ -5504,7 +5517,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5519,9 +5532,9 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5537,7 +5550,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof150
 		}
 	st_case_150:
-		// line scanner.go:4147
+		// line internal/php8/scanner.go:4148
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr283
@@ -5551,7 +5564,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr281
 	tr280:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5563,9 +5576,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st6
 	tr284:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5581,13 +5594,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof6
 		}
 	st_case_6:
-		// line scanner.go:4191
+		// line internal/php8/scanner.go:4192
 		if lex.data[(lex.p)] == 10 {
 			goto tr11
 		}
 		goto tr10
 	tr228:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5603,7 +5616,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof151
 		}
 	st_case_151:
-		// line scanner.go:4213
+		// line internal/php8/scanner.go:4214
 		if lex.data[(lex.p)] == 10 {
 			goto tr11
 		}
@@ -5630,15 +5643,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:409
-		lex.act = 157
+		// line internal/php8/scanner.rl:410
+		lex.act = 158
 		goto st154
 	st154:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof154
 		}
 	st_case_154:
-		// line scanner.go:4248
+		// line internal/php8/scanner.go:4249
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr14
@@ -5655,7 +5668,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st7
 	tr14:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5671,7 +5684,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof7
 		}
 	st_case_7:
-		// line scanner.go:4281
+		// line internal/php8/scanner.go:4282
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr14
@@ -5795,7 +5808,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr291
 	tr298:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5807,13 +5820,13 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st156
 	tr300:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st156
 	tr302:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5829,7 +5842,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof156
 		}
 	st_case_156:
-		// line scanner.go:4439
+		// line internal/php8/scanner.go:4440
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -5879,7 +5892,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr296
 	tr297:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5891,9 +5904,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st157
 	tr301:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5909,7 +5922,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof157
 		}
 	st_case_157:
-		// line scanner.go:4519
+		// line internal/php8/scanner.go:4520
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -5959,7 +5972,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr299
 	tr294:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -5975,7 +5988,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof158
 		}
 	st_case_158:
-		// line scanner.go:4585
+		// line internal/php8/scanner.go:4586
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -6030,7 +6043,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr303
 	tr295:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6046,7 +6059,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof159
 		}
 	st_case_159:
-		// line scanner.go:4656
+		// line internal/php8/scanner.go:4657
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -6177,7 +6190,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr308
 	tr21:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st164
 	st164:
@@ -6185,7 +6198,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof164
 		}
 	st_case_164:
-		// line scanner.go:4795
+		// line internal/php8/scanner.go:4796
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr310
@@ -6203,7 +6216,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr308
 	tr310:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6215,9 +6228,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st165
 	tr22:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6233,7 +6246,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof165
 		}
 	st_case_165:
-		// line scanner.go:4843
+		// line internal/php8/scanner.go:4844
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr22
@@ -6254,7 +6267,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6269,9 +6282,9 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6287,13 +6300,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof166
 		}
 	st_case_166:
-		// line scanner.go:4897
+		// line internal/php8/scanner.go:4898
 		if lex.data[(lex.p)] == 10 {
 			goto tr317
 		}
 		goto tr316
 	tr317:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6309,7 +6322,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof11
 		}
 	st_case_11:
-		// line scanner.go:4919
+		// line internal/php8/scanner.go:4920
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr22
@@ -6330,7 +6343,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st167
 	tr314:
@@ -6343,7 +6356,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof167
 		}
 	st_case_167:
-		// line scanner.go:4953
+		// line internal/php8/scanner.go:4954
 		if lex.data[(lex.p)] == 46 {
 			goto st12
 		}
@@ -6367,7 +6380,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof168
 		}
 	st_case_168:
-		// line scanner.go:4977
+		// line internal/php8/scanner.go:4978
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr29
@@ -6380,7 +6393,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st13
 	tr29:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -6396,7 +6409,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof13
 		}
 	st_case_13:
-		// line scanner.go:5006
+		// line internal/php8/scanner.go:5007
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr29
@@ -6430,7 +6443,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof169
 		}
 	st_case_169:
-		// line scanner.go:5040
+		// line internal/php8/scanner.go:5041
 		switch lex.data[(lex.p)] {
 		case 9:
 			goto st15
@@ -7295,7 +7308,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof174
 		}
 	st_case_174:
-		// line scanner.go:5905
+		// line internal/php8/scanner.go:5906
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto st70
@@ -7319,7 +7332,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:167
+		// line internal/php8/scanner.rl:167
 		lex.act = 10
 		goto st175
 	st175:
@@ -7327,7 +7340,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof175
 		}
 	st_case_175:
-		// line scanner.go:5937
+		// line internal/php8/scanner.go:5938
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto st71
@@ -7368,7 +7381,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:167
+		// line internal/php8/scanner.rl:167
 		lex.act = 10
 		goto st176
 	st176:
@@ -7376,7 +7389,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof176
 		}
 	st_case_176:
-		// line scanner.go:5986
+		// line internal/php8/scanner.go:5987
 		if lex.data[(lex.p)] == 95 {
 			goto st72
 		}
@@ -7403,7 +7416,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof177
 		}
 	st_case_177:
-		// line scanner.go:6013
+		// line internal/php8/scanner.go:6014
 		switch lex.data[(lex.p)] {
 		case 42:
 			goto st74
@@ -7414,7 +7427,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr286
 	tr102:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7426,13 +7439,13 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st74
 	tr104:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st74
 	tr106:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7448,7 +7461,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof74
 		}
 	st_case_74:
-		// line scanner.go:6058
+		// line internal/php8/scanner.go:6059
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr101
@@ -7459,7 +7472,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st74
 	tr101:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7471,9 +7484,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st75
 	tr105:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7489,7 +7502,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof75
 		}
 	st_case_75:
-		// line scanner.go:6099
+		// line internal/php8/scanner.go:6100
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr105
@@ -7500,7 +7513,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr104
 	tr107:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st76
 	st76:
@@ -7508,7 +7521,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof76
 		}
 	st_case_76:
-		// line scanner.go:6118
+		// line internal/php8/scanner.go:6119
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr101
@@ -7524,7 +7537,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:178
+		// line internal/php8/scanner.rl:178
 		lex.act = 12
 		goto st178
 	st178:
@@ -7532,7 +7545,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof178
 		}
 	st_case_178:
-		// line scanner.go:6142
+		// line internal/php8/scanner.go:6143
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto tr335
@@ -7563,7 +7576,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:167
+		// line internal/php8/scanner.rl:167
 		lex.act = 10
 		goto st179
 	st179:
@@ -7571,7 +7584,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof179
 		}
 	st_case_179:
-		// line scanner.go:6181
+		// line internal/php8/scanner.go:6182
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto st71
@@ -7586,7 +7599,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:178
+		// line internal/php8/scanner.rl:178
 		lex.act = 12
 		goto st180
 	st180:
@@ -7594,7 +7607,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof180
 		}
 	st_case_180:
-		// line scanner.go:6204
+		// line internal/php8/scanner.go:6205
 		switch lex.data[(lex.p)] {
 		case 46:
 			goto tr335
@@ -7631,7 +7644,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:168
+		// line internal/php8/scanner.rl:168
 		lex.act = 11
 		goto st181
 	st181:
@@ -7639,7 +7652,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof181
 		}
 	st_case_181:
-		// line scanner.go:6249
+		// line internal/php8/scanner.go:6250
 		if lex.data[(lex.p)] == 95 {
 			goto st78
 		}
@@ -7660,7 +7673,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:203
+		// line internal/php8/scanner.rl:203
 		lex.act = 14
 		goto st182
 	st182:
@@ -7668,7 +7681,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof182
 		}
 	st_case_182:
-		// line scanner.go:6278
+		// line internal/php8/scanner.go:6279
 		if lex.data[(lex.p)] == 95 {
 			goto st79
 		}
@@ -7698,7 +7711,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:193
+		// line internal/php8/scanner.rl:193
 		lex.act = 13
 		goto st183
 	st183:
@@ -7706,7 +7719,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof183
 		}
 	st_case_183:
-		// line scanner.go:6316
+		// line internal/php8/scanner.go:6317
 		if lex.data[(lex.p)] == 95 {
 			goto st80
 		}
@@ -7742,7 +7755,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof185
 		}
 	st_case_185:
-		// line scanner.go:6352
+		// line internal/php8/scanner.go:6353
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr115
@@ -7758,7 +7771,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr286
 	tr118:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st81
 	st81:
@@ -7766,7 +7779,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof81
 		}
 	st_case_81:
-		// line scanner.go:6376
+		// line internal/php8/scanner.go:6377
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr115
@@ -7782,7 +7795,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr31
 	tr115:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7794,9 +7807,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st82
 	tr119:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7812,7 +7825,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof82
 		}
 	st_case_82:
-		// line scanner.go:6422
+		// line internal/php8/scanner.go:6423
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr119
@@ -7828,7 +7841,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr31
 	tr116:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7840,9 +7853,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st83
 	tr120:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7858,13 +7871,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof83
 		}
 	st_case_83:
-		// line scanner.go:6468
+		// line internal/php8/scanner.go:6469
 		if lex.data[(lex.p)] == 10 {
 			goto tr115
 		}
 		goto tr31
 	tr121:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st84
 	st84:
@@ -7872,7 +7885,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof84
 		}
 	st_case_84:
-		// line scanner.go:6482
+		// line internal/php8/scanner.go:6483
 		if lex.data[(lex.p)] == 62 {
 			goto tr122
 		}
@@ -7887,7 +7900,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof186
 		}
 	st_case_186:
-		// line scanner.go:6497
+		// line internal/php8/scanner.go:6498
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr124
@@ -7896,7 +7909,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr344
 	tr124:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7912,10 +7925,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof187
 		}
 	st_case_187:
-		// line scanner.go:6522
+		// line internal/php8/scanner.go:6523
 		goto tr346
 	tr345:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -7931,7 +7944,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof85
 		}
 	st_case_85:
-		// line scanner.go:6541
+		// line internal/php8/scanner.go:6542
 		if lex.data[(lex.p)] == 10 {
 			goto tr124
 		}
@@ -7954,15 +7967,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:326
-		lex.act = 126
+		// line internal/php8/scanner.rl:327
+		lex.act = 127
 		goto st189
 	st189:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof189
 		}
 	st_case_189:
-		// line scanner.go:6572
+		// line internal/php8/scanner.go:6573
 		switch lex.data[(lex.p)] {
 		case 60:
 			goto st86
@@ -8022,7 +8035,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr129
 	tr129:
-		// line scanner.rl:36
+		// line internal/php8/scanner.rl:36
 		lblStart = lex.p
 		goto st88
 	st88:
@@ -8030,7 +8043,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof88
 		}
 	st_case_88:
-		// line scanner.go:6640
+		// line internal/php8/scanner.go:6641
 		switch lex.data[(lex.p)] {
 		case 34:
 			goto tr130
@@ -8056,7 +8069,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st88
 	tr130:
-		// line scanner.rl:37
+		// line internal/php8/scanner.rl:37
 		lblEnd = lex.p
 		goto st89
 	st89:
@@ -8064,7 +8077,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof89
 		}
 	st_case_89:
-		// line scanner.go:6674
+		// line internal/php8/scanner.go:6675
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr132
@@ -8073,7 +8086,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr12
 	tr132:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8085,9 +8098,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st190
 	tr136:
-		// line scanner.rl:37
+		// line internal/php8/scanner.rl:37
 		lblEnd = lex.p
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8103,10 +8116,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof190
 		}
 	st_case_190:
-		// line scanner.go:6713
+		// line internal/php8/scanner.go:6714
 		goto tr352
 	tr133:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8118,9 +8131,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st90
 	tr137:
-		// line scanner.rl:37
+		// line internal/php8/scanner.rl:37
 		lblEnd = lex.p
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8136,7 +8149,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof90
 		}
 	st_case_90:
-		// line scanner.go:6746
+		// line internal/php8/scanner.go:6747
 		if lex.data[(lex.p)] == 10 {
 			goto tr132
 		}
@@ -8163,7 +8176,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr134
 	tr134:
-		// line scanner.rl:36
+		// line internal/php8/scanner.rl:36
 		lblStart = lex.p
 		goto st92
 	st92:
@@ -8171,7 +8184,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof92
 		}
 	st_case_92:
-		// line scanner.go:6781
+		// line internal/php8/scanner.go:6782
 		switch lex.data[(lex.p)] {
 		case 39:
 			goto tr130
@@ -8197,7 +8210,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st92
 	tr128:
-		// line scanner.rl:36
+		// line internal/php8/scanner.rl:36
 		lblStart = lex.p
 		goto st93
 	st93:
@@ -8205,7 +8218,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof93
 		}
 	st_case_93:
-		// line scanner.go:6815
+		// line internal/php8/scanner.go:6816
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr136
@@ -8293,7 +8306,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof196
 		}
 	st_case_196:
-		// line scanner.go:6903
+		// line internal/php8/scanner.go:6904
 		switch lex.data[(lex.p)] {
 		case 45:
 			goto st94
@@ -8322,7 +8335,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof197
 		}
 	st_case_197:
-		// line scanner.go:6932
+		// line internal/php8/scanner.go:6933
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr141
@@ -8331,7 +8344,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr366
 	tr141:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8347,10 +8360,10 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof198
 		}
 	st_case_198:
-		// line scanner.go:6957
+		// line internal/php8/scanner.go:6958
 		goto tr368
 	tr367:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -8366,7 +8379,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof95
 		}
 	st_case_95:
-		// line scanner.go:6976
+		// line internal/php8/scanner.go:6977
 		if lex.data[(lex.p)] == 10 {
 			goto tr141
 		}
@@ -8384,15 +8397,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st200
 	st200:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof200
 		}
 	st_case_200:
-		// line scanner.go:7002
+		// line internal/php8/scanner.go:7003
 		switch lex.data[(lex.p)] {
 		case 66:
 			goto tr372
@@ -8437,498 +8450,505 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st201
 	tr375:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:221
+		// line internal/php8/scanner.rl:221
 		lex.act = 21
 		goto st201
 	tr383:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:219
+		// line internal/php8/scanner.rl:219
 		lex.act = 19
 		goto st201
 	tr384:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:296
-		lex.act = 96
+		// line internal/php8/scanner.rl:297
+		lex.act = 97
 		goto st201
 	tr387:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:220
+		// line internal/php8/scanner.rl:220
 		lex.act = 20
 		goto st201
 	tr392:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:222
+		// line internal/php8/scanner.rl:222
 		lex.act = 22
 		goto st201
 	tr404:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:223
+		// line internal/php8/scanner.rl:223
 		lex.act = 23
 		goto st201
 	tr405:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:224
+		// line internal/php8/scanner.rl:224
 		lex.act = 24
 		goto st201
 	tr407:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:225
+		// line internal/php8/scanner.rl:225
 		lex.act = 25
 		goto st201
 	tr414:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:252
+		// line internal/php8/scanner.rl:252
 		lex.act = 52
 		goto st201
 	tr418:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:226
+		// line internal/php8/scanner.rl:226
 		lex.act = 26
 		goto st201
 	tr420:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:227
+		// line internal/php8/scanner.rl:227
 		lex.act = 27
 		goto st201
 	tr424:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:228
+		// line internal/php8/scanner.rl:228
 		lex.act = 28
 		goto st201
 	tr428:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:229
+		// line internal/php8/scanner.rl:229
 		lex.act = 29
 		goto st201
 	tr431:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:232
+		// line internal/php8/scanner.rl:232
 		lex.act = 32
 		goto st201
 	tr437:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:230
+		// line internal/php8/scanner.rl:230
 		lex.act = 30
 		goto st201
 	tr441:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:231
+		// line internal/php8/scanner.rl:231
 		lex.act = 31
 		goto st201
 	tr442:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:246
+		// line internal/php8/scanner.rl:246
 		lex.act = 46
 		goto st201
 	tr450:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:233
+		// line internal/php8/scanner.rl:233
 		lex.act = 33
 		goto st201
 	tr455:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:235
+		// line internal/php8/scanner.rl:235
 		lex.act = 35
 		goto st201
 	tr458:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:236
+		// line internal/php8/scanner.rl:236
 		lex.act = 36
 		goto st201
 	tr471:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:237
+		// line internal/php8/scanner.rl:237
 		lex.act = 37
 		goto st201
 	tr478:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:239
+		// line internal/php8/scanner.rl:239
 		lex.act = 39
 		goto st201
 	tr479:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:240
+		// line internal/php8/scanner.rl:240
 		lex.act = 40
 		goto st201
 	tr484:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:241
+		// line internal/php8/scanner.rl:241
 		lex.act = 41
 		goto st201
 	tr488:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:242
+		// line internal/php8/scanner.rl:242
 		lex.act = 42
 		goto st201
 	tr494:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:245
+		// line internal/php8/scanner.rl:245
 		lex.act = 45
 		goto st201
 	tr500:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:247
+		// line internal/php8/scanner.rl:247
 		lex.act = 47
 		goto st201
 	tr502:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:253
+		// line internal/php8/scanner.rl:253
 		lex.act = 53
 		goto st201
 	tr509:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:249
+		// line internal/php8/scanner.rl:249
 		lex.act = 49
 		goto st201
 	tr515:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:251
+		// line internal/php8/scanner.rl:251
 		lex.act = 51
 		goto st201
 	tr521:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:254
+		// line internal/php8/scanner.rl:254
 		lex.act = 54
 		goto st201
 	tr523:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:255
+		// line internal/php8/scanner.rl:255
 		lex.act = 55
 		goto st201
 	tr524:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:256
+		// line internal/php8/scanner.rl:256
 		lex.act = 56
 		goto st201
 	tr535:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:258
+		// line internal/php8/scanner.rl:258
 		lex.act = 58
 		goto st201
 	tr548:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:283
-		lex.act = 83
+		// line internal/php8/scanner.rl:284
+		lex.act = 84
 		goto st201
 	tr556:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:259
+		// line internal/php8/scanner.rl:259
 		lex.act = 59
 		goto st201
 	tr560:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:260
+		// line internal/php8/scanner.rl:260
 		lex.act = 60
 		goto st201
 	tr566:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:261
+		// line internal/php8/scanner.rl:261
 		lex.act = 61
 		goto st201
 	tr569:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:257
+		// line internal/php8/scanner.rl:257
 		lex.act = 57
 		goto st201
 	tr572:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:262
+		// line internal/php8/scanner.rl:262
 		lex.act = 62
 		goto st201
 	tr576:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:272
-		lex.act = 72
+		// line internal/php8/scanner.rl:273
+		lex.act = 73
 		goto st201
 	tr589:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:295
-		lex.act = 95
+		// line internal/php8/scanner.rl:296
+		lex.act = 96
 		goto st201
 	tr590:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:297
-		lex.act = 97
+		// line internal/php8/scanner.rl:298
+		lex.act = 98
 		goto st201
 	tr597:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:266
+		// line internal/php8/scanner.rl:266
 		lex.act = 66
 		goto st201
 	tr600:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:264
+		// line internal/php8/scanner.rl:264
 		lex.act = 64
 		goto st201
 	tr606:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:267
+		// line internal/php8/scanner.rl:267
 		lex.act = 67
 		goto st201
 	tr610:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:265
+		// line internal/php8/scanner.rl:265
 		lex.act = 65
 		goto st201
 	tr619:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:269
+		// line internal/php8/scanner.rl:269
 		lex.act = 69
 		goto st201
 	tr629:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:285
-		lex.act = 85
+		// line internal/php8/scanner.rl:286
+		lex.act = 86
 		goto st201
 	tr632:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:268
+		// line internal/php8/scanner.rl:268
 		lex.act = 68
 		goto st201
-	tr638:
+	tr636:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:270
+		// line internal/php8/scanner.rl:270
 		lex.act = 70
 		goto st201
-	tr642:
+	tr640:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:271
+		// line internal/php8/scanner.rl:271
 		lex.act = 71
 		goto st201
-	tr647:
+	tr644:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:273
-		lex.act = 73
+		// line internal/php8/scanner.rl:272
+		lex.act = 72
 		goto st201
 	tr649:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:275
-		lex.act = 75
+		// line internal/php8/scanner.rl:274
+		lex.act = 74
 		goto st201
 	tr651:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:274
-		lex.act = 74
-		goto st201
-	tr656:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:276
+		// line internal/php8/scanner.rl:276
 		lex.act = 76
 		goto st201
-	tr657:
+	tr653:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:277
+		// line internal/php8/scanner.rl:275
+		lex.act = 75
+		goto st201
+	tr658:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:277
 		lex.act = 77
 		goto st201
 	tr659:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:278
+		// line internal/php8/scanner.rl:278
 		lex.act = 78
 		goto st201
-	tr663:
+	tr661:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:279
+		// line internal/php8/scanner.rl:279
 		lex.act = 79
 		goto st201
 	tr665:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:298
-		lex.act = 98
+		// line internal/php8/scanner.rl:280
+		lex.act = 80
 		goto st201
-	tr689:
+	tr667:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:286
-		lex.act = 86
+		// line internal/php8/scanner.rl:299
+		lex.act = 99
 		goto st201
-	tr693:
+	tr691:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:287
+		// line internal/php8/scanner.rl:287
 		lex.act = 87
 		goto st201
-	tr699:
+	tr695:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:288
+		// line internal/php8/scanner.rl:288
 		lex.act = 88
 		goto st201
-	tr707:
+	tr701:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:289
+		// line internal/php8/scanner.rl:289
 		lex.act = 89
 		goto st201
-	tr719:
+	tr709:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:294
-		lex.act = 94
-		goto st201
-	tr724:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:290
+		// line internal/php8/scanner.rl:290
 		lex.act = 90
 		goto st201
-	tr731:
+	tr721:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:292
-		lex.act = 92
+		// line internal/php8/scanner.rl:295
+		lex.act = 95
 		goto st201
-	tr741:
+	tr726:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:291
+		// line internal/php8/scanner.rl:291
 		lex.act = 91
 		goto st201
-	tr747:
+	tr733:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:293
+		// line internal/php8/scanner.rl:293
 		lex.act = 93
+		goto st201
+	tr743:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:292
+		lex.act = 92
+		goto st201
+	tr749:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:294
+		lex.act = 94
 		goto st201
 	st201:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof201
 		}
 	st_case_201:
-		// line scanner.go:7538
+		// line internal/php8/scanner.go:7546
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
@@ -8978,7 +8998,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:215
+		// line internal/php8/scanner.rl:215
 		lex.act = 16
 		goto st202
 	st202:
@@ -8986,7 +9006,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof202
 		}
 	st_case_202:
-		// line scanner.go:7596
+		// line internal/php8/scanner.go:7604
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
@@ -9015,15 +9035,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st203
 	st203:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof203
 		}
 	st_case_203:
-		// line scanner.go:7633
+		// line internal/php8/scanner.go:7641
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr378
@@ -9056,15 +9076,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st204
 	st204:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof204
 		}
 	st_case_204:
-		// line scanner.go:7674
+		// line internal/php8/scanner.go:7682
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr379
@@ -9097,15 +9117,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st205
 	st205:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof205
 		}
 	st_case_205:
-		// line scanner.go:7715
+		// line internal/php8/scanner.go:7723
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr380
@@ -9138,15 +9158,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st206
 	st206:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof206
 		}
 	st_case_206:
-		// line scanner.go:7756
+		// line internal/php8/scanner.go:7764
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr381
@@ -9179,15 +9199,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st207
 	st207:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof207
 		}
 	st_case_207:
-		// line scanner.go:7797
+		// line internal/php8/scanner.go:7805
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr382
@@ -9220,15 +9240,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st208
 	st208:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof208
 		}
 	st_case_208:
-		// line scanner.go:7838
+		// line internal/php8/scanner.go:7846
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr383
@@ -9261,15 +9281,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st209
 	st209:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof209
 		}
 	st_case_209:
-		// line scanner.go:7879
+		// line internal/php8/scanner.go:7887
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr384
@@ -9302,15 +9322,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st210
 	st210:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof210
 		}
 	st_case_210:
-		// line scanner.go:7920
+		// line internal/php8/scanner.go:7928
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr385
@@ -9343,15 +9363,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st211
 	st211:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof211
 		}
 	st_case_211:
-		// line scanner.go:7961
+		// line internal/php8/scanner.go:7969
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr386
@@ -9384,15 +9404,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st212
 	st212:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof212
 		}
 	st_case_212:
-		// line scanner.go:8002
+		// line internal/php8/scanner.go:8010
 		switch lex.data[(lex.p)] {
 		case 89:
 			goto tr387
@@ -9425,15 +9445,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st213
 	st213:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof213
 		}
 	st_case_213:
-		// line scanner.go:8043
+		// line internal/php8/scanner.go:8051
 		switch lex.data[(lex.p)] {
 		case 34:
 			goto st7
@@ -9488,15 +9508,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st214
 	st214:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof214
 		}
 	st_case_214:
-		// line scanner.go:8106
+		// line internal/php8/scanner.go:8114
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr390
@@ -9529,15 +9549,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st215
 	st215:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof215
 		}
 	st_case_215:
-		// line scanner.go:8147
+		// line internal/php8/scanner.go:8155
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr391
@@ -9570,15 +9590,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st216
 	st216:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof216
 		}
 	st_case_216:
-		// line scanner.go:8188
+		// line internal/php8/scanner.go:8196
 		switch lex.data[(lex.p)] {
 		case 75:
 			goto tr392
@@ -9611,15 +9631,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st217
 	st217:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof217
 		}
 	st_case_217:
-		// line scanner.go:8229
+		// line internal/php8/scanner.go:8237
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr393
@@ -9664,15 +9684,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st218
 	st218:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof218
 		}
 	st_case_218:
-		// line scanner.go:8282
+		// line internal/php8/scanner.go:8290
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr397
@@ -9713,15 +9733,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st219
 	st219:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof219
 		}
 	st_case_219:
-		// line scanner.go:8331
+		// line internal/php8/scanner.go:8339
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr400
@@ -9754,15 +9774,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st220
 	st220:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof220
 		}
 	st_case_220:
-		// line scanner.go:8372
+		// line internal/php8/scanner.go:8380
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr401
@@ -9795,15 +9815,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st221
 	st221:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof221
 		}
 	st_case_221:
-		// line scanner.go:8413
+		// line internal/php8/scanner.go:8421
 		switch lex.data[(lex.p)] {
 		case 66:
 			goto tr402
@@ -9836,15 +9856,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st222
 	st222:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof222
 		}
 	st_case_222:
-		// line scanner.go:8454
+		// line internal/php8/scanner.go:8462
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr403
@@ -9877,15 +9897,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st223
 	st223:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof223
 		}
 	st_case_223:
-		// line scanner.go:8495
+		// line internal/php8/scanner.go:8503
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr404
@@ -9918,15 +9938,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st224
 	st224:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof224
 		}
 	st_case_224:
-		// line scanner.go:8536
+		// line internal/php8/scanner.go:8544
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr405
@@ -9959,15 +9979,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st225
 	st225:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof225
 		}
 	st_case_225:
-		// line scanner.go:8577
+		// line internal/php8/scanner.go:8585
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr406
@@ -10000,15 +10020,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st226
 	st226:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof226
 		}
 	st_case_226:
-		// line scanner.go:8618
+		// line internal/php8/scanner.go:8626
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr407
@@ -10041,15 +10061,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st227
 	st227:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof227
 		}
 	st_case_227:
-		// line scanner.go:8659
+		// line internal/php8/scanner.go:8667
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr408
@@ -10082,15 +10102,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st228
 	st228:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof228
 		}
 	st_case_228:
-		// line scanner.go:8700
+		// line internal/php8/scanner.go:8708
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr409
@@ -10123,15 +10143,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st229
 	st229:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof229
 		}
 	st_case_229:
-		// line scanner.go:8741
+		// line internal/php8/scanner.go:8749
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr410
@@ -10164,15 +10184,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st230
 	st230:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof230
 		}
 	st_case_230:
-		// line scanner.go:8782
+		// line internal/php8/scanner.go:8790
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr411
@@ -10205,15 +10225,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st231
 	st231:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof231
 		}
 	st_case_231:
-		// line scanner.go:8823
+		// line internal/php8/scanner.go:8831
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr412
@@ -10246,15 +10266,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st232
 	st232:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof232
 		}
 	st_case_232:
-		// line scanner.go:8864
+		// line internal/php8/scanner.go:8872
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr413
@@ -10287,15 +10307,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st233
 	st233:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof233
 		}
 	st_case_233:
-		// line scanner.go:8905
+		// line internal/php8/scanner.go:8913
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr414
@@ -10328,15 +10348,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st234
 	st234:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof234
 		}
 	st_case_234:
-		// line scanner.go:8946
+		// line internal/php8/scanner.go:8954
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr415
@@ -10373,15 +10393,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st235
 	st235:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof235
 		}
 	st_case_235:
-		// line scanner.go:8991
+		// line internal/php8/scanner.go:8999
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr417
@@ -10414,15 +10434,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st236
 	st236:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof236
 		}
 	st_case_236:
-		// line scanner.go:9032
+		// line internal/php8/scanner.go:9040
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr418
@@ -10455,15 +10475,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st237
 	st237:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof237
 		}
 	st_case_237:
-		// line scanner.go:9073
+		// line internal/php8/scanner.go:9081
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr419
@@ -10496,15 +10516,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st238
 	st238:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof238
 		}
 	st_case_238:
-		// line scanner.go:9114
+		// line internal/php8/scanner.go:9122
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr420
@@ -10537,15 +10557,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st239
 	st239:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof239
 		}
 	st_case_239:
-		// line scanner.go:9155
+		// line internal/php8/scanner.go:9163
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr421
@@ -10578,15 +10598,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st240
 	st240:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof240
 		}
 	st_case_240:
-		// line scanner.go:9196
+		// line internal/php8/scanner.go:9204
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr422
@@ -10623,15 +10643,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st241
 	st241:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof241
 		}
 	st_case_241:
-		// line scanner.go:9241
+		// line internal/php8/scanner.go:9249
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr424
@@ -10664,15 +10684,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st242
 	st242:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof242
 		}
 	st_case_242:
-		// line scanner.go:9282
+		// line internal/php8/scanner.go:9290
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr425
@@ -10705,15 +10725,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st243
 	st243:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof243
 		}
 	st_case_243:
-		// line scanner.go:9323
+		// line internal/php8/scanner.go:9331
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr426
@@ -10746,15 +10766,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st244
 	st244:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof244
 		}
 	st_case_244:
-		// line scanner.go:9364
+		// line internal/php8/scanner.go:9372
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr427
@@ -10787,15 +10807,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st245
 	st245:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof245
 		}
 	st_case_245:
-		// line scanner.go:9405
+		// line internal/php8/scanner.go:9413
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr428
@@ -10828,15 +10848,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st246
 	st246:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof246
 		}
 	st_case_246:
-		// line scanner.go:9446
+		// line internal/php8/scanner.go:9454
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr429
@@ -10877,15 +10897,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st247
 	st247:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof247
 		}
 	st_case_247:
-		// line scanner.go:9495
+		// line internal/php8/scanner.go:9503
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr432
@@ -10922,15 +10942,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st248
 	st248:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof248
 		}
 	st_case_248:
-		// line scanner.go:9540
+		// line internal/php8/scanner.go:9548
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr434
@@ -10963,15 +10983,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st249
 	st249:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof249
 		}
 	st_case_249:
-		// line scanner.go:9581
+		// line internal/php8/scanner.go:9589
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr435
@@ -11004,15 +11024,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st250
 	st250:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof250
 		}
 	st_case_250:
-		// line scanner.go:9622
+		// line internal/php8/scanner.go:9630
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr436
@@ -11045,15 +11065,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st251
 	st251:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof251
 		}
 	st_case_251:
-		// line scanner.go:9663
+		// line internal/php8/scanner.go:9671
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr437
@@ -11086,15 +11106,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st252
 	st252:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof252
 		}
 	st_case_252:
-		// line scanner.go:9704
+		// line internal/php8/scanner.go:9712
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr438
@@ -11127,15 +11147,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st253
 	st253:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof253
 		}
 	st_case_253:
-		// line scanner.go:9745
+		// line internal/php8/scanner.go:9753
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr439
@@ -11168,15 +11188,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st254
 	st254:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof254
 		}
 	st_case_254:
-		// line scanner.go:9786
+		// line internal/php8/scanner.go:9794
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr440
@@ -11209,15 +11229,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st255
 	st255:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof255
 		}
 	st_case_255:
-		// line scanner.go:9827
+		// line internal/php8/scanner.go:9835
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr441
@@ -11250,15 +11270,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st256
 	st256:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof256
 		}
 	st_case_256:
-		// line scanner.go:9868
+		// line internal/php8/scanner.go:9876
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr442
@@ -11291,15 +11311,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st257
 	st257:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof257
 		}
 	st_case_257:
-		// line scanner.go:9909
+		// line internal/php8/scanner.go:9917
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr443
@@ -11352,15 +11372,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st258
 	st258:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof258
 		}
 	st_case_258:
-		// line scanner.go:9970
+		// line internal/php8/scanner.go:9978
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr449
@@ -11393,15 +11413,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st259
 	st259:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof259
 		}
 	st_case_259:
-		// line scanner.go:10011
+		// line internal/php8/scanner.go:10019
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr450
@@ -11434,15 +11454,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st260
 	st260:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof260
 		}
 	st_case_260:
-		// line scanner.go:10052
+		// line internal/php8/scanner.go:10060
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr451
@@ -11475,15 +11495,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st261
 	st261:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof261
 		}
 	st_case_261:
-		// line scanner.go:10093
+		// line internal/php8/scanner.go:10101
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr452
@@ -11516,7 +11536,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:234
+		// line internal/php8/scanner.rl:234
 		lex.act = 34
 		goto st262
 	st262:
@@ -11524,7 +11544,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof262
 		}
 	st_case_262:
-		// line scanner.go:10134
+		// line internal/php8/scanner.go:10142
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr454
@@ -11557,15 +11577,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st263
 	st263:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof263
 		}
 	st_case_263:
-		// line scanner.go:10175
+		// line internal/php8/scanner.go:10183
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr455
@@ -11598,15 +11618,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st264
 	st264:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof264
 		}
 	st_case_264:
-		// line scanner.go:10216
+		// line internal/php8/scanner.go:10224
 		switch lex.data[(lex.p)] {
 		case 80:
 			goto tr456
@@ -11639,15 +11659,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st265
 	st265:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof265
 		}
 	st_case_265:
-		// line scanner.go:10257
+		// line internal/php8/scanner.go:10265
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr457
@@ -11680,15 +11700,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st266
 	st266:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof266
 		}
 	st_case_266:
-		// line scanner.go:10298
+		// line internal/php8/scanner.go:10306
 		switch lex.data[(lex.p)] {
 		case 89:
 			goto tr458
@@ -11721,15 +11741,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st267
 	st267:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof267
 		}
 	st_case_267:
-		// line scanner.go:10339
+		// line internal/php8/scanner.go:10347
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr459
@@ -11766,15 +11786,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st268
 	st268:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof268
 		}
 	st_case_268:
-		// line scanner.go:10384
+		// line internal/php8/scanner.go:10392
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr461
@@ -11823,15 +11843,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st269
 	st269:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof269
 		}
 	st_case_269:
-		// line scanner.go:10441
+		// line internal/php8/scanner.go:10449
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr466
@@ -11864,15 +11884,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st270
 	st270:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof270
 		}
 	st_case_270:
-		// line scanner.go:10482
+		// line internal/php8/scanner.go:10490
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr467
@@ -11905,15 +11925,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st271
 	st271:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof271
 		}
 	st_case_271:
-		// line scanner.go:10523
+		// line internal/php8/scanner.go:10531
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr468
@@ -11946,15 +11966,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st272
 	st272:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof272
 		}
 	st_case_272:
-		// line scanner.go:10564
+		// line internal/php8/scanner.go:10572
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr469
@@ -11987,15 +12007,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st273
 	st273:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof273
 		}
 	st_case_273:
-		// line scanner.go:10605
+		// line internal/php8/scanner.go:10613
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr470
@@ -12028,15 +12048,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st274
 	st274:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof274
 		}
 	st_case_274:
-		// line scanner.go:10646
+		// line internal/php8/scanner.go:10654
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr471
@@ -12069,15 +12089,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st275
 	st275:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof275
 		}
 	st_case_275:
-		// line scanner.go:10687
+		// line internal/php8/scanner.go:10695
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr472
@@ -12110,15 +12130,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st276
 	st276:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof276
 		}
 	st_case_276:
-		// line scanner.go:10728
+		// line internal/php8/scanner.go:10736
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr473
@@ -12151,7 +12171,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:238
+		// line internal/php8/scanner.rl:238
 		lex.act = 38
 		goto st277
 	st277:
@@ -12159,7 +12179,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof277
 		}
 	st_case_277:
-		// line scanner.go:10769
+		// line internal/php8/scanner.go:10777
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr475
@@ -12192,15 +12212,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st278
 	st278:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof278
 		}
 	st_case_278:
-		// line scanner.go:10810
+		// line internal/php8/scanner.go:10818
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr476
@@ -12233,15 +12253,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st279
 	st279:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof279
 		}
 	st_case_279:
-		// line scanner.go:10851
+		// line internal/php8/scanner.go:10859
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr477
@@ -12274,15 +12294,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st280
 	st280:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof280
 		}
 	st_case_280:
-		// line scanner.go:10892
+		// line internal/php8/scanner.go:10900
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr478
@@ -12315,15 +12335,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st281
 	st281:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof281
 		}
 	st_case_281:
-		// line scanner.go:10933
+		// line internal/php8/scanner.go:10941
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr479
@@ -12356,15 +12376,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st282
 	st282:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof282
 		}
 	st_case_282:
-		// line scanner.go:10974
+		// line internal/php8/scanner.go:10982
 		switch lex.data[(lex.p)] {
 		case 87:
 			goto tr480
@@ -12397,15 +12417,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st283
 	st283:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof283
 		}
 	st_case_283:
-		// line scanner.go:11015
+		// line internal/php8/scanner.go:11023
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr481
@@ -12438,15 +12458,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st284
 	st284:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof284
 		}
 	st_case_284:
-		// line scanner.go:11056
+		// line internal/php8/scanner.go:11064
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr482
@@ -12479,15 +12499,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st285
 	st285:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof285
 		}
 	st_case_285:
-		// line scanner.go:11097
+		// line internal/php8/scanner.go:11105
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr483
@@ -12520,15 +12540,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st286
 	st286:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof286
 		}
 	st_case_286:
-		// line scanner.go:11138
+		// line internal/php8/scanner.go:11146
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr484
@@ -12561,15 +12581,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st287
 	st287:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof287
 		}
 	st_case_287:
-		// line scanner.go:11179
+		// line internal/php8/scanner.go:11187
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr485
@@ -12602,15 +12622,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st288
 	st288:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof288
 		}
 	st_case_288:
-		// line scanner.go:11220
+		// line internal/php8/scanner.go:11228
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr486
@@ -12643,15 +12663,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st289
 	st289:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof289
 		}
 	st_case_289:
-		// line scanner.go:11261
+		// line internal/php8/scanner.go:11269
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr487
@@ -12684,15 +12704,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st290
 	st290:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof290
 		}
 	st_case_290:
-		// line scanner.go:11302
+		// line internal/php8/scanner.go:11310
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr488
@@ -12725,15 +12745,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st291
 	st291:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof291
 		}
 	st_case_291:
-		// line scanner.go:11343
+		// line internal/php8/scanner.go:11351
 		switch lex.data[(lex.p)] {
 		case 77:
 			goto tr489
@@ -12766,15 +12786,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st292
 	st292:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof292
 		}
 	st_case_292:
-		// line scanner.go:11384
+		// line internal/php8/scanner.go:11392
 		switch lex.data[(lex.p)] {
 		case 9:
 			goto st99
@@ -12866,7 +12886,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof293
 		}
 	st_case_293:
-		// line scanner.go:11476
+		// line internal/php8/scanner.go:11484
 		switch lex.data[(lex.p)] {
 		case 88:
 			goto st100
@@ -12944,7 +12964,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof294
 		}
 	st_case_294:
-		// line scanner.go:11554
+		// line internal/php8/scanner.go:11562
 		switch lex.data[(lex.p)] {
 		case 77:
 			goto st105
@@ -13040,15 +13060,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st295
 	st295:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof295
 		}
 	st_case_295:
-		// line scanner.go:11658
+		// line internal/php8/scanner.go:11666
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr493
@@ -13081,15 +13101,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st296
 	st296:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof296
 		}
 	st_case_296:
-		// line scanner.go:11699
+		// line internal/php8/scanner.go:11707
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr494
@@ -13122,15 +13142,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st297
 	st297:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof297
 		}
 	st_case_297:
-		// line scanner.go:11740
+		// line internal/php8/scanner.go:11748
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr495
@@ -13167,15 +13187,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st298
 	st298:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof298
 		}
 	st_case_298:
-		// line scanner.go:11785
+		// line internal/php8/scanner.go:11793
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr442
@@ -13208,15 +13228,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st299
 	st299:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof299
 		}
 	st_case_299:
-		// line scanner.go:11826
+		// line internal/php8/scanner.go:11834
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr497
@@ -13249,15 +13269,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st300
 	st300:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof300
 		}
 	st_case_300:
-		// line scanner.go:11867
+		// line internal/php8/scanner.go:11875
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr498
@@ -13290,15 +13310,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st301
 	st301:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof301
 		}
 	st_case_301:
-		// line scanner.go:11908
+		// line internal/php8/scanner.go:11916
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr499
@@ -13331,15 +13351,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st302
 	st302:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof302
 		}
 	st_case_302:
-		// line scanner.go:11949
+		// line internal/php8/scanner.go:11957
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr500
@@ -13372,15 +13392,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st303
 	st303:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof303
 		}
 	st_case_303:
-		// line scanner.go:11990
+		// line internal/php8/scanner.go:11998
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr501
@@ -13425,15 +13445,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st304
 	st304:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof304
 		}
 	st_case_304:
-		// line scanner.go:12043
+		// line internal/php8/scanner.go:12051
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr504
@@ -13466,15 +13486,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st305
 	st305:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof305
 		}
 	st_case_305:
-		// line scanner.go:12084
+		// line internal/php8/scanner.go:12092
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr505
@@ -13507,15 +13527,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st306
 	st306:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof306
 		}
 	st_case_306:
-		// line scanner.go:12125
+		// line internal/php8/scanner.go:12133
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr506
@@ -13548,7 +13568,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:248
+		// line internal/php8/scanner.rl:248
 		lex.act = 48
 		goto st307
 	st307:
@@ -13556,7 +13576,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof307
 		}
 	st_case_307:
-		// line scanner.go:12166
+		// line internal/php8/scanner.go:12174
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr508
@@ -13589,15 +13609,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st308
 	st308:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof308
 		}
 	st_case_308:
-		// line scanner.go:12207
+		// line internal/php8/scanner.go:12215
 		switch lex.data[(lex.p)] {
 		case 89:
 			goto tr509
@@ -13630,15 +13650,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st309
 	st309:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof309
 		}
 	st_case_309:
-		// line scanner.go:12248
+		// line internal/php8/scanner.go:12256
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr510
@@ -13671,7 +13691,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:250
+		// line internal/php8/scanner.rl:250
 		lex.act = 50
 		goto st310
 	st310:
@@ -13679,7 +13699,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof310
 		}
 	st_case_310:
-		// line scanner.go:12289
+		// line internal/php8/scanner.go:12297
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr512
@@ -13712,15 +13732,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st311
 	st311:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof311
 		}
 	st_case_311:
-		// line scanner.go:12330
+		// line internal/php8/scanner.go:12338
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr513
@@ -13753,15 +13773,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st312
 	st312:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof312
 		}
 	st_case_312:
-		// line scanner.go:12371
+		// line internal/php8/scanner.go:12379
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr514
@@ -13794,15 +13814,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st313
 	st313:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof313
 		}
 	st_case_313:
-		// line scanner.go:12412
+		// line internal/php8/scanner.go:12420
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr515
@@ -13835,15 +13855,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st314
 	st314:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof314
 		}
 	st_case_314:
-		// line scanner.go:12453
+		// line internal/php8/scanner.go:12461
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr516
@@ -13880,15 +13900,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st315
 	st315:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof315
 		}
 	st_case_315:
-		// line scanner.go:12498
+		// line internal/php8/scanner.go:12506
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr518
@@ -13921,15 +13941,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st316
 	st316:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof316
 		}
 	st_case_316:
-		// line scanner.go:12539
+		// line internal/php8/scanner.go:12547
 		switch lex.data[(lex.p)] {
 		case 66:
 			goto tr519
@@ -13962,15 +13982,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st317
 	st317:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof317
 		}
 	st_case_317:
-		// line scanner.go:12580
+		// line internal/php8/scanner.go:12588
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr520
@@ -14003,15 +14023,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st318
 	st318:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof318
 		}
 	st_case_318:
-		// line scanner.go:12621
+		// line internal/php8/scanner.go:12629
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr521
@@ -14044,15 +14064,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st319
 	st319:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof319
 		}
 	st_case_319:
-		// line scanner.go:12662
+		// line internal/php8/scanner.go:12670
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr522
@@ -14085,15 +14105,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st320
 	st320:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof320
 		}
 	st_case_320:
-		// line scanner.go:12703
+		// line internal/php8/scanner.go:12711
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr523
@@ -14126,15 +14146,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st321
 	st321:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof321
 		}
 	st_case_321:
-		// line scanner.go:12744
+		// line internal/php8/scanner.go:12752
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr524
@@ -14179,15 +14199,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st322
 	st322:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof322
 		}
 	st_case_322:
-		// line scanner.go:12797
+		// line internal/php8/scanner.go:12805
 		switch lex.data[(lex.p)] {
 		case 80:
 			goto tr528
@@ -14220,15 +14240,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st323
 	st323:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof323
 		}
 	st_case_323:
-		// line scanner.go:12838
+		// line internal/php8/scanner.go:12846
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr529
@@ -14261,15 +14281,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st324
 	st324:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof324
 		}
 	st_case_324:
-		// line scanner.go:12879
+		// line internal/php8/scanner.go:12887
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr530
@@ -14302,15 +14322,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st325
 	st325:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof325
 		}
 	st_case_325:
-		// line scanner.go:12920
+		// line internal/php8/scanner.go:12928
 		switch lex.data[(lex.p)] {
 		case 77:
 			goto tr531
@@ -14343,15 +14363,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st326
 	st326:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof326
 		}
 	st_case_326:
-		// line scanner.go:12961
+		// line internal/php8/scanner.go:12969
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr532
@@ -14384,15 +14404,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st327
 	st327:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof327
 		}
 	st_case_327:
-		// line scanner.go:13002
+		// line internal/php8/scanner.go:13010
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr533
@@ -14425,15 +14445,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st328
 	st328:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof328
 		}
 	st_case_328:
-		// line scanner.go:13043
+		// line internal/php8/scanner.go:13051
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr534
@@ -14466,15 +14486,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st329
 	st329:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof329
 		}
 	st_case_329:
-		// line scanner.go:13084
+		// line internal/php8/scanner.go:13092
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr535
@@ -14507,15 +14527,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st330
 	st330:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof330
 		}
 	st_case_330:
-		// line scanner.go:13125
+		// line internal/php8/scanner.go:13133
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr536
@@ -14556,15 +14576,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st331
 	st331:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof331
 		}
 	st_case_331:
-		// line scanner.go:13174
+		// line internal/php8/scanner.go:13182
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr539
@@ -14597,15 +14617,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st332
 	st332:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof332
 		}
 	st_case_332:
-		// line scanner.go:13215
+		// line internal/php8/scanner.go:13223
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr540
@@ -14638,15 +14658,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st333
 	st333:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof333
 		}
 	st_case_333:
-		// line scanner.go:13256
+		// line internal/php8/scanner.go:13264
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr541
@@ -14679,15 +14699,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st334
 	st334:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof334
 		}
 	st_case_334:
-		// line scanner.go:13297
+		// line internal/php8/scanner.go:13305
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr542
@@ -14720,15 +14740,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:282
-		lex.act = 82
+		// line internal/php8/scanner.rl:283
+		lex.act = 83
 		goto st335
 	st335:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof335
 		}
 	st_case_335:
-		// line scanner.go:13338
+		// line internal/php8/scanner.go:13346
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
@@ -14757,15 +14777,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st336
 	st336:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof336
 		}
 	st_case_336:
-		// line scanner.go:13375
+		// line internal/php8/scanner.go:13383
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr545
@@ -14798,15 +14818,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st337
 	st337:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof337
 		}
 	st_case_337:
-		// line scanner.go:13416
+		// line internal/php8/scanner.go:13424
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr546
@@ -14839,15 +14859,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st338
 	st338:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof338
 		}
 	st_case_338:
-		// line scanner.go:13457
+		// line internal/php8/scanner.go:13465
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr547
@@ -14880,15 +14900,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st339
 	st339:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof339
 		}
 	st_case_339:
-		// line scanner.go:13498
+		// line internal/php8/scanner.go:13506
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr548
@@ -14921,15 +14941,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st340
 	st340:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof340
 		}
 	st_case_340:
-		// line scanner.go:13539
+		// line internal/php8/scanner.go:13547
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr549
@@ -14962,15 +14982,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st341
 	st341:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof341
 		}
 	st_case_341:
-		// line scanner.go:13580
+		// line internal/php8/scanner.go:13588
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr550
@@ -15007,15 +15027,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st342
 	st342:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof342
 		}
 	st_case_342:
-		// line scanner.go:13625
+		// line internal/php8/scanner.go:13633
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr552
@@ -15048,15 +15068,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st343
 	st343:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof343
 		}
 	st_case_343:
-		// line scanner.go:13666
+		// line internal/php8/scanner.go:13674
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr553
@@ -15089,15 +15109,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st344
 	st344:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof344
 		}
 	st_case_344:
-		// line scanner.go:13707
+		// line internal/php8/scanner.go:13715
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr554
@@ -15130,15 +15150,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st345
 	st345:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof345
 		}
 	st_case_345:
-		// line scanner.go:13748
+		// line internal/php8/scanner.go:13756
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr555
@@ -15171,15 +15191,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st346
 	st346:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof346
 		}
 	st_case_346:
-		// line scanner.go:13789
+		// line internal/php8/scanner.go:13797
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr556
@@ -15212,15 +15232,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st347
 	st347:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof347
 		}
 	st_case_347:
-		// line scanner.go:13830
+		// line internal/php8/scanner.go:13838
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr557
@@ -15253,15 +15273,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st348
 	st348:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof348
 		}
 	st_case_348:
-		// line scanner.go:13871
+		// line internal/php8/scanner.go:13879
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr558
@@ -15294,15 +15314,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st349
 	st349:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof349
 		}
 	st_case_349:
-		// line scanner.go:13912
+		// line internal/php8/scanner.go:13920
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr559
@@ -15335,15 +15355,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st350
 	st350:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof350
 		}
 	st_case_350:
-		// line scanner.go:13953
+		// line internal/php8/scanner.go:13961
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr560
@@ -15376,15 +15396,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st351
 	st351:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof351
 		}
 	st_case_351:
-		// line scanner.go:13994
+		// line internal/php8/scanner.go:14002
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr561
@@ -15417,15 +15437,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st352
 	st352:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof352
 		}
 	st_case_352:
-		// line scanner.go:14035
+		// line internal/php8/scanner.go:14043
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr562
@@ -15458,15 +15478,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st353
 	st353:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof353
 		}
 	st_case_353:
-		// line scanner.go:14076
+		// line internal/php8/scanner.go:14084
 		switch lex.data[(lex.p)] {
 		case 70:
 			goto tr563
@@ -15499,15 +15519,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st354
 	st354:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof354
 		}
 	st_case_354:
-		// line scanner.go:14117
+		// line internal/php8/scanner.go:14125
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr564
@@ -15540,15 +15560,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st355
 	st355:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof355
 		}
 	st_case_355:
-		// line scanner.go:14158
+		// line internal/php8/scanner.go:14166
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr565
@@ -15581,15 +15601,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st356
 	st356:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof356
 		}
 	st_case_356:
-		// line scanner.go:14199
+		// line internal/php8/scanner.go:14207
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr566
@@ -15622,15 +15642,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st357
 	st357:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof357
 		}
 	st_case_357:
-		// line scanner.go:14240
+		// line internal/php8/scanner.go:14248
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr567
@@ -15663,15 +15683,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st358
 	st358:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof358
 		}
 	st_case_358:
-		// line scanner.go:14281
+		// line internal/php8/scanner.go:14289
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr568
@@ -15704,15 +15724,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st359
 	st359:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof359
 		}
 	st_case_359:
-		// line scanner.go:14322
+		// line internal/php8/scanner.go:14330
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr569
@@ -15745,15 +15765,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st360
 	st360:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof360
 		}
 	st_case_360:
-		// line scanner.go:14363
+		// line internal/php8/scanner.go:14371
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr570
@@ -15786,15 +15806,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st361
 	st361:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof361
 		}
 	st_case_361:
-		// line scanner.go:14404
+		// line internal/php8/scanner.go:14412
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr571
@@ -15827,15 +15847,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st362
 	st362:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof362
 		}
 	st_case_362:
-		// line scanner.go:14445
+		// line internal/php8/scanner.go:14453
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr572
@@ -15868,15 +15888,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st363
 	st363:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof363
 		}
 	st_case_363:
-		// line scanner.go:14486
+		// line internal/php8/scanner.go:14494
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr573
@@ -15909,15 +15929,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st364
 	st364:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof364
 		}
 	st_case_364:
-		// line scanner.go:14527
+		// line internal/php8/scanner.go:14535
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr574
@@ -15950,15 +15970,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st365
 	st365:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof365
 		}
 	st_case_365:
-		// line scanner.go:14568
+		// line internal/php8/scanner.go:14576
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr575
@@ -15991,15 +16011,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st366
 	st366:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof366
 		}
 	st_case_366:
-		// line scanner.go:14609
+		// line internal/php8/scanner.go:14617
 		switch lex.data[(lex.p)] {
 		case 72:
 			goto tr576
@@ -16032,15 +16052,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st367
 	st367:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof367
 		}
 	st_case_367:
-		// line scanner.go:14650
+		// line internal/php8/scanner.go:14658
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr577
@@ -16077,15 +16097,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st368
 	st368:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof368
 		}
 	st_case_368:
-		// line scanner.go:14695
+		// line internal/php8/scanner.go:14703
 		switch lex.data[(lex.p)] {
 		case 77:
 			goto tr579
@@ -16118,15 +16138,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st369
 	st369:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof369
 		}
 	st_case_369:
-		// line scanner.go:14736
+		// line internal/php8/scanner.go:14744
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr580
@@ -16159,15 +16179,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st370
 	st370:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof370
 		}
 	st_case_370:
-		// line scanner.go:14777
+		// line internal/php8/scanner.go:14785
 		switch lex.data[(lex.p)] {
 		case 83:
 			goto tr581
@@ -16200,15 +16220,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st371
 	st371:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof371
 		}
 	st_case_371:
-		// line scanner.go:14818
+		// line internal/php8/scanner.go:14826
 		switch lex.data[(lex.p)] {
 		case 80:
 			goto tr582
@@ -16241,15 +16261,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st372
 	st372:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof372
 		}
 	st_case_372:
-		// line scanner.go:14859
+		// line internal/php8/scanner.go:14867
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr583
@@ -16282,15 +16302,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st373
 	st373:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof373
 		}
 	st_case_373:
-		// line scanner.go:14900
+		// line internal/php8/scanner.go:14908
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr584
@@ -16323,15 +16343,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st374
 	st374:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof374
 		}
 	st_case_374:
-		// line scanner.go:14941
+		// line internal/php8/scanner.go:14949
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr585
@@ -16364,7 +16384,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:263
+		// line internal/php8/scanner.rl:263
 		lex.act = 63
 		goto st375
 	st375:
@@ -16372,7 +16392,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof375
 		}
 	st_case_375:
-		// line scanner.go:14982
+		// line internal/php8/scanner.go:14990
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st112
@@ -16422,7 +16442,7 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:214
+		// line internal/php8/scanner.rl:214
 		lex.act = 15
 		goto st376
 	st376:
@@ -16430,7 +16450,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof376
 		}
 	st_case_376:
-		// line scanner.go:15040
+		// line internal/php8/scanner.go:15048
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st112
@@ -16459,15 +16479,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st377
 	st377:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof377
 		}
 	st_case_377:
-		// line scanner.go:15077
+		// line internal/php8/scanner.go:15085
 		switch lex.data[(lex.p)] {
 		case 87:
 			goto tr589
@@ -16500,15 +16520,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st378
 	st378:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof378
 		}
 	st_case_378:
-		// line scanner.go:15118
+		// line internal/php8/scanner.go:15126
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr590
@@ -16541,15 +16561,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st379
 	st379:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof379
 		}
 	st_case_379:
-		// line scanner.go:15159
+		// line internal/php8/scanner.go:15167
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr591
@@ -16586,15 +16606,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st380
 	st380:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof380
 		}
 	st_case_380:
-		// line scanner.go:15204
+		// line internal/php8/scanner.go:15212
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr593
@@ -16631,15 +16651,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st381
 	st381:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof381
 		}
 	st_case_381:
-		// line scanner.go:15249
+		// line internal/php8/scanner.go:15257
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr595
@@ -16676,15 +16696,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st382
 	st382:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof382
 		}
 	st_case_382:
-		// line scanner.go:15294
+		// line internal/php8/scanner.go:15302
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr597
@@ -16717,15 +16737,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st383
 	st383:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof383
 		}
 	st_case_383:
-		// line scanner.go:15335
+		// line internal/php8/scanner.go:15343
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr598
@@ -16758,15 +16778,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st384
 	st384:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof384
 		}
 	st_case_384:
-		// line scanner.go:15376
+		// line internal/php8/scanner.go:15384
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr599
@@ -16799,15 +16819,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st385
 	st385:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof385
 		}
 	st_case_385:
-		// line scanner.go:15417
+		// line internal/php8/scanner.go:15425
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr600
@@ -16840,15 +16860,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st386
 	st386:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof386
 		}
 	st_case_386:
-		// line scanner.go:15458
+		// line internal/php8/scanner.go:15466
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr601
@@ -16881,15 +16901,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st387
 	st387:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof387
 		}
 	st_case_387:
-		// line scanner.go:15499
+		// line internal/php8/scanner.go:15507
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr602
@@ -16922,15 +16942,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st388
 	st388:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof388
 		}
 	st_case_388:
-		// line scanner.go:15540
+		// line internal/php8/scanner.go:15548
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr603
@@ -16963,15 +16983,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st389
 	st389:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof389
 		}
 	st_case_389:
-		// line scanner.go:15581
+		// line internal/php8/scanner.go:15589
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr604
@@ -17004,15 +17024,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st390
 	st390:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof390
 		}
 	st_case_390:
-		// line scanner.go:15622
+		// line internal/php8/scanner.go:15630
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr605
@@ -17045,15 +17065,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st391
 	st391:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof391
 		}
 	st_case_391:
-		// line scanner.go:15663
+		// line internal/php8/scanner.go:15671
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr606
@@ -17086,15 +17106,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st392
 	st392:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof392
 		}
 	st_case_392:
-		// line scanner.go:15704
+		// line internal/php8/scanner.go:15712
 		switch lex.data[(lex.p)] {
 		case 66:
 			goto tr607
@@ -17127,15 +17147,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st393
 	st393:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof393
 		}
 	st_case_393:
-		// line scanner.go:15745
+		// line internal/php8/scanner.go:15753
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr608
@@ -17168,15 +17188,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st394
 	st394:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof394
 		}
 	st_case_394:
-		// line scanner.go:15786
+		// line internal/php8/scanner.go:15794
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr609
@@ -17209,15 +17229,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st395
 	st395:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof395
 		}
 	st_case_395:
-		// line scanner.go:15827
+		// line internal/php8/scanner.go:15835
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr610
@@ -17250,15 +17270,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st396
 	st396:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof396
 		}
 	st_case_396:
-		// line scanner.go:15868
+		// line internal/php8/scanner.go:15876
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr611
@@ -17291,15 +17311,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st397
 	st397:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof397
 		}
 	st_case_397:
-		// line scanner.go:15909
+		// line internal/php8/scanner.go:15917
 		switch lex.data[(lex.p)] {
 		case 65:
 			goto tr612
@@ -17340,15 +17360,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st398
 	st398:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof398
 		}
 	st_case_398:
-		// line scanner.go:15958
+		// line internal/php8/scanner.go:15966
 		switch lex.data[(lex.p)] {
 		case 68:
 			goto tr615
@@ -17381,15 +17401,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st399
 	st399:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof399
 		}
 	st_case_399:
-		// line scanner.go:15999
+		// line internal/php8/scanner.go:16007
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr616
@@ -17422,15 +17442,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st400
 	st400:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof400
 		}
 	st_case_400:
-		// line scanner.go:16040
+		// line internal/php8/scanner.go:16048
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr617
@@ -17463,15 +17483,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st401
 	st401:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof401
 		}
 	st_case_401:
-		// line scanner.go:16081
+		// line internal/php8/scanner.go:16089
 		switch lex.data[(lex.p)] {
 		case 76:
 			goto tr618
@@ -17504,15 +17524,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st402
 	st402:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof402
 		}
 	st_case_402:
-		// line scanner.go:16122
+		// line internal/php8/scanner.go:16130
 		switch lex.data[(lex.p)] {
 		case 89:
 			goto tr619
@@ -17545,15 +17565,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st403
 	st403:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof403
 		}
 	st_case_403:
-		// line scanner.go:16163
+		// line internal/php8/scanner.go:16171
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr620
@@ -17586,15 +17606,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st404
 	st404:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof404
 		}
 	st_case_404:
-		// line scanner.go:16204
+		// line internal/php8/scanner.go:16212
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr621
@@ -17627,15 +17647,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st405
 	st405:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof405
 		}
 	st_case_405:
-		// line scanner.go:16245
+		// line internal/php8/scanner.go:16253
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr622
@@ -17668,15 +17688,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st406
 	st406:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof406
 		}
 	st_case_406:
-		// line scanner.go:16286
+		// line internal/php8/scanner.go:16294
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr623
@@ -17709,15 +17729,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:284
-		lex.act = 84
+		// line internal/php8/scanner.rl:285
+		lex.act = 85
 		goto st407
 	st407:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof407
 		}
 	st_case_407:
-		// line scanner.go:16327
+		// line internal/php8/scanner.go:16335
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
@@ -17746,15 +17766,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st408
 	st408:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof408
 		}
 	st_case_408:
-		// line scanner.go:16364
+		// line internal/php8/scanner.go:16372
 		switch lex.data[(lex.p)] {
 		case 79:
 			goto tr626
@@ -17787,15 +17807,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st409
 	st409:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof409
 		}
 	st_case_409:
-		// line scanner.go:16405
+		// line internal/php8/scanner.go:16413
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr627
@@ -17828,15 +17848,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st410
 	st410:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof410
 		}
 	st_case_410:
-		// line scanner.go:16446
+		// line internal/php8/scanner.go:16454
 		switch lex.data[(lex.p)] {
 		case 67:
 			goto tr628
@@ -17869,15 +17889,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st411
 	st411:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof411
 		}
 	st_case_411:
-		// line scanner.go:16487
+		// line internal/php8/scanner.go:16495
 		switch lex.data[(lex.p)] {
 		case 69:
 			goto tr629
@@ -17910,15 +17930,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st412
 	st412:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof412
 		}
 	st_case_412:
-		// line scanner.go:16528
+		// line internal/php8/scanner.go:16536
 		switch lex.data[(lex.p)] {
 		case 85:
 			goto tr630
@@ -17951,15 +17971,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st413
 	st413:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof413
 		}
 	st_case_413:
-		// line scanner.go:16569
+		// line internal/php8/scanner.go:16577
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto tr631
@@ -17992,15 +18012,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st414
 	st414:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof414
 		}
 	st_case_414:
-		// line scanner.go:16610
+		// line internal/php8/scanner.go:16618
 		switch lex.data[(lex.p)] {
 		case 78:
 			goto tr632
@@ -18033,28 +18053,32 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st415
 	st415:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof415
 		}
 	st_case_415:
-		// line scanner.go:16651
+		// line internal/php8/scanner.go:16659
 		switch lex.data[(lex.p)] {
-		case 84:
+		case 69:
 			goto tr633
-		case 87:
+		case 84:
 			goto tr634
+		case 87:
+			goto tr635
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
+		case 101:
 			goto tr633
-		case 119:
+		case 116:
 			goto tr634
+		case 119:
+			goto tr635
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18078,56 +18102,15 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st416
 	st416:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof416
 		}
 	st_case_416:
-		// line scanner.go:16696
-		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr635
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr635
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr635:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st417
-	st417:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof417
-		}
-	st_case_417:
-		// line scanner.go:16737
+		// line internal/php8/scanner.go:16708
 		switch lex.data[(lex.p)] {
 		case 84:
 			goto tr636
@@ -18156,27 +18139,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr636:
+	tr634:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st418
-	st418:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st417
+	st417:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof418
+			goto _test_eof417
 		}
-	st_case_418:
-		// line scanner.go:16778
+	st_case_417:
+		// line internal/php8/scanner.go:16749
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 65:
 			goto tr637
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 97:
 			goto tr637
 		}
 		switch {
@@ -18201,23 +18184,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st419
-	st419:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st418
+	st418:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof419
+			goto _test_eof418
 		}
-	st_case_419:
-		// line scanner.go:16819
+	st_case_418:
+		// line internal/php8/scanner.go:16790
 		switch lex.data[(lex.p)] {
-		case 67:
+		case 84:
 			goto tr638
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 99:
+		case 116:
 			goto tr638
 		}
 		switch {
@@ -18238,19 +18221,19 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr634:
+	tr638:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st420
-	st420:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st419
+	st419:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof420
+			goto _test_eof419
 		}
-	st_case_420:
-		// line scanner.go:16860
+	st_case_419:
+		// line internal/php8/scanner.go:16831
 		switch lex.data[(lex.p)] {
 		case 73:
 			goto tr639
@@ -18283,23 +18266,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st421
-	st421:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st420
+	st420:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof421
+			goto _test_eof420
 		}
-	st_case_421:
-		// line scanner.go:16901
+	st_case_420:
+		// line internal/php8/scanner.go:16872
 		switch lex.data[(lex.p)] {
-		case 84:
+		case 67:
 			goto tr640
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
+		case 99:
 			goto tr640
 		}
 		switch {
@@ -18320,27 +18303,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr640:
+	tr635:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st422
-	st422:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st421
+	st421:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof422
+			goto _test_eof421
 		}
-	st_case_422:
-		// line scanner.go:16942
+	st_case_421:
+		// line internal/php8/scanner.go:16913
 		switch lex.data[(lex.p)] {
-		case 67:
+		case 73:
 			goto tr641
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 99:
+		case 105:
 			goto tr641
 		}
 		switch {
@@ -18365,23 +18348,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st423
-	st423:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st422
+	st422:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof423
+			goto _test_eof422
 		}
-	st_case_423:
-		// line scanner.go:16983
+	st_case_422:
+		// line internal/php8/scanner.go:16954
 		switch lex.data[(lex.p)] {
-		case 72:
+		case 84:
 			goto tr642
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 104:
+		case 116:
 			goto tr642
 		}
 		switch {
@@ -18402,32 +18385,28 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr266:
+	tr642:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st424
-	st424:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st423
+	st423:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof424
+			goto _test_eof423
 		}
-	st_case_424:
-		// line scanner.go:17024
+	st_case_423:
+		// line internal/php8/scanner.go:16995
 		switch lex.data[(lex.p)] {
-		case 72:
+		case 67:
 			goto tr643
-		case 82:
-			goto tr644
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 104:
+		case 99:
 			goto tr643
-		case 114:
-			goto tr644
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18451,24 +18430,69 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st424
+	st424:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof424
+		}
+	st_case_424:
+		// line internal/php8/scanner.go:17036
+		switch lex.data[(lex.p)] {
+		case 72:
+			goto tr644
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 104:
+			goto tr644
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr266:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st425
 	st425:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof425
 		}
 	st_case_425:
-		// line scanner.go:17069
+		// line internal/php8/scanner.go:17077
 		switch lex.data[(lex.p)] {
-		case 82:
+		case 72:
 			goto tr645
+		case 82:
+			goto tr646
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 114:
+		case 104:
 			goto tr645
+		case 114:
+			goto tr646
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18492,24 +18516,24 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st426
 	st426:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof426
 		}
 	st_case_426:
-		// line scanner.go:17110
+		// line internal/php8/scanner.go:17122
 		switch lex.data[(lex.p)] {
-		case 79:
-			goto tr646
+		case 82:
+			goto tr647
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 111:
-			goto tr646
+		case 114:
+			goto tr647
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18529,73 +18553,28 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr646:
+	tr647:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st427
 	st427:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof427
 		}
 	st_case_427:
-		// line scanner.go:17151
+		// line internal/php8/scanner.go:17163
 		switch lex.data[(lex.p)] {
-		case 87:
-			goto tr647
+		case 79:
+			goto tr648
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 119:
-			goto tr647
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr644:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st428
-	st428:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof428
-		}
-	st_case_428:
-		// line scanner.go:17192
-		switch lex.data[(lex.p)] {
-		case 65:
+		case 111:
 			goto tr648
-		case 89:
-			goto tr649
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr648
-		case 121:
-			goto tr649
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18619,24 +18598,69 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st428
+	st428:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof428
+		}
+	st_case_428:
+		// line internal/php8/scanner.go:17204
+		switch lex.data[(lex.p)] {
+		case 87:
+			goto tr649
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 119:
+			goto tr649
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr646:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st429
 	st429:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof429
 		}
 	st_case_429:
-		// line scanner.go:17237
+		// line internal/php8/scanner.go:17245
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 65:
 			goto tr650
+		case 89:
+			goto tr651
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 97:
 			goto tr650
+		case 121:
+			goto tr651
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18660,69 +18684,24 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st430
 	st430:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof430
 		}
 	st_case_430:
-		// line scanner.go:17278
+		// line internal/php8/scanner.go:17290
 		switch lex.data[(lex.p)] {
-		case 84:
-			goto tr651
+		case 73:
+			goto tr652
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
-			goto tr651
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr267:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st431
-	st431:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof431
-		}
-	st_case_431:
-		// line scanner.go:17319
-		switch lex.data[(lex.p)] {
-		case 78:
+		case 105:
 			goto tr652
-		case 83:
-			goto tr653
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 110:
-			goto tr652
-		case 115:
-			goto tr653
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18746,24 +18725,69 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st431
+	st431:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof431
+		}
+	st_case_431:
+		// line internal/php8/scanner.go:17331
+		switch lex.data[(lex.p)] {
+		case 84:
+			goto tr653
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 116:
+			goto tr653
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr267:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st432
 	st432:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof432
 		}
 	st_case_432:
-		// line scanner.go:17364
+		// line internal/php8/scanner.go:17372
 		switch lex.data[(lex.p)] {
-		case 83:
+		case 78:
 			goto tr654
+		case 83:
+			goto tr655
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 115:
+		case 110:
 			goto tr654
+		case 115:
+			goto tr655
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18787,24 +18811,106 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st433
 	st433:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof433
 		}
 	st_case_433:
-		// line scanner.go:17405
+		// line internal/php8/scanner.go:17417
+		switch lex.data[(lex.p)] {
+		case 83:
+			goto tr656
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 115:
+			goto tr656
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr656:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st434
+	st434:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof434
+		}
+	st_case_434:
+		// line internal/php8/scanner.go:17458
 		switch lex.data[(lex.p)] {
 		case 69:
-			goto tr655
+			goto tr657
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
 		case 101:
-			goto tr655
+			goto tr657
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr657:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st435
+	st435:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof435
+		}
+	st_case_435:
+		// line internal/php8/scanner.go:17499
+		switch lex.data[(lex.p)] {
+		case 84:
+			goto tr658
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 116:
+			goto tr658
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18828,65 +18934,24 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st434
-	st434:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st436
+	st436:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof434
+			goto _test_eof436
 		}
-	st_case_434:
-		// line scanner.go:17446
-		switch lex.data[(lex.p)] {
-		case 84:
-			goto tr656
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 116:
-			goto tr656
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr653:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st435
-	st435:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof435
-		}
-	st_case_435:
-		// line scanner.go:17487
+	st_case_436:
+		// line internal/php8/scanner.go:17540
 		switch lex.data[(lex.p)] {
 		case 69:
-			goto tr657
+			goto tr659
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
 		case 101:
-			goto tr657
+			goto tr659
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -18910,105 +18975,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st436
-	st436:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof436
-		}
-	st_case_436:
-		// line scanner.go:17528
-		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr658
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr658
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr658:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st437
 	st437:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof437
 		}
 	st_case_437:
-		// line scanner.go:17569
+		// line internal/php8/scanner.go:17581
 		switch lex.data[(lex.p)] {
-		case 82:
-			goto tr659
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 114:
-			goto tr659
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr269:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st438
-	st438:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof438
-		}
-	st_case_438:
-		// line scanner.go:17610
-		switch lex.data[(lex.p)] {
-		case 72:
+		case 65:
 			goto tr660
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 104:
+		case 97:
 			goto tr660
 		}
 		switch {
@@ -19033,23 +19016,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st439
-	st439:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st438
+	st438:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof439
+			goto _test_eof438
 		}
-	st_case_439:
-		// line scanner.go:17651
+	st_case_438:
+		// line internal/php8/scanner.go:17622
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 82:
 			goto tr661
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 114:
 			goto tr661
 		}
 		switch {
@@ -19070,27 +19053,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr661:
+	tr269:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st440
-	st440:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st439
+	st439:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof440
+			goto _test_eof439
 		}
-	st_case_440:
-		// line scanner.go:17692
+	st_case_439:
+		// line internal/php8/scanner.go:17663
 		switch lex.data[(lex.p)] {
-		case 76:
+		case 72:
 			goto tr662
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 108:
+		case 104:
 			goto tr662
 		}
 		switch {
@@ -19115,23 +19098,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st441
-	st441:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st440
+	st440:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof441
+			goto _test_eof440
 		}
-	st_case_441:
-		// line scanner.go:17733
+	st_case_440:
+		// line internal/php8/scanner.go:17704
 		switch lex.data[(lex.p)] {
-		case 69:
+		case 73:
 			goto tr663
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 105:
 			goto tr663
 		}
 		switch {
@@ -19152,27 +19135,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr270:
+	tr663:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st442
-	st442:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st441
+	st441:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof442
+			goto _test_eof441
 		}
-	st_case_442:
-		// line scanner.go:17774
+	st_case_441:
+		// line internal/php8/scanner.go:17745
 		switch lex.data[(lex.p)] {
-		case 79:
+		case 76:
 			goto tr664
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 111:
+		case 108:
 			goto tr664
 		}
 		switch {
@@ -19197,23 +19180,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st443
-	st443:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st442
+	st442:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof443
+			goto _test_eof442
 		}
-	st_case_443:
-		// line scanner.go:17815
+	st_case_442:
+		// line internal/php8/scanner.go:17786
 		switch lex.data[(lex.p)] {
-		case 82:
+		case 69:
 			goto tr665
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 114:
+		case 101:
 			goto tr665
 		}
 		switch {
@@ -19234,27 +19217,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr271:
+	tr270:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st444
-	st444:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st443
+	st443:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof444
+			goto _test_eof443
 		}
-	st_case_444:
-		// line scanner.go:17856
+	st_case_443:
+		// line internal/php8/scanner.go:17827
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 79:
 			goto tr666
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 111:
 			goto tr666
 		}
 		switch {
@@ -19279,23 +19262,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st445
-	st445:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st444
+	st444:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof445
+			goto _test_eof444
 		}
-	st_case_445:
-		// line scanner.go:17897
+	st_case_444:
+		// line internal/php8/scanner.go:17868
 		switch lex.data[(lex.p)] {
-		case 69:
+		case 82:
 			goto tr667
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 114:
 			goto tr667
 		}
 		switch {
@@ -19316,27 +19299,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr667:
+	tr271:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st446
-	st446:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st445
+	st445:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof446
+			goto _test_eof445
 		}
-	st_case_446:
-		// line scanner.go:17938
+	st_case_445:
+		// line internal/php8/scanner.go:17909
 		switch lex.data[(lex.p)] {
-		case 76:
+		case 73:
 			goto tr668
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 108:
+		case 105:
 			goto tr668
 		}
 		switch {
@@ -19361,23 +19344,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st447
-	st447:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st446
+	st446:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof447
+			goto _test_eof446
 		}
-	st_case_447:
-		// line scanner.go:17979
+	st_case_446:
+		// line internal/php8/scanner.go:17950
 		switch lex.data[(lex.p)] {
-		case 68:
+		case 69:
 			goto tr669
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 100:
+		case 101:
 			goto tr669
 		}
 		switch {
@@ -19402,15 +19385,97 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:281
-		lex.act = 81
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st447
+	st447:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof447
+		}
+	st_case_447:
+		// line internal/php8/scanner.go:17991
+		switch lex.data[(lex.p)] {
+		case 76:
+			goto tr670
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 108:
+			goto tr670
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr670:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st448
 	st448:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof448
 		}
 	st_case_448:
-		// line scanner.go:18020
+		// line internal/php8/scanner.go:18032
+		switch lex.data[(lex.p)] {
+		case 68:
+			goto tr671
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 100:
+			goto tr671
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr671:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:282
+		lex.act = 82
+		goto st449
+	st449:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof449
+		}
+	st_case_449:
+		// line internal/php8/scanner.go:18073
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr164
@@ -19421,7 +19486,7 @@ func (lex *Lexer) Lex() *token.Token {
 		case 92:
 			goto st96
 		case 96:
-			goto tr670
+			goto tr672
 		}
 		switch {
 		case lex.data[(lex.p)] < 14:
@@ -19431,27 +19496,27 @@ func (lex *Lexer) Lex() *token.Token {
 					goto st113
 				}
 			default:
-				goto tr670
+				goto tr672
 			}
 		case lex.data[(lex.p)] > 47:
 			switch {
 			case lex.data[(lex.p)] < 91:
 				if 58 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 64 {
-					goto tr670
+					goto tr672
 				}
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr670
+					goto tr672
 				}
 			default:
-				goto tr670
+				goto tr672
 			}
 		default:
-			goto tr670
+			goto tr672
 		}
 		goto tr257
 	tr167:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st113
 	st113:
@@ -19459,7 +19524,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof113
 		}
 	st_case_113:
-		// line scanner.go:18069
+		// line internal/php8/scanner.go:18122
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr164
@@ -19477,7 +19542,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr162
 	tr164:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -19489,9 +19554,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st114
 	tr168:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -19507,7 +19572,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof114
 		}
 	st_case_114:
-		// line scanner.go:18117
+		// line internal/php8/scanner.go:18170
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr168
@@ -19525,7 +19590,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto tr162
 	tr165:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -19537,9 +19602,9 @@ func (lex *Lexer) Lex() *token.Token {
 
 		goto st115
 	tr169:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -19555,13 +19620,13 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof115
 		}
 	st_case_115:
-		// line scanner.go:18165
+		// line internal/php8/scanner.go:18218
 		if lex.data[(lex.p)] == 10 {
 			goto tr164
 		}
 		goto tr162
 	tr170:
-		// line scanner.rl:55
+		// line internal/php8/scanner.rl:55
 
 		goto st116
 	st116:
@@ -19569,7 +19634,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof116
 		}
 	st_case_116:
-		// line scanner.go:18179
+		// line internal/php8/scanner.go:18232
 		switch lex.data[(lex.p)] {
 		case 82:
 			goto st117
@@ -19601,60 +19666,60 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr173
 		}
 		goto tr162
-	st449:
+	st450:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof449
+			goto _test_eof450
 		}
-	st_case_449:
+	st_case_450:
 		if lex.data[(lex.p)] == 96 {
-			goto tr671
+			goto tr673
 		}
 		switch {
 		case lex.data[(lex.p)] < 91:
 			if lex.data[(lex.p)] <= 64 {
-				goto tr671
+				goto tr673
 			}
 		case lex.data[(lex.p)] > 94:
 			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-				goto tr671
+				goto tr673
 			}
 		default:
-			goto tr671
+			goto tr673
 		}
 		goto tr175
 	tr175:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st450
-	st450:
+		goto st451
+	st451:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof450
+			goto _test_eof451
 		}
-	st_case_450:
-		// line scanner.go:18242
+	st_case_451:
+		// line internal/php8/scanner.go:18295
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st119
 		case 96:
-			goto tr672
+			goto tr674
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr672
+				goto tr674
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr672
+					goto tr674
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr672
+				goto tr674
 			}
 		default:
-			goto tr672
+			goto tr674
 		}
 		goto tr175
 	st119:
@@ -19678,33 +19743,33 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr174
 		}
 		goto tr175
-	st451:
+	st452:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof451
+			goto _test_eof452
 		}
-	st_case_451:
+	st_case_452:
 		if lex.data[(lex.p)] == 61 {
-			goto tr674
+			goto tr676
 		}
 		goto tr286
 	tr274:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st452
-	st452:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st453
+	st453:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof452
+			goto _test_eof453
 		}
-	st_case_452:
-		// line scanner.go:18309
+	st_case_453:
+		// line internal/php8/scanner.go:18362
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr675
+			goto tr677
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -19724,97 +19789,56 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr675:
+	tr677:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st453
-	st453:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof453
-		}
-	st_case_453:
-		// line scanner.go:18346
-		switch lex.data[(lex.p)] {
-		case 67:
-			goto tr676
-		case 68:
-			goto tr677
-		case 70:
-			goto tr678
-		case 72:
-			goto tr679
-		case 76:
-			goto tr680
-		case 77:
-			goto tr681
-		case 78:
-			goto tr682
-		case 84:
-			goto tr683
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 99:
-			goto tr676
-		case 100:
-			goto tr677
-		case 102:
-			goto tr678
-		case 104:
-			goto tr679
-		case 108:
-			goto tr680
-		case 109:
-			goto tr681
-		case 110:
-			goto tr682
-		case 116:
-			goto tr683
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr676:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st454
 	st454:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof454
 		}
 	st_case_454:
-		// line scanner.go:18415
+		// line internal/php8/scanner.go:18399
 		switch lex.data[(lex.p)] {
+		case 67:
+			goto tr678
+		case 68:
+			goto tr679
+		case 70:
+			goto tr680
+		case 72:
+			goto tr681
 		case 76:
+			goto tr682
+		case 77:
+			goto tr683
+		case 78:
 			goto tr684
+		case 84:
+			goto tr685
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
+		case 99:
+			goto tr678
+		case 100:
+			goto tr679
+		case 102:
+			goto tr680
+		case 104:
+			goto tr681
 		case 108:
+			goto tr682
+		case 109:
+			goto tr683
+		case 110:
 			goto tr684
+		case 116:
+			goto tr685
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -19834,68 +19858,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr684:
+	tr678:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st455
 	st455:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof455
 		}
 	st_case_455:
-		// line scanner.go:18456
+		// line internal/php8/scanner.go:18468
 		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr685
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr685
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr685:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st456
-	st456:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof456
-		}
-	st_case_456:
-		// line scanner.go:18497
-		switch lex.data[(lex.p)] {
-		case 83:
+		case 76:
 			goto tr686
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 115:
+		case 108:
 			goto tr686
 		}
 		switch {
@@ -19920,23 +19903,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st457
-	st457:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st456
+	st456:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof457
+			goto _test_eof456
 		}
-	st_case_457:
-		// line scanner.go:18538
+	st_case_456:
+		// line internal/php8/scanner.go:18509
 		switch lex.data[(lex.p)] {
-		case 83:
+		case 65:
 			goto tr687
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 115:
+		case 97:
 			goto tr687
 		}
 		switch {
@@ -19961,19 +19944,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st458
-	st458:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st457
+	st457:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof458
+			goto _test_eof457
 		}
-	st_case_458:
-		// line scanner.go:18579
+	st_case_457:
+		// line internal/php8/scanner.go:18550
 		switch lex.data[(lex.p)] {
+		case 83:
+			goto tr688
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 115:
 			goto tr688
 		}
 		switch {
@@ -19983,7 +19970,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -19998,19 +19985,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st459
-	st459:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st458
+	st458:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof459
+			goto _test_eof458
 		}
-	st_case_459:
-		// line scanner.go:18616
+	st_case_458:
+		// line internal/php8/scanner.go:18591
 		switch lex.data[(lex.p)] {
+		case 83:
+			goto tr689
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 115:
 			goto tr689
 		}
 		switch {
@@ -20020,7 +20011,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20031,27 +20022,23 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr677:
+	tr689:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st460
-	st460:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st459
+	st459:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof460
+			goto _test_eof459
 		}
-	st_case_460:
-		// line scanner.go:18653
+	st_case_459:
+		// line internal/php8/scanner.go:18632
 		switch lex.data[(lex.p)] {
-		case 73:
-			goto tr690
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 105:
+		case 95:
 			goto tr690
 		}
 		switch {
@@ -20061,7 +20048,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20076,23 +20063,19 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st461
-	st461:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st460
+	st460:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof461
+			goto _test_eof460
 		}
-	st_case_461:
-		// line scanner.go:18694
+	st_case_460:
+		// line internal/php8/scanner.go:18669
 		switch lex.data[(lex.p)] {
-		case 82:
-			goto tr691
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 114:
+		case 95:
 			goto tr691
 		}
 		switch {
@@ -20102,7 +20085,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20113,23 +20096,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr691:
+	tr679:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st462
-	st462:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st461
+	st461:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof462
+			goto _test_eof461
 		}
-	st_case_462:
-		// line scanner.go:18735
+	st_case_461:
+		// line internal/php8/scanner.go:18706
 		switch lex.data[(lex.p)] {
+		case 73:
+			goto tr692
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 105:
 			goto tr692
 		}
 		switch {
@@ -20139,7 +20126,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20154,65 +20141,24 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st463
-	st463:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st462
+	st462:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof463
+			goto _test_eof462
 		}
-	st_case_463:
-		// line scanner.go:18772
+	st_case_462:
+		// line internal/php8/scanner.go:18747
 		switch lex.data[(lex.p)] {
-		case 92:
-			goto st96
-		case 95:
+		case 82:
 			goto tr693
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 96:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr678:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st464
-	st464:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof464
-		}
-	st_case_464:
-		// line scanner.go:18809
-		switch lex.data[(lex.p)] {
-		case 73:
-			goto tr694
-		case 85:
-			goto tr695
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
-			goto tr694
-		case 117:
-			goto tr695
+		case 114:
+			goto tr693
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20232,28 +20178,106 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
+	tr693:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st463
+	st463:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof463
+		}
+	st_case_463:
+		// line internal/php8/scanner.go:18788
+		switch lex.data[(lex.p)] {
+		case 92:
+			goto st96
+		case 95:
+			goto tr694
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 96:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
 	tr694:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st464
+	st464:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof464
+		}
+	st_case_464:
+		// line internal/php8/scanner.go:18825
+		switch lex.data[(lex.p)] {
+		case 92:
+			goto st96
+		case 95:
+			goto tr695
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 96:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr680:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st465
 	st465:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof465
 		}
 	st_case_465:
-		// line scanner.go:18854
+		// line internal/php8/scanner.go:18862
 		switch lex.data[(lex.p)] {
-		case 76:
+		case 73:
 			goto tr696
+		case 85:
+			goto tr697
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 108:
+		case 105:
 			goto tr696
+		case 117:
+			goto tr697
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20277,60 +20301,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st466
 	st466:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof466
 		}
 	st_case_466:
-		// line scanner.go:18895
+		// line internal/php8/scanner.go:18907
 		switch lex.data[(lex.p)] {
-		case 69:
-			goto tr697
+		case 76:
+			goto tr698
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
-			goto tr697
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr697:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st467
-	st467:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof467
-		}
-	st_case_467:
-		// line scanner.go:18936
-		switch lex.data[(lex.p)] {
-		case 92:
-			goto st96
-		case 95:
+		case 108:
 			goto tr698
 		}
 		switch {
@@ -20340,7 +20327,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20355,20 +20342,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st467
+	st467:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof467
+		}
+	st_case_467:
+		// line internal/php8/scanner.go:18948
+		switch lex.data[(lex.p)] {
+		case 69:
+			goto tr699
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 101:
+			goto tr699
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr699:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st468
 	st468:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof468
 		}
 	st_case_468:
-		// line scanner.go:18973
+		// line internal/php8/scanner.go:18989
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr699
+			goto tr700
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20388,28 +20416,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr695:
+	tr700:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st469
 	st469:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof469
 		}
 	st_case_469:
-		// line scanner.go:19010
+		// line internal/php8/scanner.go:19026
 		switch lex.data[(lex.p)] {
-		case 78:
-			goto tr700
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 110:
-			goto tr700
+		case 95:
+			goto tr701
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20418,7 +20442,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20429,68 +20453,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr700:
+	tr697:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st470
 	st470:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof470
 		}
 	st_case_470:
-		// line scanner.go:19051
+		// line internal/php8/scanner.go:19063
 		switch lex.data[(lex.p)] {
-		case 67:
-			goto tr701
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 99:
-			goto tr701
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr701:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st471
-	st471:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof471
-		}
-	st_case_471:
-		// line scanner.go:19092
-		switch lex.data[(lex.p)] {
-		case 84:
+		case 78:
 			goto tr702
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
+		case 110:
 			goto tr702
 		}
 		switch {
@@ -20515,23 +20498,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st472
-	st472:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st471
+	st471:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof472
+			goto _test_eof471
 		}
-	st_case_472:
-		// line scanner.go:19133
+	st_case_471:
+		// line internal/php8/scanner.go:19104
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 67:
 			goto tr703
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 99:
 			goto tr703
 		}
 		switch {
@@ -20556,23 +20539,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st473
-	st473:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st472
+	st472:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof473
+			goto _test_eof472
 		}
-	st_case_473:
-		// line scanner.go:19174
+	st_case_472:
+		// line internal/php8/scanner.go:19145
 		switch lex.data[(lex.p)] {
-		case 79:
+		case 84:
 			goto tr704
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 111:
+		case 116:
 			goto tr704
 		}
 		switch {
@@ -20597,23 +20580,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st474
-	st474:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st473
+	st473:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof474
+			goto _test_eof473
 		}
-	st_case_474:
-		// line scanner.go:19215
+	st_case_473:
+		// line internal/php8/scanner.go:19186
 		switch lex.data[(lex.p)] {
-		case 78:
+		case 73:
 			goto tr705
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 110:
+		case 105:
 			goto tr705
 		}
 		switch {
@@ -20638,19 +20621,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st475
-	st475:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st474
+	st474:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof475
+			goto _test_eof474
 		}
-	st_case_475:
-		// line scanner.go:19256
+	st_case_474:
+		// line internal/php8/scanner.go:19227
 		switch lex.data[(lex.p)] {
+		case 79:
+			goto tr706
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 111:
 			goto tr706
 		}
 		switch {
@@ -20660,7 +20647,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20675,20 +20662,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st475
+	st475:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof475
+		}
+	st_case_475:
+		// line internal/php8/scanner.go:19268
+		switch lex.data[(lex.p)] {
+		case 78:
+			goto tr707
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 110:
+			goto tr707
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr707:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st476
 	st476:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof476
 		}
 	st_case_476:
-		// line scanner.go:19293
+		// line internal/php8/scanner.go:19309
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr707
+			goto tr708
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20708,28 +20736,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr679:
+	tr708:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st477
 	st477:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof477
 		}
 	st_case_477:
-		// line scanner.go:19330
+		// line internal/php8/scanner.go:19346
 		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr708
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr708
+		case 95:
+			goto tr709
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -20738,7 +20762,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20749,68 +20773,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr708:
+	tr681:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st478
 	st478:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof478
 		}
 	st_case_478:
-		// line scanner.go:19371
+		// line internal/php8/scanner.go:19383
 		switch lex.data[(lex.p)] {
-		case 76:
-			goto tr709
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 108:
-			goto tr709
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr709:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st479
-	st479:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof479
-		}
-	st_case_479:
-		// line scanner.go:19412
-		switch lex.data[(lex.p)] {
-		case 84:
+		case 65:
 			goto tr710
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
+		case 97:
 			goto tr710
 		}
 		switch {
@@ -20835,19 +20818,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st480
-	st480:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st479
+	st479:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof480
+			goto _test_eof479
 		}
-	st_case_480:
-		// line scanner.go:19453
+	st_case_479:
+		// line internal/php8/scanner.go:19424
 		switch lex.data[(lex.p)] {
+		case 76:
+			goto tr711
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 108:
 			goto tr711
 		}
 		switch {
@@ -20857,7 +20844,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20872,23 +20859,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st481
-	st481:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st480
+	st480:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof481
+			goto _test_eof480
 		}
-	st_case_481:
-		// line scanner.go:19490
+	st_case_480:
+		// line internal/php8/scanner.go:19465
 		switch lex.data[(lex.p)] {
-		case 67:
+		case 84:
 			goto tr712
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 99:
+		case 116:
 			goto tr712
 		}
 		switch {
@@ -20913,23 +20900,19 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st482
-	st482:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st481
+	st481:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof482
+			goto _test_eof481
 		}
-	st_case_482:
-		// line scanner.go:19531
+	st_case_481:
+		// line internal/php8/scanner.go:19506
 		switch lex.data[(lex.p)] {
-		case 79:
-			goto tr713
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 111:
+		case 95:
 			goto tr713
 		}
 		switch {
@@ -20939,7 +20922,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -20954,23 +20937,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st483
-	st483:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st482
+	st482:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof483
+			goto _test_eof482
 		}
-	st_case_483:
-		// line scanner.go:19572
+	st_case_482:
+		// line internal/php8/scanner.go:19543
 		switch lex.data[(lex.p)] {
-		case 77:
+		case 67:
 			goto tr714
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 109:
+		case 99:
 			goto tr714
 		}
 		switch {
@@ -20995,23 +20978,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st484
-	st484:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st483
+	st483:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof484
+			goto _test_eof483
 		}
-	st_case_484:
-		// line scanner.go:19613
+	st_case_483:
+		// line internal/php8/scanner.go:19584
 		switch lex.data[(lex.p)] {
-		case 80:
+		case 79:
 			goto tr715
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 112:
+		case 111:
 			goto tr715
 		}
 		switch {
@@ -21036,23 +21019,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st485
-	st485:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st484
+	st484:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof485
+			goto _test_eof484
 		}
-	st_case_485:
-		// line scanner.go:19654
+	st_case_484:
+		// line internal/php8/scanner.go:19625
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 77:
 			goto tr716
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 109:
 			goto tr716
 		}
 		switch {
@@ -21077,23 +21060,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st486
-	st486:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st485
+	st485:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof486
+			goto _test_eof485
 		}
-	st_case_486:
-		// line scanner.go:19695
+	st_case_485:
+		// line internal/php8/scanner.go:19666
 		switch lex.data[(lex.p)] {
-		case 76:
+		case 80:
 			goto tr717
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 108:
+		case 112:
 			goto tr717
 		}
 		switch {
@@ -21118,23 +21101,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st487
-	st487:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st486
+	st486:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof487
+			goto _test_eof486
 		}
-	st_case_487:
-		// line scanner.go:19736
+	st_case_486:
+		// line internal/php8/scanner.go:19707
 		switch lex.data[(lex.p)] {
-		case 69:
+		case 73:
 			goto tr718
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 105:
 			goto tr718
 		}
 		switch {
@@ -21159,23 +21142,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st488
-	st488:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st487
+	st487:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof488
+			goto _test_eof487
 		}
-	st_case_488:
-		// line scanner.go:19777
+	st_case_487:
+		// line internal/php8/scanner.go:19748
 		switch lex.data[(lex.p)] {
-		case 82:
+		case 76:
 			goto tr719
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 114:
+		case 108:
 			goto tr719
 		}
 		switch {
@@ -21196,27 +21179,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr680:
+	tr719:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st489
-	st489:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st488
+	st488:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof489
+			goto _test_eof488
 		}
-	st_case_489:
-		// line scanner.go:19818
+	st_case_488:
+		// line internal/php8/scanner.go:19789
 		switch lex.data[(lex.p)] {
-		case 73:
+		case 69:
 			goto tr720
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 101:
 			goto tr720
 		}
 		switch {
@@ -21241,23 +21224,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st490
-	st490:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st489
+	st489:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof490
+			goto _test_eof489
 		}
-	st_case_490:
-		// line scanner.go:19859
+	st_case_489:
+		// line internal/php8/scanner.go:19830
 		switch lex.data[(lex.p)] {
-		case 78:
+		case 82:
 			goto tr721
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 110:
+		case 114:
 			goto tr721
 		}
 		switch {
@@ -21278,27 +21261,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr721:
+	tr682:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st491
-	st491:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st490
+	st490:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof491
+			goto _test_eof490
 		}
-	st_case_491:
-		// line scanner.go:19900
+	st_case_490:
+		// line internal/php8/scanner.go:19871
 		switch lex.data[(lex.p)] {
-		case 69:
+		case 73:
 			goto tr722
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 105:
 			goto tr722
 		}
 		switch {
@@ -21323,19 +21306,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st492
-	st492:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st491
+	st491:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof492
+			goto _test_eof491
 		}
-	st_case_492:
-		// line scanner.go:19941
+	st_case_491:
+		// line internal/php8/scanner.go:19912
 		switch lex.data[(lex.p)] {
+		case 78:
+			goto tr723
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 110:
 			goto tr723
 		}
 		switch {
@@ -21345,7 +21332,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -21360,20 +21347,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st492
+	st492:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof492
+		}
+	st_case_492:
+		// line internal/php8/scanner.go:19953
+		switch lex.data[(lex.p)] {
+		case 69:
+			goto tr724
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 101:
+			goto tr724
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr724:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st493
 	st493:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof493
 		}
 	st_case_493:
-		// line scanner.go:19978
+		// line internal/php8/scanner.go:19994
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr724
+			goto tr725
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -21393,28 +21421,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr681:
+	tr725:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st494
 	st494:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof494
 		}
 	st_case_494:
-		// line scanner.go:20015
+		// line internal/php8/scanner.go:20031
 		switch lex.data[(lex.p)] {
-		case 69:
-			goto tr725
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 101:
-			goto tr725
+		case 95:
+			goto tr726
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -21423,7 +21447,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -21434,68 +21458,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr725:
+	tr683:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st495
 	st495:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof495
 		}
 	st_case_495:
-		// line scanner.go:20056
+		// line internal/php8/scanner.go:20068
 		switch lex.data[(lex.p)] {
-		case 84:
-			goto tr726
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 116:
-			goto tr726
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr726:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st496
-	st496:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof496
-		}
-	st_case_496:
-		// line scanner.go:20097
-		switch lex.data[(lex.p)] {
-		case 72:
+		case 69:
 			goto tr727
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 104:
+		case 101:
 			goto tr727
 		}
 		switch {
@@ -21520,23 +21503,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st497
-	st497:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st496
+	st496:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof497
+			goto _test_eof496
 		}
-	st_case_497:
-		// line scanner.go:20138
+	st_case_496:
+		// line internal/php8/scanner.go:20109
 		switch lex.data[(lex.p)] {
-		case 79:
+		case 84:
 			goto tr728
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 111:
+		case 116:
 			goto tr728
 		}
 		switch {
@@ -21561,23 +21544,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st498
-	st498:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st497
+	st497:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof498
+			goto _test_eof497
 		}
-	st_case_498:
-		// line scanner.go:20179
+	st_case_497:
+		// line internal/php8/scanner.go:20150
 		switch lex.data[(lex.p)] {
-		case 68:
+		case 72:
 			goto tr729
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 100:
+		case 104:
 			goto tr729
 		}
 		switch {
@@ -21602,19 +21585,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st499
-	st499:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st498
+	st498:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof499
+			goto _test_eof498
 		}
-	st_case_499:
-		// line scanner.go:20220
+	st_case_498:
+		// line internal/php8/scanner.go:20191
 		switch lex.data[(lex.p)] {
+		case 79:
+			goto tr730
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 111:
 			goto tr730
 		}
 		switch {
@@ -21624,7 +21611,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -21639,20 +21626,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st499
+	st499:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof499
+		}
+	st_case_499:
+		// line internal/php8/scanner.go:20232
+		switch lex.data[(lex.p)] {
+		case 68:
+			goto tr731
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 100:
+			goto tr731
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr731:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st500
 	st500:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof500
 		}
 	st_case_500:
-		// line scanner.go:20257
+		// line internal/php8/scanner.go:20273
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr731
+			goto tr732
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -21672,28 +21700,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr682:
+	tr732:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st501
 	st501:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof501
 		}
 	st_case_501:
-		// line scanner.go:20294
+		// line internal/php8/scanner.go:20310
 		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr732
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr732
+		case 95:
+			goto tr733
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -21702,7 +21726,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -21713,68 +21737,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr732:
+	tr684:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st502
 	st502:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof502
 		}
 	st_case_502:
-		// line scanner.go:20335
+		// line internal/php8/scanner.go:20347
 		switch lex.data[(lex.p)] {
-		case 77:
-			goto tr733
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 109:
-			goto tr733
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr733:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st503
-	st503:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof503
-		}
-	st_case_503:
-		// line scanner.go:20376
-		switch lex.data[(lex.p)] {
-		case 69:
+		case 65:
 			goto tr734
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 97:
 			goto tr734
 		}
 		switch {
@@ -21799,23 +21782,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st504
-	st504:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st503
+	st503:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof504
+			goto _test_eof503
 		}
-	st_case_504:
-		// line scanner.go:20417
+	st_case_503:
+		// line internal/php8/scanner.go:20388
 		switch lex.data[(lex.p)] {
-		case 83:
+		case 77:
 			goto tr735
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 115:
+		case 109:
 			goto tr735
 		}
 		switch {
@@ -21840,23 +21823,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st505
-	st505:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st504
+	st504:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof505
+			goto _test_eof504
 		}
-	st_case_505:
-		// line scanner.go:20458
+	st_case_504:
+		// line internal/php8/scanner.go:20429
 		switch lex.data[(lex.p)] {
-		case 80:
+		case 69:
 			goto tr736
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 112:
+		case 101:
 			goto tr736
 		}
 		switch {
@@ -21881,23 +21864,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st506
-	st506:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st505
+	st505:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof506
+			goto _test_eof505
 		}
-	st_case_506:
-		// line scanner.go:20499
+	st_case_505:
+		// line internal/php8/scanner.go:20470
 		switch lex.data[(lex.p)] {
-		case 65:
+		case 83:
 			goto tr737
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 97:
+		case 115:
 			goto tr737
 		}
 		switch {
@@ -21922,23 +21905,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st507
-	st507:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st506
+	st506:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof507
+			goto _test_eof506
 		}
-	st_case_507:
-		// line scanner.go:20540
+	st_case_506:
+		// line internal/php8/scanner.go:20511
 		switch lex.data[(lex.p)] {
-		case 67:
+		case 80:
 			goto tr738
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 99:
+		case 112:
 			goto tr738
 		}
 		switch {
@@ -21963,23 +21946,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st508
-	st508:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st507
+	st507:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof508
+			goto _test_eof507
 		}
-	st_case_508:
-		// line scanner.go:20581
+	st_case_507:
+		// line internal/php8/scanner.go:20552
 		switch lex.data[(lex.p)] {
-		case 69:
+		case 65:
 			goto tr739
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 101:
+		case 97:
 			goto tr739
 		}
 		switch {
@@ -22004,19 +21987,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st509
-	st509:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st508
+	st508:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof509
+			goto _test_eof508
 		}
-	st_case_509:
-		// line scanner.go:20622
+	st_case_508:
+		// line internal/php8/scanner.go:20593
 		switch lex.data[(lex.p)] {
+		case 67:
+			goto tr740
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 99:
 			goto tr740
 		}
 		switch {
@@ -22026,7 +22013,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -22041,20 +22028,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st509
+	st509:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof509
+		}
+	st_case_509:
+		// line internal/php8/scanner.go:20634
+		switch lex.data[(lex.p)] {
+		case 69:
+			goto tr741
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 101:
+			goto tr741
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr741:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st510
 	st510:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof510
 		}
 	st_case_510:
-		// line scanner.go:20659
+		// line internal/php8/scanner.go:20675
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr741
+			goto tr742
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -22074,28 +22102,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr683:
+	tr742:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st511
 	st511:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof511
 		}
 	st_case_511:
-		// line scanner.go:20696
+		// line internal/php8/scanner.go:20712
 		switch lex.data[(lex.p)] {
-		case 82:
-			goto tr742
 		case 92:
 			goto st96
-		case 96:
-			goto tr371
-		case 114:
-			goto tr742
+		case 95:
+			goto tr743
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -22104,7 +22128,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 94:
+			case lex.data[(lex.p)] > 96:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -22115,68 +22139,27 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
-	tr742:
+	tr685:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st512
 	st512:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof512
 		}
 	st_case_512:
-		// line scanner.go:20737
+		// line internal/php8/scanner.go:20749
 		switch lex.data[(lex.p)] {
-		case 65:
-			goto tr743
-		case 92:
-			goto st96
-		case 96:
-			goto tr371
-		case 97:
-			goto tr743
-		}
-		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
-				goto tr371
-			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr371
-				}
-			case lex.data[(lex.p)] >= 91:
-				goto tr371
-			}
-		default:
-			goto tr371
-		}
-		goto tr257
-	tr743:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:383
-		lex.act = 151
-		goto st513
-	st513:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof513
-		}
-	st_case_513:
-		// line scanner.go:20778
-		switch lex.data[(lex.p)] {
-		case 73:
+		case 82:
 			goto tr744
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 105:
+		case 114:
 			goto tr744
 		}
 		switch {
@@ -22201,23 +22184,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st514
-	st514:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st513
+	st513:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof514
+			goto _test_eof513
 		}
-	st_case_514:
-		// line scanner.go:20819
+	st_case_513:
+		// line internal/php8/scanner.go:20790
 		switch lex.data[(lex.p)] {
-		case 84:
+		case 65:
 			goto tr745
 		case 92:
 			goto st96
 		case 96:
 			goto tr371
-		case 116:
+		case 97:
 			goto tr745
 		}
 		switch {
@@ -22242,19 +22225,23 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
-		goto st515
-	st515:
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st514
+	st514:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof515
+			goto _test_eof514
 		}
-	st_case_515:
-		// line scanner.go:20860
+	st_case_514:
+		// line internal/php8/scanner.go:20831
 		switch lex.data[(lex.p)] {
+		case 73:
+			goto tr746
 		case 92:
 			goto st96
-		case 95:
+		case 96:
+			goto tr371
+		case 105:
 			goto tr746
 		}
 		switch {
@@ -22264,7 +22251,7 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
-			case lex.data[(lex.p)] > 96:
+			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 					goto tr371
 				}
@@ -22279,20 +22266,61 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:383
-		lex.act = 151
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st515
+	st515:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof515
+		}
+	st_case_515:
+		// line internal/php8/scanner.go:20872
+		switch lex.data[(lex.p)] {
+		case 84:
+			goto tr747
+		case 92:
+			goto st96
+		case 96:
+			goto tr371
+		case 116:
+			goto tr747
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	tr747:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
 		goto st516
 	st516:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof516
 		}
 	st_case_516:
-		// line scanner.go:20897
+		// line internal/php8/scanner.go:20913
 		switch lex.data[(lex.p)] {
 		case 92:
 			goto st96
 		case 95:
-			goto tr747
+			goto tr748
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
@@ -22312,27 +22340,64 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr371
 		}
 		goto tr257
+	tr748:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:384
+		lex.act = 152
+		goto st517
 	st517:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof517
 		}
 	st_case_517:
+		// line internal/php8/scanner.go:20950
+		switch lex.data[(lex.p)] {
+		case 92:
+			goto st96
+		case 95:
+			goto tr749
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr371
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 96:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr371
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr371
+			}
+		default:
+			goto tr371
+		}
+		goto tr257
+	st518:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof518
+		}
+	st_case_518:
 		switch lex.data[(lex.p)] {
 		case 61:
-			goto tr748
+			goto tr750
 		case 124:
-			goto tr749
+			goto tr751
 		}
 		goto tr286
 	tr176:
-		// line scanner.rl:418
+		// line internal/php8/scanner.rl:419
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st518
+		goto st519
 	tr178:
-		// line scanner.rl:422
+		// line internal/php8/scanner.rl:423
 		(lex.p) = (lex.te) - 1
 		{
 			lex.ungetCnt(1)
@@ -22340,22 +22405,22 @@ func (lex *Lexer) Lex() *token.Token {
 				goto st148
 			}
 		}
-		goto st518
+		goto st519
 	tr179:
-		// line scanner.rl:420
+		// line internal/php8/scanner.rl:421
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_NULLSAFE_OBJECT_OPERATOR
 			{
 				(lex.p)++
-				lex.cs = 518
+				lex.cs = 519
 				goto _out
 			}
 		}
-		goto st518
-	tr750:
-		// line scanner.rl:422
+		goto st519
+	tr752:
+		// line internal/php8/scanner.rl:423
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
@@ -22363,27 +22428,27 @@ func (lex *Lexer) Lex() *token.Token {
 				goto st148
 			}
 		}
-		goto st518
-	tr756:
-		// line scanner.rl:418
-		lex.te = (lex.p)
-		(lex.p)--
-		{
-			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
-		}
-		goto st518
+		goto st519
 	tr758:
-		// line scanner.rl:55
-
-		// line scanner.rl:418
+		// line internal/php8/scanner.rl:419
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st518
-	tr762:
-		// line scanner.rl:422
+		goto st519
+	tr760:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:419
+		lex.te = (lex.p)
+		(lex.p)--
+		{
+			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
+		}
+		goto st519
+	tr764:
+		// line internal/php8/scanner.rl:423
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -22392,23 +22457,23 @@ func (lex *Lexer) Lex() *token.Token {
 				goto st148
 			}
 		}
-		goto st518
-	tr763:
-		// line scanner.rl:419
+		goto st519
+	tr765:
+		// line internal/php8/scanner.rl:420
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_OBJECT_OPERATOR
 			{
 				(lex.p)++
-				lex.cs = 518
+				lex.cs = 519
 				goto _out
 			}
 		}
-		goto st518
-	tr765:
-		lex.cs = 518
-		// line scanner.rl:421
+		goto st519
+	tr767:
+		lex.cs = 519
+		// line internal/php8/scanner.rl:422
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -22421,115 +22486,65 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	st518:
+	st519:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof518
+			goto _test_eof519
 		}
-	st_case_518:
+	st_case_519:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:20997
+		// line internal/php8/scanner.go:21050
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr177
 		case 13:
-			goto tr752
-		case 32:
-			goto tr751
-		case 45:
-			goto st522
-		case 63:
 			goto tr754
+		case 32:
+			goto tr753
+		case 45:
+			goto st523
+		case 63:
+			goto tr756
 		case 96:
-			goto tr750
+			goto tr752
 		}
 		switch {
 		case lex.data[(lex.p)] < 14:
 			switch {
 			case lex.data[(lex.p)] > 8:
 				if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-					goto tr751
+					goto tr753
 				}
 			default:
-				goto tr750
+				goto tr752
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr750
+					goto tr752
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr750
+				goto tr752
 			}
 		default:
-			goto tr750
+			goto tr752
 		}
-		goto st524
-	tr759:
+		goto st525
+	tr761:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:55
-
-		goto st519
-	tr751:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		goto st519
-	st519:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof519
-		}
-	st_case_519:
-		// line scanner.go:21052
-		switch lex.data[(lex.p)] {
-		case 10:
-			goto tr177
-		case 13:
-			goto tr757
-		case 32:
-			goto tr751
-		}
-		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr751
-		}
-		goto tr756
-	tr177:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:55
 
 		goto st520
-	tr760:
+	tr753:
 		// line NONE:1
 		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
 
 		goto st520
 	st520:
@@ -22537,21 +22552,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof520
 		}
 	st_case_520:
-		// line scanner.go:21102
+		// line internal/php8/scanner.go:21105
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr760
+			goto tr177
 		case 13:
-			goto tr761
-		case 32:
 			goto tr759
+		case 32:
+			goto tr753
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr759
+			goto tr753
 		}
 		goto tr758
-	tr757:
-		// line scanner.rl:39
+	tr177:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -22561,33 +22579,14 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.newLines.Append(lex.p + 1)
 		}
 
-		goto st120
-	tr761:
-		// line scanner.rl:55
+		goto st521
+	tr762:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		goto st120
-	st120:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof120
-		}
-	st_case_120:
-		// line scanner.go:21146
-		if lex.data[(lex.p)] == 10 {
-			goto tr177
-		}
-		goto tr176
-	tr752:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -22603,35 +22602,101 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof521
 		}
 	st_case_521:
-		// line scanner.go:21168
+		// line internal/php8/scanner.go:21155
+		switch lex.data[(lex.p)] {
+		case 10:
+			goto tr762
+		case 13:
+			goto tr763
+		case 32:
+			goto tr761
+		}
+		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
+			goto tr761
+		}
+		goto tr760
+	tr759:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st120
+	tr763:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st120
+	st120:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof120
+		}
+	st_case_120:
+		// line internal/php8/scanner.go:21199
 		if lex.data[(lex.p)] == 10 {
 			goto tr177
 		}
-		goto tr762
+		goto tr176
+	tr754:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st522
 	st522:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof522
 		}
 	st_case_522:
-		if lex.data[(lex.p)] == 62 {
-			goto tr763
+		// line internal/php8/scanner.go:21221
+		if lex.data[(lex.p)] == 10 {
+			goto tr177
 		}
-		goto tr762
-	tr754:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		goto st523
+		goto tr764
 	st523:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof523
 		}
 	st_case_523:
-		// line scanner.go:21192
+		if lex.data[(lex.p)] == 62 {
+			goto tr765
+		}
+		goto tr764
+	tr756:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		goto st524
+	st524:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof524
+		}
+	st_case_524:
+		// line internal/php8/scanner.go:21245
 		if lex.data[(lex.p)] == 45 {
 			goto st121
 		}
-		goto tr762
+		goto tr764
 	st121:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof121
@@ -22641,34 +22706,34 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr179
 		}
 		goto tr178
-	st524:
+	st525:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof524
+			goto _test_eof525
 		}
-	st_case_524:
+	st_case_525:
 		if lex.data[(lex.p)] == 96 {
-			goto tr765
+			goto tr767
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr765
+				goto tr767
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr765
+					goto tr767
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr765
+				goto tr767
 			}
 		default:
-			goto tr765
+			goto tr767
 		}
-		goto st524
-	tr769:
-		lex.cs = 525
+		goto st525
+	tr771:
+		lex.cs = 526
 		// line NONE:1
 		switch lex.act {
 		case 0:
@@ -22677,13 +22742,13 @@ func (lex *Lexer) Lex() *token.Token {
 					goto st0
 				}
 			}
-		case 164:
+		case 165:
 			{
 				(lex.p) = (lex.te) - 1
 
 				lex.setTokenPosition(tkn)
 				tok = token.T_ENCAPSED_AND_WHITESPACE
-				lex.cs = 548
+				lex.cs = 549
 				{
 					(lex.p)++
 					goto _out
@@ -22692,39 +22757,39 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto _again
-	tr770:
-		lex.cs = 525
-		// line scanner.rl:55
+	tr772:
+		lex.cs = 526
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:426
+		// line internal/php8/scanner.rl:427
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_ENCAPSED_AND_WHITESPACE
-			lex.cs = 548
+			lex.cs = 549
 			{
 				(lex.p)++
 				goto _out
 			}
 		}
 		goto _again
-	tr774:
-		lex.cs = 525
-		// line scanner.rl:426
+	tr776:
+		lex.cs = 526
+		// line internal/php8/scanner.rl:427
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_ENCAPSED_AND_WHITESPACE
-			lex.cs = 548
+			lex.cs = 549
 			{
 				(lex.p)++
 				goto _out
 			}
 		}
 		goto _again
-	st525:
+	st526:
 		// line NONE:1
 		lex.ts = 0
 
@@ -22732,13 +22797,13 @@ func (lex *Lexer) Lex() *token.Token {
 		lex.act = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof525
+			goto _test_eof526
 		}
-	st_case_525:
+	st_case_526:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:21289
+		// line internal/php8/scanner.go:21342
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -22779,120 +22844,40 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1034:
-			goto tr767
+			goto tr769
 		case 1037:
-			goto tr768
+			goto tr770
 		}
 		if 1024 <= _widec && _widec <= 1279 {
-			goto tr766
+			goto tr768
 		}
 		goto st0
 	st_case_0:
 	st0:
 		lex.cs = 0
 		goto _out
-	tr766:
+	tr768:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:426
-		lex.act = 164
-		goto st526
-	tr771:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:426
-		lex.act = 164
-		goto st526
-	st526:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof526
-		}
-	st_case_526:
-		// line scanner.go:21363
-		_widec = int16(lex.data[(lex.p)])
-		switch {
-		case lex.data[(lex.p)] < 11:
-			switch {
-			case lex.data[(lex.p)] > 9:
-				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
-					_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotHeredocEnd(lex.p) {
-						_widec += 256
-					}
-				}
-			default:
-				_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotHeredocEnd(lex.p) {
-					_widec += 256
-				}
-			}
-		case lex.data[(lex.p)] > 12:
-			switch {
-			case lex.data[(lex.p)] > 13:
-				if 14 <= lex.data[(lex.p)] {
-					_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotHeredocEnd(lex.p) {
-						_widec += 256
-					}
-				}
-			case lex.data[(lex.p)] >= 13:
-				_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotHeredocEnd(lex.p) {
-					_widec += 256
-				}
-			}
-		default:
-			_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
-			if lex.isNotHeredocEnd(lex.p) {
-				_widec += 256
-			}
-		}
-		switch _widec {
-		case 1034:
-			goto tr767
-		case 1037:
-			goto tr768
-		}
-		if 1024 <= _widec && _widec <= 1279 {
-			goto tr766
-		}
-		goto tr769
-	tr767:
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:427
+		lex.act = 165
 		goto st527
-	tr772:
-		// line scanner.rl:55
+	tr773:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:427
+		lex.act = 165
 		goto st527
 	st527:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof527
 		}
 	st_case_527:
-		// line scanner.go:21443
+		// line internal/php8/scanner.go:21416
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -22933,16 +22918,16 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1034:
-			goto tr772
+			goto tr769
 		case 1037:
-			goto tr773
+			goto tr770
 		}
 		if 1024 <= _widec && _widec <= 1279 {
-			goto tr771
+			goto tr768
 		}
-		goto tr770
-	tr768:
-		// line scanner.rl:39
+		goto tr771
+	tr769:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -22953,10 +22938,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto st528
-	tr773:
-		// line scanner.rl:55
+	tr774:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -22972,7 +22957,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof528
 		}
 	st_case_528:
-		// line scanner.go:21523
+		// line internal/php8/scanner.go:21496
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23013,27 +22998,107 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1034:
-			goto tr767
+			goto tr774
 		case 1037:
-			goto tr768
+			goto tr775
 		}
 		if 1024 <= _widec && _widec <= 1279 {
-			goto tr766
+			goto tr773
 		}
-		goto tr774
+		goto tr772
+	tr770:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st529
+	tr775:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st529
+	st529:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof529
+		}
+	st_case_529:
+		// line internal/php8/scanner.go:21576
+		_widec = int16(lex.data[(lex.p)])
+		switch {
+		case lex.data[(lex.p)] < 11:
+			switch {
+			case lex.data[(lex.p)] > 9:
+				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
+					_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotHeredocEnd(lex.p) {
+						_widec += 256
+					}
+				}
+			default:
+				_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotHeredocEnd(lex.p) {
+					_widec += 256
+				}
+			}
+		case lex.data[(lex.p)] > 12:
+			switch {
+			case lex.data[(lex.p)] > 13:
+				if 14 <= lex.data[(lex.p)] {
+					_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotHeredocEnd(lex.p) {
+						_widec += 256
+					}
+				}
+			case lex.data[(lex.p)] >= 13:
+				_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotHeredocEnd(lex.p) {
+					_widec += 256
+				}
+			}
+		default:
+			_widec = 768 + (int16(lex.data[(lex.p)]) - 0)
+			if lex.isNotHeredocEnd(lex.p) {
+				_widec += 256
+			}
+		}
+		switch _widec {
+		case 1034:
+			goto tr769
+		case 1037:
+			goto tr770
+		}
+		if 1024 <= _widec && _widec <= 1279 {
+			goto tr768
+		}
+		goto tr776
 	tr180:
-		// line scanner.rl:435
+		// line internal/php8/scanner.rl:436
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.setTokenPosition(tkn)
 			tok = token.T_CURLY_OPEN
-			lex.call(529, 148)
+			lex.call(530, 148)
 			goto _out
 		}
-		goto st529
-	tr782:
-		// line scanner.rl:437
+		goto st530
+	tr784:
+		// line internal/php8/scanner.rl:438
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -23041,45 +23106,45 @@ func (lex *Lexer) Lex() *token.Token {
 			{
 				lex.growCallStack()
 				{
-					lex.stack[lex.top] = 529
+					lex.stack[lex.top] = 530
 					lex.top++
-					goto st550
+					goto st551
 				}
 			}
 		}
-		goto st529
-	tr783:
-		// line scanner.rl:436
+		goto st530
+	tr785:
+		// line internal/php8/scanner.rl:437
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-			lex.call(529, 567)
+			lex.call(530, 568)
 			goto _out
 		}
-		goto st529
-	tr784:
-		lex.cs = 529
+		goto st530
+	tr786:
+		lex.cs = 530
 		// line NONE:1
 		switch lex.act {
-		case 165:
+		case 166:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.ungetCnt(1)
 				lex.setTokenPosition(tkn)
 				tok = token.T_CURLY_OPEN
-				lex.call(529, 148)
+				lex.call(530, 148)
 				goto _out
 			}
-		case 166:
+		case 167:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
 				tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-				lex.call(529, 567)
+				lex.call(530, 568)
 				goto _out
 			}
-		case 168:
+		case 169:
 			{
 				(lex.p) = (lex.te) - 1
 
@@ -23087,7 +23152,7 @@ func (lex *Lexer) Lex() *token.Token {
 				tok = token.T_ENCAPSED_AND_WHITESPACE
 
 				if len(lex.data) > lex.p+1 && lex.data[lex.p+1] != '$' && lex.data[lex.p+1] != '{' {
-					lex.cs = 548
+					lex.cs = 549
 				}
 				{
 					(lex.p)++
@@ -23097,11 +23162,11 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto _again
-	tr785:
-		lex.cs = 529
-		// line scanner.rl:55
+	tr787:
+		lex.cs = 530
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:438
+		// line internal/php8/scanner.rl:439
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -23109,7 +23174,7 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 
 			if len(lex.data) > lex.p+1 && lex.data[lex.p+1] != '$' && lex.data[lex.p+1] != '{' {
-				lex.cs = 548
+				lex.cs = 549
 			}
 			{
 				(lex.p)++
@@ -23117,9 +23182,9 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	tr789:
-		lex.cs = 529
-		// line scanner.rl:438
+	tr791:
+		lex.cs = 530
+		// line internal/php8/scanner.rl:439
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -23127,7 +23192,7 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 
 			if len(lex.data) > lex.p+1 && lex.data[lex.p+1] != '$' && lex.data[lex.p+1] != '{' {
-				lex.cs = 548
+				lex.cs = 549
 			}
 			{
 				(lex.p)++
@@ -23135,18 +23200,18 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	st529:
+	st530:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof529
+			goto _test_eof530
 		}
-	st_case_529:
+	st_case_530:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:21655
+		// line internal/php8/scanner.go:21708
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23187,31 +23252,31 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1316:
-			goto st530
+			goto st531
 		case 1403:
 			goto st122
 		case 1546:
-			goto tr778
+			goto tr780
 		case 1549:
-			goto tr779
+			goto tr781
 		case 1572:
-			goto st534
-		case 1659:
 			goto st535
+		case 1659:
+			goto st536
 		}
 		if 1536 <= _widec && _widec <= 1791 {
-			goto tr777
+			goto tr779
 		}
 		goto st0
-	st530:
+	st531:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof530
+			goto _test_eof531
 		}
-	st_case_530:
+	st_case_531:
 		if lex.data[(lex.p)] == 123 {
-			goto tr783
+			goto tr785
 		}
-		goto tr782
+		goto tr784
 	st122:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof122
@@ -23221,122 +23286,42 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr180
 		}
 		goto st0
-	tr777:
+	tr779:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:438
-		lex.act = 168
-		goto st531
-	tr786:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:438
-		lex.act = 168
-		goto st531
-	tr790:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:436
-		lex.act = 166
-		goto st531
-	tr791:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:435
-		lex.act = 165
-		goto st531
-	st531:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof531
-		}
-	st_case_531:
-		// line scanner.go:21765
-		_widec = int16(lex.data[(lex.p)])
-		switch {
-		case lex.data[(lex.p)] < 11:
-			switch {
-			case lex.data[(lex.p)] > 9:
-				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
-					_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			default:
-				_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		case lex.data[(lex.p)] > 12:
-			switch {
-			case lex.data[(lex.p)] > 13:
-				if 14 <= lex.data[(lex.p)] {
-					_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			case lex.data[(lex.p)] >= 13:
-				_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		default:
-			_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
-			if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
-				_widec += 256
-			}
-		}
-		switch _widec {
-		case 1546:
-			goto tr778
-		case 1549:
-			goto tr779
-		}
-		if 1536 <= _widec && _widec <= 1791 {
-			goto tr777
-		}
-		goto tr784
-	tr778:
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:439
+		lex.act = 169
 		goto st532
-	tr787:
-		// line scanner.rl:55
+	tr788:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:439
+		lex.act = 169
+		goto st532
+	tr792:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:437
+		lex.act = 167
+		goto st532
+	tr793:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
+		// line internal/php8/scanner.rl:436
+		lex.act = 166
 		goto st532
 	st532:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof532
 		}
 	st_case_532:
-		// line scanner.go:21845
+		// line internal/php8/scanner.go:21818
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23377,16 +23362,16 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1546:
-			goto tr787
+			goto tr780
 		case 1549:
-			goto tr788
+			goto tr781
 		}
 		if 1536 <= _widec && _widec <= 1791 {
-			goto tr786
+			goto tr779
 		}
-		goto tr785
-	tr779:
-		// line scanner.rl:39
+		goto tr786
+	tr780:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -23397,10 +23382,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto st533
-	tr788:
-		// line scanner.rl:55
+	tr789:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -23416,7 +23401,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof533
 		}
 	st_case_533:
-		// line scanner.go:21925
+		// line internal/php8/scanner.go:21898
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23457,19 +23442,46 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 1546:
-			goto tr778
+			goto tr789
 		case 1549:
-			goto tr779
+			goto tr790
 		}
 		if 1536 <= _widec && _widec <= 1791 {
-			goto tr777
+			goto tr788
 		}
-		goto tr789
+		goto tr787
+	tr781:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st534
+	tr790:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st534
 	st534:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof534
 		}
 	st_case_534:
+		// line internal/php8/scanner.go:21978
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23509,19 +23521,15 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
-		case 1403:
-			goto tr783
 		case 1546:
-			goto tr778
+			goto tr780
 		case 1549:
-			goto tr779
-		case 1659:
-			goto tr790
+			goto tr781
 		}
 		if 1536 <= _widec && _widec <= 1791 {
-			goto tr777
+			goto tr779
 		}
-		goto tr782
+		goto tr791
 	st535:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof535
@@ -23566,58 +23574,115 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
+		case 1403:
+			goto tr785
+		case 1546:
+			goto tr780
+		case 1549:
+			goto tr781
+		case 1659:
+			goto tr792
+		}
+		if 1536 <= _widec && _widec <= 1791 {
+			goto tr779
+		}
+		goto tr784
+	st536:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof536
+		}
+	st_case_536:
+		_widec = int16(lex.data[(lex.p)])
+		switch {
+		case lex.data[(lex.p)] < 11:
+			switch {
+			case lex.data[(lex.p)] > 9:
+				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
+					_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			default:
+				_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		case lex.data[(lex.p)] > 12:
+			switch {
+			case lex.data[(lex.p)] > 13:
+				if 14 <= lex.data[(lex.p)] {
+					_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			case lex.data[(lex.p)] >= 13:
+				_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		default:
+			_widec = 1280 + (int16(lex.data[(lex.p)]) - 0)
+			if lex.isNotHeredocEnd(lex.p) && lex.isNotStringVar() {
+				_widec += 256
+			}
+		}
+		switch _widec {
 		case 1316:
 			goto tr180
 		case 1546:
-			goto tr778
+			goto tr780
 		case 1549:
-			goto tr779
+			goto tr781
 		case 1572:
-			goto tr791
+			goto tr793
 		}
 		if 1536 <= _widec && _widec <= 1791 {
-			goto tr777
+			goto tr779
 		}
-		goto tr789
+		goto tr791
 	tr182:
-		// line scanner.rl:452
+		// line internal/php8/scanner.rl:453
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(2)
 			{
 				lex.growCallStack()
 				{
-					lex.stack[lex.top] = 536
+					lex.stack[lex.top] = 537
 					lex.top++
-					goto st550
+					goto st551
 				}
 			}
 		}
-		goto st536
+		goto st537
 	tr183:
-		// line scanner.rl:451
+		// line internal/php8/scanner.rl:452
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-			lex.call(536, 567)
+			lex.call(537, 568)
 			goto _out
 		}
-		goto st536
+		goto st537
 	tr184:
-		// line scanner.rl:450
+		// line internal/php8/scanner.rl:451
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.setTokenPosition(tkn)
 			tok = token.T_CURLY_OPEN
-			lex.call(536, 148)
+			lex.call(537, 148)
 			goto _out
 		}
-		goto st536
-	tr793:
-		lex.cs = 536
-		// line scanner.rl:453
+		goto st537
+	tr795:
+		lex.cs = 537
+		// line internal/php8/scanner.rl:454
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -23629,41 +23694,41 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	tr801:
-		lex.cs = 536
+	tr803:
+		lex.cs = 537
 		// line NONE:1
 		switch lex.act {
-		case 169:
+		case 170:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.ungetCnt(1)
 				lex.setTokenPosition(tkn)
 				tok = token.T_CURLY_OPEN
-				lex.call(536, 148)
+				lex.call(537, 148)
 				goto _out
 			}
-		case 170:
+		case 171:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
 				tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-				lex.call(536, 567)
+				lex.call(537, 568)
 				goto _out
 			}
-		case 171:
+		case 172:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.ungetCnt(2)
 				{
 					lex.growCallStack()
 					{
-						lex.stack[lex.top] = 536
+						lex.stack[lex.top] = 537
 						lex.top++
-						goto st550
+						goto st551
 					}
 				}
 			}
-		case 172:
+		case 173:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
@@ -23674,7 +23739,7 @@ func (lex *Lexer) Lex() *token.Token {
 					goto _out
 				}
 			}
-		case 173:
+		case 174:
 			{
 				(lex.p) = (lex.te) - 1
 
@@ -23688,10 +23753,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto _again
-	tr802:
-		// line scanner.rl:55
+	tr804:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:454
+		// line internal/php8/scanner.rl:455
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -23699,13 +23764,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 			{
 				(lex.p)++
-				lex.cs = 536
+				lex.cs = 537
 				goto _out
 			}
 		}
-		goto st536
-	tr806:
-		// line scanner.rl:454
+		goto st537
+	tr808:
+		// line internal/php8/scanner.rl:455
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -23713,23 +23778,23 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 			{
 				(lex.p)++
-				lex.cs = 536
+				lex.cs = 537
 				goto _out
 			}
 		}
-		goto st536
-	st536:
+		goto st537
+	st537:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof536
+			goto _test_eof537
 		}
-	st_case_536:
+	st_case_537:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:22168
+		// line internal/php8/scanner.go:22221
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23772,22 +23837,22 @@ func (lex *Lexer) Lex() *token.Token {
 		case 1828:
 			goto st123
 		case 1888:
-			goto tr793
+			goto tr795
 		case 1915:
 			goto st124
 		case 2058:
-			goto tr796
+			goto tr798
 		case 2061:
-			goto tr797
-		case 2084:
-			goto st540
-		case 2144:
 			goto tr799
-		case 2171:
+		case 2084:
 			goto st541
+		case 2144:
+			goto tr801
+		case 2171:
+			goto st542
 		}
 		if 2048 <= _widec && _widec <= 2303 {
-			goto tr795
+			goto tr797
 		}
 		goto st0
 	st123:
@@ -23823,136 +23888,56 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr184
 		}
 		goto st0
-	tr795:
+	tr797:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:454
+		// line internal/php8/scanner.rl:455
+		lex.act = 174
+		goto st538
+	tr801:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:454
 		lex.act = 173
-		goto st537
-	tr799:
+		goto st538
+	tr805:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:453
-		lex.act = 172
-		goto st537
-	tr803:
-		// line NONE:1
-		lex.te = (lex.p) + 1
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:55
-
-		// line scanner.rl:454
-		lex.act = 173
-		goto st537
-	tr807:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:452
-		lex.act = 171
-		goto st537
-	tr808:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:451
-		lex.act = 170
-		goto st537
+		// line internal/php8/scanner.rl:455
+		lex.act = 174
+		goto st538
 	tr809:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:450
-		lex.act = 169
-		goto st537
-	st537:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof537
-		}
-	st_case_537:
-		// line scanner.go:22311
-		_widec = int16(lex.data[(lex.p)])
-		switch {
-		case lex.data[(lex.p)] < 11:
-			switch {
-			case lex.data[(lex.p)] > 9:
-				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
-					_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotStringEnd('`') && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			default:
-				_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotStringEnd('`') && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		case lex.data[(lex.p)] > 12:
-			switch {
-			case lex.data[(lex.p)] > 13:
-				if 14 <= lex.data[(lex.p)] {
-					_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotStringEnd('`') && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			case lex.data[(lex.p)] >= 13:
-				_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotStringEnd('`') && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		default:
-			_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
-			if lex.isNotStringEnd('`') && lex.isNotStringVar() {
-				_widec += 256
-			}
-		}
-		switch _widec {
-		case 2058:
-			goto tr796
-		case 2061:
-			goto tr797
-		}
-		if 2048 <= _widec && _widec <= 2303 {
-			goto tr795
-		}
-		goto tr801
-	tr796:
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:453
+		lex.act = 172
 		goto st538
-	tr804:
-		// line scanner.rl:55
+	tr810:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:452
+		lex.act = 171
+		goto st538
+	tr811:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:451
+		lex.act = 170
 		goto st538
 	st538:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof538
 		}
 	st_case_538:
-		// line scanner.go:22391
+		// line internal/php8/scanner.go:22364
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -23993,16 +23978,16 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 2058:
-			goto tr804
+			goto tr798
 		case 2061:
-			goto tr805
+			goto tr799
 		}
 		if 2048 <= _widec && _widec <= 2303 {
-			goto tr803
+			goto tr797
 		}
-		goto tr802
-	tr797:
-		// line scanner.rl:39
+		goto tr803
+	tr798:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -24013,10 +23998,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto st539
-	tr805:
-		// line scanner.rl:55
+	tr806:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -24032,7 +24017,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof539
 		}
 	st_case_539:
-		// line scanner.go:22471
+		// line internal/php8/scanner.go:22444
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24073,19 +24058,46 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 2058:
-			goto tr796
+			goto tr806
 		case 2061:
-			goto tr797
+			goto tr807
 		}
 		if 2048 <= _widec && _widec <= 2303 {
-			goto tr795
+			goto tr805
 		}
-		goto tr806
+		goto tr804
+	tr799:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st540
+	tr807:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st540
 	st540:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof540
 		}
 	st_case_540:
+		// line internal/php8/scanner.go:22524
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24125,60 +24137,15 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
-		case 1887:
-			goto tr182
-		case 1915:
-			goto tr183
 		case 2058:
-			goto tr796
+			goto tr798
 		case 2061:
+			goto tr799
+		}
+		if 2048 <= _widec && _widec <= 2303 {
 			goto tr797
-		case 2143:
-			goto tr807
-		case 2171:
-			goto tr808
 		}
-		switch {
-		case _widec < 2113:
-			switch {
-			case _widec < 1889:
-				if 1857 <= _widec && _widec <= 1882 {
-					goto tr182
-				}
-			case _widec > 1914:
-				switch {
-				case _widec > 2047:
-					if 2048 <= _widec && _widec <= 2112 {
-						goto tr795
-					}
-				case _widec >= 1920:
-					goto tr182
-				}
-			default:
-				goto tr182
-			}
-		case _widec > 2138:
-			switch {
-			case _widec < 2145:
-				if 2139 <= _widec && _widec <= 2144 {
-					goto tr795
-				}
-			case _widec > 2170:
-				switch {
-				case _widec > 2175:
-					if 2176 <= _widec && _widec <= 2303 {
-						goto tr807
-					}
-				case _widec >= 2172:
-					goto tr795
-				}
-			default:
-				goto tr807
-			}
-		default:
-			goto tr807
-		}
-		goto tr806
+		goto tr808
 	st541:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof541
@@ -24223,58 +24190,156 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
+		case 1887:
+			goto tr182
+		case 1915:
+			goto tr183
+		case 2058:
+			goto tr798
+		case 2061:
+			goto tr799
+		case 2143:
+			goto tr809
+		case 2171:
+			goto tr810
+		}
+		switch {
+		case _widec < 2113:
+			switch {
+			case _widec < 1889:
+				if 1857 <= _widec && _widec <= 1882 {
+					goto tr182
+				}
+			case _widec > 1914:
+				switch {
+				case _widec > 2047:
+					if 2048 <= _widec && _widec <= 2112 {
+						goto tr797
+					}
+				case _widec >= 1920:
+					goto tr182
+				}
+			default:
+				goto tr182
+			}
+		case _widec > 2138:
+			switch {
+			case _widec < 2145:
+				if 2139 <= _widec && _widec <= 2144 {
+					goto tr797
+				}
+			case _widec > 2170:
+				switch {
+				case _widec > 2175:
+					if 2176 <= _widec && _widec <= 2303 {
+						goto tr809
+					}
+				case _widec >= 2172:
+					goto tr797
+				}
+			default:
+				goto tr809
+			}
+		default:
+			goto tr809
+		}
+		goto tr808
+	st542:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof542
+		}
+	st_case_542:
+		_widec = int16(lex.data[(lex.p)])
+		switch {
+		case lex.data[(lex.p)] < 11:
+			switch {
+			case lex.data[(lex.p)] > 9:
+				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
+					_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotStringEnd('`') && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			default:
+				_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotStringEnd('`') && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		case lex.data[(lex.p)] > 12:
+			switch {
+			case lex.data[(lex.p)] > 13:
+				if 14 <= lex.data[(lex.p)] {
+					_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotStringEnd('`') && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			case lex.data[(lex.p)] >= 13:
+				_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotStringEnd('`') && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		default:
+			_widec = 1792 + (int16(lex.data[(lex.p)]) - 0)
+			if lex.isNotStringEnd('`') && lex.isNotStringVar() {
+				_widec += 256
+			}
+		}
+		switch _widec {
 		case 1828:
 			goto tr184
 		case 2058:
-			goto tr796
+			goto tr798
 		case 2061:
-			goto tr797
+			goto tr799
 		case 2084:
-			goto tr809
+			goto tr811
 		}
 		if 2048 <= _widec && _widec <= 2303 {
-			goto tr795
+			goto tr797
 		}
-		goto tr806
+		goto tr808
 	tr185:
-		// line scanner.rl:464
+		// line internal/php8/scanner.rl:465
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(2)
 			{
 				lex.growCallStack()
 				{
-					lex.stack[lex.top] = 542
+					lex.stack[lex.top] = 543
 					lex.top++
-					goto st550
+					goto st551
 				}
 			}
 		}
-		goto st542
+		goto st543
 	tr186:
-		// line scanner.rl:463
+		// line internal/php8/scanner.rl:464
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-			lex.call(542, 567)
+			lex.call(543, 568)
 			goto _out
 		}
-		goto st542
+		goto st543
 	tr187:
-		// line scanner.rl:462
+		// line internal/php8/scanner.rl:463
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.setTokenPosition(tkn)
 			tok = token.T_CURLY_OPEN
-			lex.call(542, 148)
+			lex.call(543, 148)
 			goto _out
 		}
-		goto st542
-	tr810:
-		lex.cs = 542
-		// line scanner.rl:465
+		goto st543
+	tr812:
+		lex.cs = 543
+		// line internal/php8/scanner.rl:466
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -24286,41 +24351,41 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	tr819:
-		lex.cs = 542
+	tr821:
+		lex.cs = 543
 		// line NONE:1
 		switch lex.act {
-		case 174:
+		case 175:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.ungetCnt(1)
 				lex.setTokenPosition(tkn)
 				tok = token.T_CURLY_OPEN
-				lex.call(542, 148)
+				lex.call(543, 148)
 				goto _out
 			}
-		case 175:
+		case 176:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
 				tok = token.T_DOLLAR_OPEN_CURLY_BRACES
-				lex.call(542, 567)
+				lex.call(543, 568)
 				goto _out
 			}
-		case 176:
+		case 177:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.ungetCnt(2)
 				{
 					lex.growCallStack()
 					{
-						lex.stack[lex.top] = 542
+						lex.stack[lex.top] = 543
 						lex.top++
-						goto st550
+						goto st551
 					}
 				}
 			}
-		case 177:
+		case 178:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.setTokenPosition(tkn)
@@ -24331,7 +24396,7 @@ func (lex *Lexer) Lex() *token.Token {
 					goto _out
 				}
 			}
-		case 178:
+		case 179:
 			{
 				(lex.p) = (lex.te) - 1
 
@@ -24345,10 +24410,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto _again
-	tr820:
-		// line scanner.rl:55
+	tr822:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:466
+		// line internal/php8/scanner.rl:467
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -24356,13 +24421,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 			{
 				(lex.p)++
-				lex.cs = 542
+				lex.cs = 543
 				goto _out
 			}
 		}
-		goto st542
-	tr824:
-		// line scanner.rl:466
+		goto st543
+	tr826:
+		// line internal/php8/scanner.rl:467
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -24370,23 +24435,23 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_ENCAPSED_AND_WHITESPACE
 			{
 				(lex.p)++
-				lex.cs = 542
+				lex.cs = 543
 				goto _out
 			}
 		}
-		goto st542
-	st542:
+		goto st543
+	st543:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof542
+			goto _test_eof543
 		}
-	st_case_542:
+	st_case_543:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:22755
+		// line internal/php8/scanner.go:22808
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24427,24 +24492,24 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 2338:
-			goto tr810
+			goto tr812
 		case 2340:
 			goto st125
 		case 2427:
 			goto st126
 		case 2570:
-			goto tr814
-		case 2573:
-			goto tr815
-		case 2594:
 			goto tr816
+		case 2573:
+			goto tr817
+		case 2594:
+			goto tr818
 		case 2596:
-			goto st546
-		case 2683:
 			goto st547
+		case 2683:
+			goto st548
 		}
 		if 2560 <= _widec && _widec <= 2815 {
-			goto tr813
+			goto tr815
 		}
 		goto st0
 	st125:
@@ -24480,136 +24545,56 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr187
 		}
 		goto st0
-	tr813:
+	tr815:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:466
+		// line internal/php8/scanner.rl:467
+		lex.act = 179
+		goto st544
+	tr818:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:466
 		lex.act = 178
-		goto st543
-	tr816:
+		goto st544
+	tr823:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:465
-		lex.act = 177
-		goto st543
-	tr821:
-		// line NONE:1
-		lex.te = (lex.p) + 1
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:55
-
-		// line scanner.rl:466
-		lex.act = 178
-		goto st543
-	tr825:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:464
-		lex.act = 176
-		goto st543
-	tr826:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:463
-		lex.act = 175
-		goto st543
+		// line internal/php8/scanner.rl:467
+		lex.act = 179
+		goto st544
 	tr827:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:462
-		lex.act = 174
-		goto st543
-	st543:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof543
-		}
-	st_case_543:
-		// line scanner.go:22898
-		_widec = int16(lex.data[(lex.p)])
-		switch {
-		case lex.data[(lex.p)] < 11:
-			switch {
-			case lex.data[(lex.p)] > 9:
-				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
-					_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotStringEnd('"') && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			default:
-				_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotStringEnd('"') && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		case lex.data[(lex.p)] > 12:
-			switch {
-			case lex.data[(lex.p)] > 13:
-				if 14 <= lex.data[(lex.p)] {
-					_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
-					if lex.isNotStringEnd('"') && lex.isNotStringVar() {
-						_widec += 256
-					}
-				}
-			case lex.data[(lex.p)] >= 13:
-				_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
-				if lex.isNotStringEnd('"') && lex.isNotStringVar() {
-					_widec += 256
-				}
-			}
-		default:
-			_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
-			if lex.isNotStringEnd('"') && lex.isNotStringVar() {
-				_widec += 256
-			}
-		}
-		switch _widec {
-		case 2570:
-			goto tr814
-		case 2573:
-			goto tr815
-		}
-		if 2560 <= _widec && _widec <= 2815 {
-			goto tr813
-		}
-		goto tr819
-	tr814:
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:465
+		lex.act = 177
 		goto st544
-	tr822:
-		// line scanner.rl:55
+	tr828:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:464
+		lex.act = 176
+		goto st544
+	tr829:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:463
+		lex.act = 175
 		goto st544
 	st544:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof544
 		}
 	st_case_544:
-		// line scanner.go:22978
+		// line internal/php8/scanner.go:22951
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24650,16 +24635,16 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 2570:
-			goto tr822
+			goto tr816
 		case 2573:
-			goto tr823
+			goto tr817
 		}
 		if 2560 <= _widec && _widec <= 2815 {
-			goto tr821
+			goto tr815
 		}
-		goto tr820
-	tr815:
-		// line scanner.rl:39
+		goto tr821
+	tr816:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -24670,10 +24655,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto st545
-	tr823:
-		// line scanner.rl:55
+	tr824:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -24689,7 +24674,7 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof545
 		}
 	st_case_545:
-		// line scanner.go:23058
+		// line internal/php8/scanner.go:23031
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24730,19 +24715,46 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		switch _widec {
 		case 2570:
-			goto tr814
+			goto tr824
 		case 2573:
-			goto tr815
+			goto tr825
 		}
 		if 2560 <= _widec && _widec <= 2815 {
-			goto tr813
+			goto tr823
 		}
-		goto tr824
+		goto tr822
+	tr817:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st546
+	tr825:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st546
 	st546:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof546
 		}
 	st_case_546:
+		// line internal/php8/scanner.go:23111
 		_widec = int16(lex.data[(lex.p)])
 		switch {
 		case lex.data[(lex.p)] < 11:
@@ -24782,60 +24794,15 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
-		case 2399:
-			goto tr185
-		case 2427:
-			goto tr186
 		case 2570:
-			goto tr814
+			goto tr816
 		case 2573:
+			goto tr817
+		}
+		if 2560 <= _widec && _widec <= 2815 {
 			goto tr815
-		case 2655:
-			goto tr825
-		case 2683:
-			goto tr826
 		}
-		switch {
-		case _widec < 2625:
-			switch {
-			case _widec < 2401:
-				if 2369 <= _widec && _widec <= 2394 {
-					goto tr185
-				}
-			case _widec > 2426:
-				switch {
-				case _widec > 2559:
-					if 2560 <= _widec && _widec <= 2624 {
-						goto tr813
-					}
-				case _widec >= 2432:
-					goto tr185
-				}
-			default:
-				goto tr185
-			}
-		case _widec > 2650:
-			switch {
-			case _widec < 2657:
-				if 2651 <= _widec && _widec <= 2656 {
-					goto tr813
-				}
-			case _widec > 2682:
-				switch {
-				case _widec > 2687:
-					if 2688 <= _widec && _widec <= 2815 {
-						goto tr825
-					}
-				case _widec >= 2684:
-					goto tr813
-				}
-			default:
-				goto tr825
-			}
-		default:
-			goto tr825
-		}
-		goto tr824
+		goto tr826
 	st547:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof547
@@ -24880,22 +24847,120 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		switch _widec {
+		case 2399:
+			goto tr185
+		case 2427:
+			goto tr186
+		case 2570:
+			goto tr816
+		case 2573:
+			goto tr817
+		case 2655:
+			goto tr827
+		case 2683:
+			goto tr828
+		}
+		switch {
+		case _widec < 2625:
+			switch {
+			case _widec < 2401:
+				if 2369 <= _widec && _widec <= 2394 {
+					goto tr185
+				}
+			case _widec > 2426:
+				switch {
+				case _widec > 2559:
+					if 2560 <= _widec && _widec <= 2624 {
+						goto tr815
+					}
+				case _widec >= 2432:
+					goto tr185
+				}
+			default:
+				goto tr185
+			}
+		case _widec > 2650:
+			switch {
+			case _widec < 2657:
+				if 2651 <= _widec && _widec <= 2656 {
+					goto tr815
+				}
+			case _widec > 2682:
+				switch {
+				case _widec > 2687:
+					if 2688 <= _widec && _widec <= 2815 {
+						goto tr827
+					}
+				case _widec >= 2684:
+					goto tr815
+				}
+			default:
+				goto tr827
+			}
+		default:
+			goto tr827
+		}
+		goto tr826
+	st548:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof548
+		}
+	st_case_548:
+		_widec = int16(lex.data[(lex.p)])
+		switch {
+		case lex.data[(lex.p)] < 11:
+			switch {
+			case lex.data[(lex.p)] > 9:
+				if 10 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 10 {
+					_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotStringEnd('"') && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			default:
+				_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotStringEnd('"') && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		case lex.data[(lex.p)] > 12:
+			switch {
+			case lex.data[(lex.p)] > 13:
+				if 14 <= lex.data[(lex.p)] {
+					_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
+					if lex.isNotStringEnd('"') && lex.isNotStringVar() {
+						_widec += 256
+					}
+				}
+			case lex.data[(lex.p)] >= 13:
+				_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
+				if lex.isNotStringEnd('"') && lex.isNotStringVar() {
+					_widec += 256
+				}
+			}
+		default:
+			_widec = 2304 + (int16(lex.data[(lex.p)]) - 0)
+			if lex.isNotStringEnd('"') && lex.isNotStringVar() {
+				_widec += 256
+			}
+		}
+		switch _widec {
 		case 2340:
 			goto tr187
 		case 2570:
-			goto tr814
+			goto tr816
 		case 2573:
-			goto tr815
+			goto tr817
 		case 2596:
-			goto tr827
+			goto tr829
 		}
 		if 2560 <= _widec && _widec <= 2815 {
-			goto tr813
+			goto tr815
 		}
-		goto tr824
-	tr829:
-		lex.cs = 548
-		// line scanner.rl:474
+		goto tr826
+	tr831:
+		lex.cs = 549
+		// line internal/php8/scanner.rl:475
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -24908,18 +24973,18 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	st548:
+	st549:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof548
+			goto _test_eof549
 		}
-	st_case_548:
+	st_case_549:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:23285
+		// line internal/php8/scanner.go:23338
 		if lex.data[(lex.p)] == 96 {
 			goto st0
 		}
@@ -24935,35 +25000,35 @@ func (lex *Lexer) Lex() *token.Token {
 		default:
 			goto st0
 		}
-		goto st549
-	st549:
+		goto st550
+	st550:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof549
+			goto _test_eof550
 		}
-	st_case_549:
+	st_case_550:
 		if lex.data[(lex.p)] == 96 {
-			goto tr829
+			goto tr831
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr829
+				goto tr831
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr829
+					goto tr831
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr829
+				goto tr831
 			}
 		default:
-			goto tr829
+			goto tr831
 		}
-		goto st549
+		goto st550
 	tr188:
-		// line scanner.rl:494
+		// line internal/php8/scanner.rl:495
 		(lex.p) = (lex.te) - 1
 		{
 			lex.ungetCnt(1)
@@ -24973,9 +25038,9 @@ func (lex *Lexer) Lex() *token.Token {
 				goto _again
 			}
 		}
-		goto st550
+		goto st551
 	tr189:
-		// line scanner.rl:490
+		// line internal/php8/scanner.rl:491
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
@@ -24983,13 +25048,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_OBJECT_OPERATOR
 			{
 				(lex.p)++
-				lex.cs = 550
+				lex.cs = 551
 				goto _out
 			}
 		}
-		goto st550
+		goto st551
 	tr191:
-		// line scanner.rl:491
+		// line internal/php8/scanner.rl:492
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
@@ -24997,13 +25062,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_NULLSAFE_OBJECT_OPERATOR
 			{
 				(lex.p)++
-				lex.cs = 550
+				lex.cs = 551
 				goto _out
 			}
 		}
-		goto st550
-	tr830:
-		// line scanner.rl:494
+		goto st551
+	tr832:
+		// line internal/php8/scanner.rl:495
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
@@ -25013,19 +25078,19 @@ func (lex *Lexer) Lex() *token.Token {
 				goto _again
 			}
 		}
-		goto st550
-	tr835:
-		// line scanner.rl:493
+		goto st551
+	tr837:
+		// line internal/php8/scanner.rl:494
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int('['))
-			lex.call(550, 556)
+			lex.call(551, 557)
 			goto _out
 		}
-		goto st550
-	tr836:
-		// line scanner.rl:494
+		goto st551
+	tr838:
+		// line internal/php8/scanner.rl:495
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25036,9 +25101,9 @@ func (lex *Lexer) Lex() *token.Token {
 				goto _again
 			}
 		}
-		goto st550
-	tr838:
-		// line scanner.rl:489
+		goto st551
+	tr840:
+		// line internal/php8/scanner.rl:490
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25046,13 +25111,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_VARIABLE
 			{
 				(lex.p)++
-				lex.cs = 550
+				lex.cs = 551
 				goto _out
 			}
 		}
-		goto st550
-	tr841:
-		// line scanner.rl:492
+		goto st551
+	tr843:
+		// line internal/php8/scanner.rl:493
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25060,69 +25125,48 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_STRING
 			{
 				(lex.p)++
-				lex.cs = 550
+				lex.cs = 551
 				goto _out
 			}
 		}
-		goto st550
-	st550:
+		goto st551
+	st551:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof550
+			goto _test_eof551
 		}
-	st_case_550:
+	st_case_551:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:23382
+		// line internal/php8/scanner.go:23435
 		switch lex.data[(lex.p)] {
 		case 36:
-			goto st551
+			goto st552
 		case 45:
-			goto tr832
+			goto tr834
 		case 63:
-			goto tr833
-		case 91:
 			goto tr835
+		case 91:
+			goto tr837
 		case 96:
-			goto tr830
+			goto tr832
 		}
 		switch {
 		case lex.data[(lex.p)] < 92:
 			if lex.data[(lex.p)] <= 64 {
-				goto tr830
+				goto tr832
 			}
 		case lex.data[(lex.p)] > 94:
 			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-				goto tr830
+				goto tr832
 			}
 		default:
-			goto tr830
+			goto tr832
 		}
-		goto st555
-	st551:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof551
-		}
-	st_case_551:
-		if lex.data[(lex.p)] == 96 {
-			goto tr836
-		}
-		switch {
-		case lex.data[(lex.p)] < 91:
-			if lex.data[(lex.p)] <= 64 {
-				goto tr836
-			}
-		case lex.data[(lex.p)] > 94:
-			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-				goto tr836
-			}
-		default:
-			goto tr836
-		}
-		goto st552
+		goto st556
 	st552:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof552
@@ -25132,38 +25176,59 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr838
 		}
 		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
+		case lex.data[(lex.p)] < 91:
+			if lex.data[(lex.p)] <= 64 {
 				goto tr838
 			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr838
-				}
-			case lex.data[(lex.p)] >= 91:
+		case lex.data[(lex.p)] > 94:
+			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 				goto tr838
 			}
 		default:
 			goto tr838
 		}
-		goto st552
-	tr832:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
 		goto st553
 	st553:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof553
 		}
 	st_case_553:
-		// line scanner.go:23465
+		if lex.data[(lex.p)] == 96 {
+			goto tr840
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr840
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr840
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr840
+			}
+		default:
+			goto tr840
+		}
+		goto st553
+	tr834:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		goto st554
+	st554:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof554
+		}
+	st_case_554:
+		// line internal/php8/scanner.go:23518
 		if lex.data[(lex.p)] == 62 {
 			goto st127
 		}
-		goto tr836
+		goto tr838
 	st127:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof127
@@ -25185,21 +25250,21 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr188
 		}
 		goto tr189
-	tr833:
+	tr835:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st554
-	st554:
+		goto st555
+	st555:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof554
+			goto _test_eof555
 		}
-	st_case_554:
-		// line scanner.go:23501
+	st_case_555:
+		// line internal/php8/scanner.go:23554
 		if lex.data[(lex.p)] == 45 {
 			goto st128
 		}
-		goto tr836
+		goto tr838
 	st128:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof128
@@ -25230,55 +25295,55 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr188
 		}
 		goto tr191
-	st555:
+	st556:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof555
+			goto _test_eof556
 		}
-	st_case_555:
+	st_case_556:
 		if lex.data[(lex.p)] == 96 {
-			goto tr841
+			goto tr843
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr841
+				goto tr843
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr841
+					goto tr843
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr841
+				goto tr843
 			}
 		default:
-			goto tr841
+			goto tr843
 		}
-		goto st555
+		goto st556
 	tr192:
-		// line scanner.rl:498
+		// line internal/php8/scanner.rl:499
 		(lex.p) = (lex.te) - 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.T_NUM_STRING
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	tr842:
-		// line scanner.rl:504
+		goto st557
+	tr844:
+		// line internal/php8/scanner.rl:505
 		lex.te = (lex.p) + 1
 		{
 			c := lex.data[lex.p]
 			lex.error(fmt.Sprintf("WARNING: Unexpected character in input: '%c' (ASCII=%d)", c, c))
 		}
-		goto st556
-	tr843:
-		// line scanner.rl:501
+		goto st557
+	tr845:
+		// line internal/php8/scanner.rl:502
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -25286,22 +25351,22 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.ret(2)
 			goto _out
 		}
-		goto st556
-	tr846:
-		// line scanner.rl:502
+		goto st557
+	tr848:
+		// line internal/php8/scanner.rl:503
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int(lex.data[lex.ts]))
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	tr850:
-		// line scanner.rl:503
+		goto st557
+	tr852:
+		// line internal/php8/scanner.rl:504
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
@@ -25309,11 +25374,11 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.ret(2)
 			goto _out
 		}
-		goto st556
-	tr851:
-		// line scanner.rl:55
+		goto st557
+	tr853:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:501
+		// line internal/php8/scanner.rl:502
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25322,18 +25387,18 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.ret(2)
 			goto _out
 		}
-		goto st556
-	tr852:
-		// line scanner.rl:504
+		goto st557
+	tr854:
+		// line internal/php8/scanner.rl:505
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			c := lex.data[lex.p]
 			lex.error(fmt.Sprintf("WARNING: Unexpected character in input: '%c' (ASCII=%d)", c, c))
 		}
-		goto st556
-	tr853:
-		// line scanner.rl:502
+		goto st557
+	tr855:
+		// line internal/php8/scanner.rl:503
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25341,13 +25406,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.ID(int(lex.data[lex.ts]))
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	tr855:
-		// line scanner.rl:499
+		goto st557
+	tr857:
+		// line internal/php8/scanner.rl:500
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25355,13 +25420,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_VARIABLE
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	tr856:
-		// line scanner.rl:498
+		goto st557
+	tr858:
+		// line internal/php8/scanner.rl:499
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25369,13 +25434,13 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_NUM_STRING
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	tr861:
-		// line scanner.rl:500
+		goto st557
+	tr863:
+		// line internal/php8/scanner.rl:501
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25383,66 +25448,66 @@ func (lex *Lexer) Lex() *token.Token {
 			tok = token.T_STRING
 			{
 				(lex.p)++
-				lex.cs = 556
+				lex.cs = 557
 				goto _out
 			}
 		}
-		goto st556
-	st556:
+		goto st557
+	st557:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof556
+			goto _test_eof557
 		}
-	st_case_556:
+	st_case_557:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:23642
+		// line internal/php8/scanner.go:23695
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr844
+			goto tr846
 		case 13:
-			goto tr845
+			goto tr847
 		case 32:
-			goto tr843
+			goto tr845
 		case 33:
-			goto tr846
-		case 35:
-			goto tr843
-		case 36:
-			goto st559
-		case 37:
-			goto tr846
-		case 39:
-			goto tr843
-		case 48:
 			goto tr848
-		case 92:
-			goto tr843
-		case 93:
+		case 35:
+			goto tr845
+		case 36:
+			goto st560
+		case 37:
+			goto tr848
+		case 39:
+			goto tr845
+		case 48:
 			goto tr850
+		case 92:
+			goto tr845
+		case 93:
+			goto tr852
 		case 96:
-			goto tr842
+			goto tr844
 		case 124:
-			goto tr846
+			goto tr848
 		case 126:
-			goto tr846
+			goto tr848
 		}
 		switch {
 		case lex.data[(lex.p)] < 40:
 			switch {
 			case lex.data[(lex.p)] < 9:
 				if lex.data[(lex.p)] <= 8 {
-					goto tr842
+					goto tr844
 				}
 			case lex.data[(lex.p)] > 12:
 				if 14 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 38 {
-					goto tr842
+					goto tr844
 				}
 			default:
-				goto tr843
+				goto tr845
 			}
 		case lex.data[(lex.p)] > 47:
 			switch {
@@ -25454,39 +25519,20 @@ func (lex *Lexer) Lex() *token.Token {
 				switch {
 				case lex.data[(lex.p)] > 94:
 					if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-						goto tr842
+						goto tr844
 					}
 				case lex.data[(lex.p)] >= 91:
-					goto tr846
+					goto tr848
 				}
 			default:
-				goto tr846
+				goto tr848
 			}
 		default:
-			goto tr846
+			goto tr848
 		}
-		goto st566
-	tr844:
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		goto st557
-	st557:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof557
-		}
-	st_case_557:
-		// line scanner.go:23726
-		goto tr851
-	tr845:
-		// line scanner.rl:39
+		goto st567
+	tr846:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -25502,32 +25548,30 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof558
 		}
 	st_case_558:
-		// line scanner.go:23745
-		if lex.data[(lex.p)] == 10 {
-			goto tr844
+		// line internal/php8/scanner.go:23779
+		goto tr853
+	tr847:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
 		}
-		goto tr852
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st559
 	st559:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof559
 		}
 	st_case_559:
-		if lex.data[(lex.p)] == 96 {
-			goto tr853
+		// line internal/php8/scanner.go:23798
+		if lex.data[(lex.p)] == 10 {
+			goto tr846
 		}
-		switch {
-		case lex.data[(lex.p)] < 91:
-			if lex.data[(lex.p)] <= 64 {
-				goto tr853
-			}
-		case lex.data[(lex.p)] > 94:
-			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-				goto tr853
-			}
-		default:
-			goto tr853
-		}
-		goto st560
+		goto tr854
 	st560:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof560
@@ -25537,34 +25581,55 @@ func (lex *Lexer) Lex() *token.Token {
 			goto tr855
 		}
 		switch {
-		case lex.data[(lex.p)] < 58:
-			if lex.data[(lex.p)] <= 47 {
+		case lex.data[(lex.p)] < 91:
+			if lex.data[(lex.p)] <= 64 {
 				goto tr855
 			}
-		case lex.data[(lex.p)] > 64:
-			switch {
-			case lex.data[(lex.p)] > 94:
-				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr855
-				}
-			case lex.data[(lex.p)] >= 91:
+		case lex.data[(lex.p)] > 94:
+			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
 				goto tr855
 			}
 		default:
 			goto tr855
 		}
-		goto st560
-	tr848:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
 		goto st561
 	st561:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof561
 		}
 	st_case_561:
-		// line scanner.go:23807
+		if lex.data[(lex.p)] == 96 {
+			goto tr857
+		}
+		switch {
+		case lex.data[(lex.p)] < 58:
+			if lex.data[(lex.p)] <= 47 {
+				goto tr857
+			}
+		case lex.data[(lex.p)] > 64:
+			switch {
+			case lex.data[(lex.p)] > 94:
+				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
+					goto tr857
+				}
+			case lex.data[(lex.p)] >= 91:
+				goto tr857
+			}
+		default:
+			goto tr857
+		}
+		goto st561
+	tr850:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		goto st562
+	st562:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof562
+		}
+	st_case_562:
+		// line internal/php8/scanner.go:23860
 		switch lex.data[(lex.p)] {
 		case 66:
 			goto st131
@@ -25584,25 +25649,25 @@ func (lex *Lexer) Lex() *token.Token {
 		if 48 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 57 {
 			goto tr193
 		}
-		goto tr856
+		goto tr858
 	tr193:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st562
-	st562:
+		goto st563
+	st563:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof562
+			goto _test_eof563
 		}
-	st_case_562:
-		// line scanner.go:23838
+	st_case_563:
+		// line internal/php8/scanner.go:23891
 		if lex.data[(lex.p)] == 95 {
 			goto st130
 		}
 		if 48 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 57 {
 			goto tr193
 		}
-		goto tr856
+		goto tr858
 	st130:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof130
@@ -25625,20 +25690,20 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st563
-	st563:
+		goto st564
+	st564:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof563
+			goto _test_eof564
 		}
-	st_case_563:
-		// line scanner.go:23874
+	st_case_564:
+		// line internal/php8/scanner.go:23927
 		if lex.data[(lex.p)] == 95 {
 			goto st131
 		}
 		if 48 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 49 {
 			goto tr194
 		}
-		goto tr856
+		goto tr858
 	st132:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof132
@@ -25652,20 +25717,20 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st564
-	st564:
+		goto st565
+	st565:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof564
+			goto _test_eof565
 		}
-	st_case_564:
-		// line scanner.go:23901
+	st_case_565:
+		// line internal/php8/scanner.go:23954
 		if lex.data[(lex.p)] == 95 {
 			goto st132
 		}
 		if 48 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 55 {
 			goto tr195
 		}
-		goto tr856
+		goto tr858
 	st133:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof133
@@ -25688,13 +25753,13 @@ func (lex *Lexer) Lex() *token.Token {
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st565
-	st565:
+		goto st566
+	st566:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof565
+			goto _test_eof566
 		}
-	st_case_565:
-		// line scanner.go:23937
+	st_case_566:
+		// line internal/php8/scanner.go:23990
 		if lex.data[(lex.p)] == 95 {
 			goto st133
 		}
@@ -25710,36 +25775,36 @@ func (lex *Lexer) Lex() *token.Token {
 		default:
 			goto tr196
 		}
-		goto tr856
-	st566:
+		goto tr858
+	st567:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof566
+			goto _test_eof567
 		}
-	st_case_566:
+	st_case_567:
 		if lex.data[(lex.p)] == 96 {
-			goto tr861
+			goto tr863
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr861
+				goto tr863
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr861
+					goto tr863
 				}
 			case lex.data[(lex.p)] >= 91:
-				goto tr861
+				goto tr863
 			}
 		default:
-			goto tr861
+			goto tr863
 		}
-		goto st566
+		goto st567
 	tr197:
-		lex.cs = 567
-		// line scanner.rl:512
+		lex.cs = 568
+		// line internal/php8/scanner.rl:513
 		(lex.p) = (lex.te) - 1
 		{
 			lex.ungetCnt(1)
@@ -25747,8 +25812,8 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto _again
 	tr199:
-		lex.cs = 567
-		// line scanner.rl:511
+		lex.cs = 568
+		// line internal/php8/scanner.rl:512
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
@@ -25761,18 +25826,18 @@ func (lex *Lexer) Lex() *token.Token {
 			}
 		}
 		goto _again
-	tr862:
-		lex.cs = 567
-		// line scanner.rl:512
+	tr864:
+		lex.cs = 568
+		// line internal/php8/scanner.rl:513
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.cs = 148
 		}
 		goto _again
-	tr864:
-		lex.cs = 567
-		// line scanner.rl:512
+	tr866:
+		lex.cs = 568
+		// line internal/php8/scanner.rl:513
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25780,69 +25845,69 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.cs = 148
 		}
 		goto _again
-	st567:
+	st568:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof567
+			goto _test_eof568
 		}
-	st_case_567:
+	st_case_568:
 		// line NONE:1
 		lex.ts = (lex.p)
 
-		// line scanner.go:24016
+		// line internal/php8/scanner.go:24069
 		if lex.data[(lex.p)] == 96 {
-			goto tr862
+			goto tr864
 		}
 		switch {
 		case lex.data[(lex.p)] < 91:
 			if lex.data[(lex.p)] <= 64 {
-				goto tr862
+				goto tr864
 			}
 		case lex.data[(lex.p)] > 94:
 			if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-				goto tr862
+				goto tr864
 			}
 		default:
-			goto tr862
+			goto tr864
 		}
-		goto tr863
-	tr863:
+		goto tr865
+	tr865:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		goto st568
-	st568:
+		goto st569
+	st569:
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof568
+			goto _test_eof569
 		}
-	st_case_568:
-		// line scanner.go:24043
+	st_case_569:
+		// line internal/php8/scanner.go:24096
 		switch lex.data[(lex.p)] {
 		case 91:
 			goto tr199
 		case 96:
-			goto tr864
+			goto tr866
 		case 125:
 			goto tr199
 		}
 		switch {
 		case lex.data[(lex.p)] < 58:
 			if lex.data[(lex.p)] <= 47 {
-				goto tr864
+				goto tr866
 			}
 		case lex.data[(lex.p)] > 64:
 			switch {
 			case lex.data[(lex.p)] > 94:
 				if 123 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 127 {
-					goto tr864
+					goto tr866
 				}
 			case lex.data[(lex.p)] >= 92:
-				goto tr864
+				goto tr866
 			}
 		default:
-			goto tr864
+			goto tr866
 		}
 		goto st134
 	st134:
@@ -25877,56 +25942,56 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 		goto st134
 	tr200:
-		// line scanner.rl:516
+		// line internal/php8/scanner.rl:517
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st569
-	tr865:
-		lex.cs = 569
-		// line scanner.rl:518
+		goto st570
+	tr867:
+		lex.cs = 570
+		// line internal/php8/scanner.rl:519
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.cs = 148
 		}
 		goto _again
-	tr868:
-		lex.cs = 569
-		// line scanner.rl:517
+	tr870:
+		lex.cs = 570
+		// line internal/php8/scanner.rl:518
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int('('))
-			lex.cs = 573
+			lex.cs = 574
 			{
 				(lex.p)++
 				goto _out
 			}
 		}
 		goto _again
-	tr869:
-		// line scanner.rl:516
-		lex.te = (lex.p)
-		(lex.p)--
-		{
-			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
-		}
-		goto st569
 	tr871:
-		// line scanner.rl:55
-
-		// line scanner.rl:516
+		// line internal/php8/scanner.rl:517
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st569
-	tr875:
-		lex.cs = 569
-		// line scanner.rl:518
+		goto st570
+	tr873:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:517
+		lex.te = (lex.p)
+		(lex.p)--
+		{
+			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
+		}
+		goto st570
+	tr877:
+		lex.cs = 570
+		// line internal/php8/scanner.rl:519
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -25934,92 +25999,42 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.cs = 148
 		}
 		goto _again
-	st569:
+	st570:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof569
-		}
-	st_case_569:
-		// line NONE:1
-		lex.ts = (lex.p)
-
-		// line scanner.go:24150
-		switch lex.data[(lex.p)] {
-		case 10:
-			goto tr201
-		case 13:
-			goto tr867
-		case 32:
-			goto tr866
-		case 40:
-			goto tr868
-		}
-		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr866
-		}
-		goto tr865
-	tr872:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		goto st570
-	tr866:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		goto st570
-	st570:
-		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof570
 		}
 	st_case_570:
-		// line scanner.go:24182
+		// line NONE:1
+		lex.ts = (lex.p)
+
+		// line internal/php8/scanner.go:24203
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr201
 		case 13:
-			goto tr870
+			goto tr869
 		case 32:
-			goto tr866
+			goto tr868
+		case 40:
+			goto tr870
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr866
+			goto tr868
 		}
-		goto tr869
-	tr201:
+		goto tr867
+	tr874:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:55
 
 		goto st571
-	tr873:
+	tr868:
 		// line NONE:1
 		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
 
 		goto st571
 	st571:
@@ -26027,21 +26042,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof571
 		}
 	st_case_571:
-		// line scanner.go:24232
+		// line internal/php8/scanner.go:24235
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr873
+			goto tr201
 		case 13:
-			goto tr874
-		case 32:
 			goto tr872
+		case 32:
+			goto tr868
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr872
+			goto tr868
 		}
 		goto tr871
-	tr870:
-		// line scanner.rl:39
+	tr201:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26051,33 +26069,14 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.newLines.Append(lex.p + 1)
 		}
 
-		goto st135
-	tr874:
-		// line scanner.rl:55
+		goto st572
+	tr875:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		goto st135
-	st135:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof135
-		}
-	st_case_135:
-		// line scanner.go:24276
-		if lex.data[(lex.p)] == 10 {
-			goto tr201
-		}
-		goto tr200
-	tr867:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26093,62 +26092,128 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof572
 		}
 	st_case_572:
-		// line scanner.go:24298
+		// line internal/php8/scanner.go:24285
+		switch lex.data[(lex.p)] {
+		case 10:
+			goto tr875
+		case 13:
+			goto tr876
+		case 32:
+			goto tr874
+		}
+		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
+			goto tr874
+		}
+		goto tr873
+	tr872:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st135
+	tr876:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st135
+	st135:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof135
+		}
+	st_case_135:
+		// line internal/php8/scanner.go:24329
 		if lex.data[(lex.p)] == 10 {
 			goto tr201
 		}
-		goto tr875
+		goto tr200
+	tr869:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st573
+	st573:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof573
+		}
+	st_case_573:
+		// line internal/php8/scanner.go:24351
+		if lex.data[(lex.p)] == 10 {
+			goto tr201
+		}
+		goto tr877
 	tr202:
-		// line scanner.rl:522
+		// line internal/php8/scanner.rl:523
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st573
-	tr876:
-		lex.cs = 573
-		// line scanner.rl:524
+		goto st574
+	tr878:
+		lex.cs = 574
+		// line internal/php8/scanner.rl:525
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.cs = 148
 		}
 		goto _again
-	tr879:
-		lex.cs = 573
-		// line scanner.rl:523
+	tr881:
+		lex.cs = 574
+		// line internal/php8/scanner.rl:524
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int(')'))
-			lex.cs = 577
+			lex.cs = 578
 			{
 				(lex.p)++
 				goto _out
 			}
 		}
 		goto _again
-	tr880:
-		// line scanner.rl:522
-		lex.te = (lex.p)
-		(lex.p)--
-		{
-			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
-		}
-		goto st573
 	tr882:
-		// line scanner.rl:55
-
-		// line scanner.rl:522
+		// line internal/php8/scanner.rl:523
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st573
-	tr886:
-		lex.cs = 573
-		// line scanner.rl:524
+		goto st574
+	tr884:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:523
+		lex.te = (lex.p)
+		(lex.p)--
+		{
+			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
+		}
+		goto st574
+	tr888:
+		lex.cs = 574
+		// line internal/php8/scanner.rl:525
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -26156,92 +26221,42 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.cs = 148
 		}
 		goto _again
-	st573:
+	st574:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof573
-		}
-	st_case_573:
-		// line NONE:1
-		lex.ts = (lex.p)
-
-		// line scanner.go:24352
-		switch lex.data[(lex.p)] {
-		case 10:
-			goto tr203
-		case 13:
-			goto tr878
-		case 32:
-			goto tr877
-		case 41:
-			goto tr879
-		}
-		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr877
-		}
-		goto tr876
-	tr883:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		goto st574
-	tr877:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		goto st574
-	st574:
-		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof574
 		}
 	st_case_574:
-		// line scanner.go:24384
+		// line NONE:1
+		lex.ts = (lex.p)
+
+		// line internal/php8/scanner.go:24405
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr203
 		case 13:
-			goto tr881
+			goto tr880
 		case 32:
-			goto tr877
+			goto tr879
+		case 41:
+			goto tr881
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr877
+			goto tr879
 		}
-		goto tr880
-	tr203:
+		goto tr878
+	tr885:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:55
 
 		goto st575
-	tr884:
+	tr879:
 		// line NONE:1
 		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
 
 		goto st575
 	st575:
@@ -26249,21 +26264,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof575
 		}
 	st_case_575:
-		// line scanner.go:24434
+		// line internal/php8/scanner.go:24437
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr884
+			goto tr203
 		case 13:
-			goto tr885
-		case 32:
 			goto tr883
+		case 32:
+			goto tr879
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr883
+			goto tr879
 		}
 		goto tr882
-	tr881:
-		// line scanner.rl:39
+	tr203:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26273,33 +26291,14 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.newLines.Append(lex.p + 1)
 		}
 
-		goto st136
-	tr885:
-		// line scanner.rl:55
+		goto st576
+	tr886:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		goto st136
-	st136:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof136
-		}
-	st_case_136:
-		// line scanner.go:24478
-		if lex.data[(lex.p)] == 10 {
-			goto tr203
-		}
-		goto tr202
-	tr878:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26315,62 +26314,128 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof576
 		}
 	st_case_576:
-		// line scanner.go:24500
+		// line internal/php8/scanner.go:24487
+		switch lex.data[(lex.p)] {
+		case 10:
+			goto tr886
+		case 13:
+			goto tr887
+		case 32:
+			goto tr885
+		}
+		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
+			goto tr885
+		}
+		goto tr884
+	tr883:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st136
+	tr887:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st136
+	st136:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof136
+		}
+	st_case_136:
+		// line internal/php8/scanner.go:24531
 		if lex.data[(lex.p)] == 10 {
 			goto tr203
 		}
-		goto tr886
+		goto tr202
+	tr880:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st577
+	st577:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof577
+		}
+	st_case_577:
+		// line internal/php8/scanner.go:24553
+		if lex.data[(lex.p)] == 10 {
+			goto tr203
+		}
+		goto tr888
 	tr204:
-		// line scanner.rl:528
+		// line internal/php8/scanner.rl:529
 		(lex.p) = (lex.te) - 1
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st577
-	tr887:
-		lex.cs = 577
-		// line scanner.rl:530
+		goto st578
+	tr889:
+		lex.cs = 578
+		// line internal/php8/scanner.rl:531
 		lex.te = (lex.p) + 1
 		{
 			lex.ungetCnt(1)
 			lex.cs = 148
 		}
 		goto _again
-	tr890:
-		lex.cs = 577
-		// line scanner.rl:529
+	tr892:
+		lex.cs = 578
+		// line internal/php8/scanner.rl:530
 		lex.te = (lex.p) + 1
 		{
 			lex.setTokenPosition(tkn)
 			tok = token.ID(int(';'))
-			lex.cs = 581
+			lex.cs = 582
 			{
 				(lex.p)++
 				goto _out
 			}
 		}
 		goto _again
-	tr891:
-		// line scanner.rl:528
-		lex.te = (lex.p)
-		(lex.p)--
-		{
-			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
-		}
-		goto st577
 	tr893:
-		// line scanner.rl:55
-
-		// line scanner.rl:528
+		// line internal/php8/scanner.rl:529
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
 		}
-		goto st577
-	tr897:
-		lex.cs = 577
-		// line scanner.rl:530
+		goto st578
+	tr895:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:529
+		lex.te = (lex.p)
+		(lex.p)--
+		{
+			lex.addFreeFloatingToken(tkn, token.T_WHITESPACE, lex.ts, lex.te)
+		}
+		goto st578
+	tr899:
+		lex.cs = 578
+		// line internal/php8/scanner.rl:531
 		lex.te = (lex.p)
 		(lex.p)--
 		{
@@ -26378,92 +26443,42 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.cs = 148
 		}
 		goto _again
-	st577:
+	st578:
 		// line NONE:1
 		lex.ts = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof577
-		}
-	st_case_577:
-		// line NONE:1
-		lex.ts = (lex.p)
-
-		// line scanner.go:24554
-		switch lex.data[(lex.p)] {
-		case 10:
-			goto tr205
-		case 13:
-			goto tr889
-		case 32:
-			goto tr888
-		case 59:
-			goto tr890
-		}
-		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr888
-		}
-		goto tr887
-	tr894:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		goto st578
-	tr888:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		goto st578
-	st578:
-		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof578
 		}
 	st_case_578:
-		// line scanner.go:24586
+		// line NONE:1
+		lex.ts = (lex.p)
+
+		// line internal/php8/scanner.go:24607
 		switch lex.data[(lex.p)] {
 		case 10:
 			goto tr205
 		case 13:
-			goto tr892
+			goto tr891
 		case 32:
-			goto tr888
+			goto tr890
+		case 59:
+			goto tr892
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr888
+			goto tr890
 		}
-		goto tr891
-	tr205:
+		goto tr889
+	tr896:
 		// line NONE:1
 		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
+		// line internal/php8/scanner.rl:55
 
 		goto st579
-	tr895:
+	tr890:
 		// line NONE:1
 		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:39
-
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
 
 		goto st579
 	st579:
@@ -26471,21 +26486,24 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof579
 		}
 	st_case_579:
-		// line scanner.go:24636
+		// line internal/php8/scanner.go:24639
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr895
+			goto tr205
 		case 13:
-			goto tr896
-		case 32:
 			goto tr894
+		case 32:
+			goto tr890
 		}
 		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
-			goto tr894
+			goto tr890
 		}
 		goto tr893
-	tr892:
-		// line scanner.rl:39
+	tr205:
+		// line NONE:1
+		lex.te = (lex.p) + 1
+
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26495,33 +26513,14 @@ func (lex *Lexer) Lex() *token.Token {
 			lex.newLines.Append(lex.p + 1)
 		}
 
-		goto st137
-	tr896:
-		// line scanner.rl:55
+		goto st580
+	tr897:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		goto st137
-	st137:
-		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof137
-		}
-	st_case_137:
-		// line scanner.go:24680
-		if lex.data[(lex.p)] == 10 {
-			goto tr205
-		}
-		goto tr204
-	tr889:
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26537,12 +26536,78 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof580
 		}
 	st_case_580:
-		// line scanner.go:24702
+		// line internal/php8/scanner.go:24689
+		switch lex.data[(lex.p)] {
+		case 10:
+			goto tr897
+		case 13:
+			goto tr898
+		case 32:
+			goto tr896
+		}
+		if 9 <= lex.data[(lex.p)] && lex.data[(lex.p)] <= 12 {
+			goto tr896
+		}
+		goto tr895
+	tr894:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st137
+	tr898:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st137
+	st137:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof137
+		}
+	st_case_137:
+		// line internal/php8/scanner.go:24733
 		if lex.data[(lex.p)] == 10 {
 			goto tr205
 		}
-		goto tr897
-	tr901:
+		goto tr204
+	tr891:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st581
+	st581:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof581
+		}
+	st_case_581:
+		// line internal/php8/scanner.go:24755
+		if lex.data[(lex.p)] == 10 {
+			goto tr205
+		}
+		goto tr899
+	tr903:
 		// line NONE:1
 		switch lex.act {
 		case 0:
@@ -26551,33 +26616,33 @@ func (lex *Lexer) Lex() *token.Token {
 					goto st0
 				}
 			}
-		case 205:
+		case 206:
 			{
 				(lex.p) = (lex.te) - 1
 				lex.addFreeFloatingToken(tkn, token.T_HALT_COMPILER, lex.ts, lex.te)
 			}
 		}
 
-		goto st581
-	tr902:
-		// line scanner.rl:55
+		goto st582
+	tr904:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:534
+		// line internal/php8/scanner.rl:535
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_HALT_COMPILER, lex.ts, lex.te)
 		}
-		goto st581
-	tr906:
-		// line scanner.rl:534
+		goto st582
+	tr908:
+		// line internal/php8/scanner.rl:535
 		lex.te = (lex.p)
 		(lex.p)--
 		{
 			lex.addFreeFloatingToken(tkn, token.T_HALT_COMPILER, lex.ts, lex.te)
 		}
-		goto st581
-	st581:
+		goto st582
+	st582:
 		// line NONE:1
 		lex.ts = 0
 
@@ -26585,90 +26650,51 @@ func (lex *Lexer) Lex() *token.Token {
 		lex.act = 0
 
 		if (lex.p)++; (lex.p) == (lex.pe) {
-			goto _test_eof581
-		}
-	st_case_581:
-		// line NONE:1
-		lex.ts = (lex.p)
-
-		// line scanner.go:24746
-		switch lex.data[(lex.p)] {
-		case 10:
-			goto tr899
-		case 13:
-			goto tr900
-		}
-		goto tr898
-	tr898:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:534
-		lex.act = 205
-		goto st582
-	tr903:
-		// line NONE:1
-		lex.te = (lex.p) + 1
-
-		// line scanner.rl:55
-
-		// line scanner.rl:534
-		lex.act = 205
-		goto st582
-	st582:
-		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof582
 		}
 	st_case_582:
-		// line scanner.go:24775
+		// line NONE:1
+		lex.ts = (lex.p)
+
+		// line internal/php8/scanner.go:24799
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr899
+			goto tr901
 		case 13:
-			goto tr900
+			goto tr902
 		}
-		goto tr898
-	tr899:
-		// line scanner.rl:39
+		goto tr900
+	tr900:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:535
+		lex.act = 206
 		goto st583
-	tr904:
-		// line scanner.rl:55
+	tr905:
+		// line NONE:1
+		lex.te = (lex.p) + 1
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:55
 
-		if lex.data[lex.p] == '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
-		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
-			lex.newLines.Append(lex.p + 1)
-		}
-
+		// line internal/php8/scanner.rl:535
+		lex.act = 206
 		goto st583
 	st583:
 		if (lex.p)++; (lex.p) == (lex.pe) {
 			goto _test_eof583
 		}
 	st_case_583:
-		// line scanner.go:24814
+		// line internal/php8/scanner.go:24828
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr904
+			goto tr901
 		case 13:
-			goto tr905
+			goto tr902
 		}
-		goto tr903
-	tr900:
-		// line scanner.rl:39
+		goto tr900
+	tr901:
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26679,10 +26705,10 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 
 		goto st584
-	tr905:
-		// line scanner.rl:55
+	tr906:
+		// line internal/php8/scanner.rl:55
 
-		// line scanner.rl:39
+		// line internal/php8/scanner.rl:39
 
 		if lex.data[lex.p] == '\n' {
 			lex.newLines.Append(lex.p + 1)
@@ -26698,14 +26724,53 @@ func (lex *Lexer) Lex() *token.Token {
 			goto _test_eof584
 		}
 	st_case_584:
-		// line scanner.go:24853
+		// line internal/php8/scanner.go:24867
 		switch lex.data[(lex.p)] {
 		case 10:
-			goto tr899
+			goto tr906
 		case 13:
-			goto tr900
+			goto tr907
 		}
-		goto tr898
+		goto tr905
+	tr902:
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st585
+	tr907:
+		// line internal/php8/scanner.rl:55
+
+		// line internal/php8/scanner.rl:39
+
+		if lex.data[lex.p] == '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		if lex.data[lex.p] == '\r' && lex.data[lex.p+1] != '\n' {
+			lex.newLines.Append(lex.p + 1)
+		}
+
+		goto st585
+	st585:
+		if (lex.p)++; (lex.p) == (lex.pe) {
+			goto _test_eof585
+		}
+	st_case_585:
+		// line internal/php8/scanner.go:24906
+		switch lex.data[(lex.p)] {
+		case 10:
+			goto tr901
+		case 13:
+			goto tr902
+		}
+		goto tr900
 	st_out:
 	_test_eof138:
 		lex.cs = 138
@@ -27976,6 +28041,9 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof448:
 		lex.cs = 448
 		goto _test_eof
+	_test_eof449:
+		lex.cs = 449
+		goto _test_eof
 	_test_eof113:
 		lex.cs = 113
 		goto _test_eof
@@ -27994,17 +28062,14 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof118:
 		lex.cs = 118
 		goto _test_eof
-	_test_eof449:
-		lex.cs = 449
-		goto _test_eof
 	_test_eof450:
 		lex.cs = 450
 		goto _test_eof
-	_test_eof119:
-		lex.cs = 119
-		goto _test_eof
 	_test_eof451:
 		lex.cs = 451
+		goto _test_eof
+	_test_eof119:
+		lex.cs = 119
 		goto _test_eof
 	_test_eof452:
 		lex.cs = 452
@@ -28213,11 +28278,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof520:
 		lex.cs = 520
 		goto _test_eof
-	_test_eof120:
-		lex.cs = 120
-		goto _test_eof
 	_test_eof521:
 		lex.cs = 521
+		goto _test_eof
+	_test_eof120:
+		lex.cs = 120
 		goto _test_eof
 	_test_eof522:
 		lex.cs = 522
@@ -28225,11 +28290,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof523:
 		lex.cs = 523
 		goto _test_eof
-	_test_eof121:
-		lex.cs = 121
-		goto _test_eof
 	_test_eof524:
 		lex.cs = 524
+		goto _test_eof
+	_test_eof121:
+		lex.cs = 121
 		goto _test_eof
 	_test_eof525:
 		lex.cs = 525
@@ -28249,11 +28314,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof530:
 		lex.cs = 530
 		goto _test_eof
-	_test_eof122:
-		lex.cs = 122
-		goto _test_eof
 	_test_eof531:
 		lex.cs = 531
+		goto _test_eof
+	_test_eof122:
+		lex.cs = 122
 		goto _test_eof
 	_test_eof532:
 		lex.cs = 532
@@ -28270,14 +28335,14 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof536:
 		lex.cs = 536
 		goto _test_eof
+	_test_eof537:
+		lex.cs = 537
+		goto _test_eof
 	_test_eof123:
 		lex.cs = 123
 		goto _test_eof
 	_test_eof124:
 		lex.cs = 124
-		goto _test_eof
-	_test_eof537:
-		lex.cs = 537
 		goto _test_eof
 	_test_eof538:
 		lex.cs = 538
@@ -28294,14 +28359,14 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof542:
 		lex.cs = 542
 		goto _test_eof
+	_test_eof543:
+		lex.cs = 543
+		goto _test_eof
 	_test_eof125:
 		lex.cs = 125
 		goto _test_eof
 	_test_eof126:
 		lex.cs = 126
-		goto _test_eof
-	_test_eof543:
-		lex.cs = 543
 		goto _test_eof
 	_test_eof544:
 		lex.cs = 544
@@ -28333,20 +28398,20 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof553:
 		lex.cs = 553
 		goto _test_eof
+	_test_eof554:
+		lex.cs = 554
+		goto _test_eof
 	_test_eof127:
 		lex.cs = 127
 		goto _test_eof
-	_test_eof554:
-		lex.cs = 554
+	_test_eof555:
+		lex.cs = 555
 		goto _test_eof
 	_test_eof128:
 		lex.cs = 128
 		goto _test_eof
 	_test_eof129:
 		lex.cs = 129
-		goto _test_eof
-	_test_eof555:
-		lex.cs = 555
 		goto _test_eof
 	_test_eof556:
 		lex.cs = 556
@@ -28369,26 +28434,26 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof562:
 		lex.cs = 562
 		goto _test_eof
+	_test_eof563:
+		lex.cs = 563
+		goto _test_eof
 	_test_eof130:
 		lex.cs = 130
 		goto _test_eof
 	_test_eof131:
 		lex.cs = 131
 		goto _test_eof
-	_test_eof563:
-		lex.cs = 563
+	_test_eof564:
+		lex.cs = 564
 		goto _test_eof
 	_test_eof132:
 		lex.cs = 132
 		goto _test_eof
-	_test_eof564:
-		lex.cs = 564
+	_test_eof565:
+		lex.cs = 565
 		goto _test_eof
 	_test_eof133:
 		lex.cs = 133
-		goto _test_eof
-	_test_eof565:
-		lex.cs = 565
 		goto _test_eof
 	_test_eof566:
 		lex.cs = 566
@@ -28399,11 +28464,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof568:
 		lex.cs = 568
 		goto _test_eof
-	_test_eof134:
-		lex.cs = 134
-		goto _test_eof
 	_test_eof569:
 		lex.cs = 569
+		goto _test_eof
+	_test_eof134:
+		lex.cs = 134
 		goto _test_eof
 	_test_eof570:
 		lex.cs = 570
@@ -28411,11 +28476,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof571:
 		lex.cs = 571
 		goto _test_eof
-	_test_eof135:
-		lex.cs = 135
-		goto _test_eof
 	_test_eof572:
 		lex.cs = 572
+		goto _test_eof
+	_test_eof135:
+		lex.cs = 135
 		goto _test_eof
 	_test_eof573:
 		lex.cs = 573
@@ -28426,11 +28491,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof575:
 		lex.cs = 575
 		goto _test_eof
-	_test_eof136:
-		lex.cs = 136
-		goto _test_eof
 	_test_eof576:
 		lex.cs = 576
+		goto _test_eof
+	_test_eof136:
+		lex.cs = 136
 		goto _test_eof
 	_test_eof577:
 		lex.cs = 577
@@ -28441,11 +28506,11 @@ func (lex *Lexer) Lex() *token.Token {
 	_test_eof579:
 		lex.cs = 579
 		goto _test_eof
-	_test_eof137:
-		lex.cs = 137
-		goto _test_eof
 	_test_eof580:
 		lex.cs = 580
+		goto _test_eof
+	_test_eof137:
+		lex.cs = 137
 		goto _test_eof
 	_test_eof581:
 		lex.cs = 581
@@ -28458,6 +28523,9 @@ func (lex *Lexer) Lex() *token.Token {
 		goto _test_eof
 	_test_eof584:
 		lex.cs = 584
+		goto _test_eof
+	_test_eof585:
+		lex.cs = 585
 		goto _test_eof
 
 	_test_eof:
@@ -29304,7 +29372,9 @@ func (lex *Lexer) Lex() *token.Token {
 			case 447:
 				goto tr371
 			case 448:
-				goto tr670
+				goto tr371
+			case 449:
+				goto tr672
 			case 113:
 				goto tr162
 			case 114:
@@ -29317,16 +29387,14 @@ func (lex *Lexer) Lex() *token.Token {
 				goto tr162
 			case 118:
 				goto tr162
-			case 449:
-				goto tr671
 			case 450:
-				goto tr672
+				goto tr673
+			case 451:
+				goto tr674
 			case 119:
 				goto tr174
-			case 451:
-				goto tr286
 			case 452:
-				goto tr371
+				goto tr286
 			case 453:
 				goto tr371
 			case 454:
@@ -29456,141 +29524,143 @@ func (lex *Lexer) Lex() *token.Token {
 			case 516:
 				goto tr371
 			case 517:
+				goto tr371
+			case 518:
 				goto tr286
-			case 519:
-				goto tr756
 			case 520:
 				goto tr758
+			case 521:
+				goto tr760
 			case 120:
 				goto tr176
-			case 521:
-				goto tr762
 			case 522:
-				goto tr762
+				goto tr764
 			case 523:
-				goto tr762
+				goto tr764
+			case 524:
+				goto tr764
 			case 121:
 				goto tr178
-			case 524:
-				goto tr765
-			case 526:
-				goto tr769
+			case 525:
+				goto tr767
 			case 527:
-				goto tr770
+				goto tr771
 			case 528:
-				goto tr774
-			case 530:
-				goto tr782
+				goto tr772
+			case 529:
+				goto tr776
 			case 531:
 				goto tr784
 			case 532:
-				goto tr785
+				goto tr786
 			case 533:
-				goto tr789
+				goto tr787
 			case 534:
-				goto tr782
+				goto tr791
 			case 535:
-				goto tr789
-			case 537:
-				goto tr801
+				goto tr784
+			case 536:
+				goto tr791
 			case 538:
-				goto tr802
+				goto tr803
 			case 539:
-				goto tr806
+				goto tr804
 			case 540:
-				goto tr806
+				goto tr808
 			case 541:
-				goto tr806
-			case 543:
-				goto tr819
+				goto tr808
+			case 542:
+				goto tr808
 			case 544:
-				goto tr820
+				goto tr821
 			case 545:
-				goto tr824
+				goto tr822
 			case 546:
-				goto tr824
+				goto tr826
 			case 547:
-				goto tr824
-			case 549:
-				goto tr829
-			case 551:
-				goto tr836
+				goto tr826
+			case 548:
+				goto tr826
+			case 550:
+				goto tr831
 			case 552:
 				goto tr838
 			case 553:
-				goto tr836
+				goto tr840
+			case 554:
+				goto tr838
 			case 127:
 				goto tr188
-			case 554:
-				goto tr836
+			case 555:
+				goto tr838
 			case 128:
 				goto tr188
 			case 129:
 				goto tr188
-			case 555:
-				goto tr841
-			case 557:
-				goto tr851
+			case 556:
+				goto tr843
 			case 558:
-				goto tr852
-			case 559:
 				goto tr853
+			case 559:
+				goto tr854
 			case 560:
 				goto tr855
 			case 561:
-				goto tr856
+				goto tr857
 			case 562:
-				goto tr856
+				goto tr858
+			case 563:
+				goto tr858
 			case 130:
 				goto tr192
 			case 131:
 				goto tr192
-			case 563:
-				goto tr856
+			case 564:
+				goto tr858
 			case 132:
 				goto tr192
-			case 564:
-				goto tr856
+			case 565:
+				goto tr858
 			case 133:
 				goto tr192
-			case 565:
-				goto tr856
 			case 566:
-				goto tr861
-			case 568:
-				goto tr864
+				goto tr858
+			case 567:
+				goto tr863
+			case 569:
+				goto tr866
 			case 134:
 				goto tr197
-			case 570:
-				goto tr869
 			case 571:
 				goto tr871
+			case 572:
+				goto tr873
 			case 135:
 				goto tr200
-			case 572:
-				goto tr875
-			case 574:
-				goto tr880
+			case 573:
+				goto tr877
 			case 575:
 				goto tr882
+			case 576:
+				goto tr884
 			case 136:
 				goto tr202
-			case 576:
-				goto tr886
-			case 578:
-				goto tr891
+			case 577:
+				goto tr888
 			case 579:
 				goto tr893
+			case 580:
+				goto tr895
 			case 137:
 				goto tr204
-			case 580:
-				goto tr897
-			case 582:
-				goto tr901
+			case 581:
+				goto tr899
 			case 583:
-				goto tr902
+				goto tr903
 			case 584:
-				goto tr906
+				goto tr904
+			case 585:
+				goto tr908
 			}
 		}
 
@@ -29599,7 +29669,7 @@ func (lex *Lexer) Lex() *token.Token {
 		}
 	}
 
-	// line scanner.rl:538
+	// line internal/php8/scanner.rl:539
 
 	tkn.Value = lex.data[lex.ts:lex.te]
 	tkn.ID = token.ID(tok)
