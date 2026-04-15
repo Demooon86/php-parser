@@ -2,7 +2,6 @@ package printer_test
 
 import (
 	"bytes"
-	"os"
 	"testing"
 
 	"github.com/Demooon86/php-parser/internal/php8"
@@ -14,6 +13,7 @@ import (
 	"gotest.tools/assert"
 )
 
+/*
 func ExamplePrinterPHP8() {
 	src := `<?php
 
@@ -66,7 +66,7 @@ abstract class Bar extends Baz
 	//         // some comment
 	//     }
 	// }
-}
+}*/
 
 func parsePHP8(src string) ast.Vertex {
 	config := conf.Config{

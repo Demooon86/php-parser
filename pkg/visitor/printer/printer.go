@@ -15,19 +15,19 @@ const (
 	PrinterStatePHP
 )
 
-type printer struct {
+type Printer struct {
 	output io.Writer
 	state  printerState
 	last   []byte
 }
 
-func NewPrinter(output io.Writer) *printer {
-	return &printer{
+func NewPrinter(output io.Writer) *Printer {
+	return &Printer{
 		output: output,
 	}
 }
 
-func (p *printer) WithState(state printerState) *printer {
+func (p *Printer) WithState(state printerState) *Printer {
 	p.state = state
 	return p
 }
@@ -36,7 +36,7 @@ func isValidVarName(r byte) bool {
 	return (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '_' || r >= 0x80
 }
 
-func (p *printer) write(b []byte) {
+func (p *Printer) write(b []byte) {
 	if len(b) == 0 {
 		return
 	}
@@ -56,19 +56,19 @@ func (p *printer) write(b []byte) {
 	p.output.Write(b)
 }
 
-func (p *printer) printNode(n ast.Vertex) {
+func (p *Printer) printNode(n ast.Vertex) {
 	if n != nil {
 		n.Accept(p)
 	}
 }
 
-func (p *printer) printList(list []ast.Vertex) {
+func (p *Printer) printList(list []ast.Vertex) {
 	for _, nn := range list {
 		p.printNode(nn)
 	}
 }
 
-func (p *printer) printSeparatedList(list []ast.Vertex, separators []*token.Token, defaultSeparator []byte) {
+func (p *Printer) printSeparatedList(list []ast.Vertex, separators []*token.Token, defaultSeparator []byte) {
 	for k, nn := range list {
 		p.printNode(nn)
 		if k < len(separators) {
@@ -79,7 +79,7 @@ func (p *printer) printSeparatedList(list []ast.Vertex, separators []*token.Toke
 	}
 }
 
-func (p *printer) printToken(t *token.Token, def []byte) {
+func (p *Printer) printToken(t *token.Token, def []byte) {
 	if t == nil && def == nil {
 		return
 	}
@@ -110,7 +110,7 @@ func (p *printer) printToken(t *token.Token, def []byte) {
 	p.write(t.Value)
 }
 
-func (p *printer) ifNode(n ast.Vertex, val []byte) []byte {
+func (p *Printer) ifNode(n ast.Vertex, val []byte) []byte {
 	if n == nil {
 		return nil
 	}
@@ -118,7 +118,7 @@ func (p *printer) ifNode(n ast.Vertex, val []byte) []byte {
 	return val
 }
 
-func (p *printer) ifNodeList(n []ast.Vertex, val []byte) []byte {
+func (p *Printer) ifNodeList(n []ast.Vertex, val []byte) []byte {
 	if n == nil {
 		return nil
 	}
@@ -126,7 +126,7 @@ func (p *printer) ifNodeList(n []ast.Vertex, val []byte) []byte {
 	return val
 }
 
-func (p *printer) ifNotNodeList(n []ast.Vertex, val []byte) []byte {
+func (p *Printer) ifNotNodeList(n []ast.Vertex, val []byte) []byte {
 	if n != nil {
 		return nil
 	}
@@ -134,7 +134,7 @@ func (p *printer) ifNotNodeList(n []ast.Vertex, val []byte) []byte {
 	return val
 }
 
-func (p *printer) ifToken(t *token.Token, true []byte, false []byte) []byte {
+func (p *Printer) ifToken(t *token.Token, true []byte, false []byte) []byte {
 	if t == nil {
 		return false
 	}
@@ -142,7 +142,7 @@ func (p *printer) ifToken(t *token.Token, true []byte, false []byte) []byte {
 	return true
 }
 
-func (p *printer) ifNotToken(t *token.Token, val []byte) []byte {
+func (p *Printer) ifNotToken(t *token.Token, val []byte) []byte {
 	if t != nil {
 		return nil
 	}
@@ -150,17 +150,17 @@ func (p *printer) ifNotToken(t *token.Token, val []byte) []byte {
 	return val
 }
 
-func (p *printer) Root(n *ast.Root) {
+func (p *Printer) Root(n *ast.Root) {
 	p.printList(n.Stmts)
 	p.printToken(n.EndTkn, nil)
 }
 
-func (p *printer) Nullable(n *ast.Nullable) {
+func (p *Printer) Nullable(n *ast.Nullable) {
 	p.printToken(n.QuestionTkn, []byte("?"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) Parameter(n *ast.Parameter) {
+func (p *Printer) Parameter(n *ast.Parameter) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printNode(n.Type)
@@ -171,11 +171,11 @@ func (p *printer) Parameter(n *ast.Parameter) {
 	p.printNode(n.DefaultValue)
 }
 
-func (p *printer) Identifier(n *ast.Identifier) {
+func (p *Printer) Identifier(n *ast.Identifier) {
 	p.printToken(n.IdentifierTkn, n.Value)
 }
 
-func (p *printer) Argument(n *ast.Argument) {
+func (p *Printer) Argument(n *ast.Argument) {
 	p.printNode(n.Name)
 	p.printToken(n.ColonTkn, nil)
 	p.printToken(n.VariadicTkn, nil)
@@ -183,7 +183,7 @@ func (p *printer) Argument(n *ast.Argument) {
 	p.printNode(n.Expr)
 }
 
-func (p *printer) MatchArm(n *ast.MatchArm) {
+func (p *Printer) MatchArm(n *ast.MatchArm) {
 	p.printToken(n.DefaultTkn, nil)
 	p.printToken(n.DefaultCommaTkn, nil)
 	p.printSeparatedList(n.Exprs, n.SeparatorTkns, []byte(","))
@@ -191,41 +191,41 @@ func (p *printer) MatchArm(n *ast.MatchArm) {
 	p.printNode(n.ReturnExpr)
 }
 
-func (p *printer) Union(n *ast.Union) {
+func (p *Printer) Union(n *ast.Union) {
 	p.printSeparatedList(n.Types, n.SeparatorTkns, []byte("|"))
 }
 
-func (p *printer) Intersection(n *ast.Intersection) {
+func (p *Printer) Intersection(n *ast.Intersection) {
 	p.printSeparatedList(n.Types, n.SeparatorTkns, []byte("&"))
 }
 
-func (p *printer) Attribute(n *ast.Attribute) {
+func (p *Printer) Attribute(n *ast.Attribute) {
 	p.printNode(n.Name)
 	p.printToken(n.OpenParenthesisTkn, p.ifNodeList(n.Args, []byte("(")))
 	p.printSeparatedList(n.Args, n.SeparatorTkns, []byte(","))
 	p.printToken(n.CloseParenthesisTkn, p.ifNodeList(n.Args, []byte(")")))
 }
 
-func (p *printer) AttributeGroup(n *ast.AttributeGroup) {
+func (p *Printer) AttributeGroup(n *ast.AttributeGroup) {
 	p.printToken(n.OpenAttributeTkn, []byte("#["))
 	p.printSeparatedList(n.Attrs, n.SeparatorTkns, []byte(","))
 	p.printToken(n.CloseAttributeTkn, []byte("]"))
 }
 
-func (p *printer) StmtBreak(n *ast.StmtBreak) {
+func (p *Printer) StmtBreak(n *ast.StmtBreak) {
 	p.printToken(n.BreakTkn, []byte("break"))
 	p.printNode(n.Expr)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtCase(n *ast.StmtCase) {
+func (p *Printer) StmtCase(n *ast.StmtCase) {
 	p.printToken(n.CaseTkn, []byte("case"))
 	p.printNode(n.Cond)
 	p.printToken(n.CaseSeparatorTkn, []byte(":"))
 	p.printList(n.Stmts)
 }
 
-func (p *printer) StmtCatch(n *ast.StmtCatch) {
+func (p *Printer) StmtCatch(n *ast.StmtCatch) {
 	p.printToken(n.CatchTkn, []byte("catch"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Types, n.SeparatorTkns, []byte("|"))
@@ -236,7 +236,7 @@ func (p *printer) StmtCatch(n *ast.StmtCatch) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtClass(n *ast.StmtClass) {
+func (p *Printer) StmtClass(n *ast.StmtClass) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printToken(n.ClassTkn, []byte("class"))
@@ -253,7 +253,7 @@ func (p *printer) StmtClass(n *ast.StmtClass) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtEnum(n *ast.StmtEnum) {
+func (p *Printer) StmtEnum(n *ast.StmtEnum) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.EnumTkn, []byte("enum"))
 	p.printNode(n.Name)
@@ -266,7 +266,7 @@ func (p *printer) StmtEnum(n *ast.StmtEnum) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) EnumCase(n *ast.EnumCase) {
+func (p *Printer) EnumCase(n *ast.EnumCase) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.CaseTkn, []byte("case"))
 	p.printNode(n.Name)
@@ -275,7 +275,7 @@ func (p *printer) EnumCase(n *ast.EnumCase) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtClassConstList(n *ast.StmtClassConstList) {
+func (p *Printer) StmtClassConstList(n *ast.StmtClassConstList) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printToken(n.ConstTkn, []byte("const"))
@@ -283,7 +283,7 @@ func (p *printer) StmtClassConstList(n *ast.StmtClassConstList) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtClassMethod(n *ast.StmtClassMethod) {
+func (p *Printer) StmtClassMethod(n *ast.StmtClassMethod) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printToken(n.FunctionTkn, []byte("function"))
@@ -297,25 +297,25 @@ func (p *printer) StmtClassMethod(n *ast.StmtClassMethod) {
 	p.printNode(n.Stmt)
 }
 
-func (p *printer) StmtConstList(n *ast.StmtConstList) {
+func (p *Printer) StmtConstList(n *ast.StmtConstList) {
 	p.printToken(n.ConstTkn, []byte("const"))
 	p.printSeparatedList(n.Consts, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtConstant(n *ast.StmtConstant) {
+func (p *Printer) StmtConstant(n *ast.StmtConstant) {
 	p.printNode(n.Name)
 	p.printToken(n.EqualTkn, []byte("="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) StmtContinue(n *ast.StmtContinue) {
+func (p *Printer) StmtContinue(n *ast.StmtContinue) {
 	p.printToken(n.ContinueTkn, []byte("continue"))
 	p.printNode(n.Expr)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtDeclare(n *ast.StmtDeclare) {
+func (p *Printer) StmtDeclare(n *ast.StmtDeclare) {
 	p.printToken(n.DeclareTkn, []byte("declare"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Consts, n.SeparatorTkns, []byte(","))
@@ -332,13 +332,13 @@ func (p *printer) StmtDeclare(n *ast.StmtDeclare) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) StmtDefault(n *ast.StmtDefault) {
+func (p *Printer) StmtDefault(n *ast.StmtDefault) {
 	p.printToken(n.DefaultTkn, []byte("default"))
 	p.printToken(n.CaseSeparatorTkn, []byte(":"))
 	p.printList(n.Stmts)
 }
 
-func (p *printer) StmtDo(n *ast.StmtDo) {
+func (p *Printer) StmtDo(n *ast.StmtDo) {
 	p.printToken(n.DoTkn, []byte("do"))
 	p.printNode(n.Stmt)
 	p.printToken(n.WhileTkn, []byte("while"))
@@ -349,13 +349,13 @@ func (p *printer) StmtDo(n *ast.StmtDo) {
 
 }
 
-func (p *printer) StmtEcho(n *ast.StmtEcho) {
+func (p *Printer) StmtEcho(n *ast.StmtEcho) {
 	p.printToken(n.EchoTkn, []byte("echo"))
 	p.printSeparatedList(n.Exprs, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtElse(n *ast.StmtElse) {
+func (p *Printer) StmtElse(n *ast.StmtElse) {
 	p.printToken(n.ElseTkn, []byte("else"))
 	p.printToken(n.ColonTkn, nil)
 	if stmt, ok := n.Stmt.(*ast.StmtStmtList); ok && n.ColonTkn != nil {
@@ -367,7 +367,7 @@ func (p *printer) StmtElse(n *ast.StmtElse) {
 	}
 }
 
-func (p *printer) StmtElseIf(n *ast.StmtElseIf) {
+func (p *Printer) StmtElseIf(n *ast.StmtElseIf) {
 	p.printToken(n.ElseIfTkn, []byte("elseif"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Cond)
@@ -382,19 +382,19 @@ func (p *printer) StmtElseIf(n *ast.StmtElseIf) {
 	}
 }
 
-func (p *printer) StmtExpression(n *ast.StmtExpression) {
+func (p *Printer) StmtExpression(n *ast.StmtExpression) {
 	p.printNode(n.Expr)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtFinally(n *ast.StmtFinally) {
+func (p *Printer) StmtFinally(n *ast.StmtFinally) {
 	p.printToken(n.FinallyTkn, []byte("finally"))
 	p.printToken(n.OpenCurlyBracketTkn, []byte("{"))
 	p.printList(n.Stmts)
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtFor(n *ast.StmtFor) {
+func (p *Printer) StmtFor(n *ast.StmtFor) {
 	p.printToken(n.ForTkn, []byte("for"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Init, n.InitSeparatorTkns, []byte(","))
@@ -415,7 +415,7 @@ func (p *printer) StmtFor(n *ast.StmtFor) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) StmtForeach(n *ast.StmtForeach) {
+func (p *Printer) StmtForeach(n *ast.StmtForeach) {
 	p.printToken(n.ForeachTkn, []byte("foreach"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Expr)
@@ -437,7 +437,7 @@ func (p *printer) StmtForeach(n *ast.StmtForeach) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) StmtFunction(n *ast.StmtFunction) {
+func (p *Printer) StmtFunction(n *ast.StmtFunction) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.FunctionTkn, []byte("function"))
 	p.printToken(n.AmpersandTkn, nil)
@@ -452,26 +452,26 @@ func (p *printer) StmtFunction(n *ast.StmtFunction) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtGlobal(n *ast.StmtGlobal) {
+func (p *Printer) StmtGlobal(n *ast.StmtGlobal) {
 	p.printToken(n.GlobalTkn, []byte("global"))
 	p.printSeparatedList(n.Vars, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtGoto(n *ast.StmtGoto) {
+func (p *Printer) StmtGoto(n *ast.StmtGoto) {
 	p.printToken(n.GotoTkn, []byte("goto"))
 	p.printNode(n.Label)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtHaltCompiler(n *ast.StmtHaltCompiler) {
+func (p *Printer) StmtHaltCompiler(n *ast.StmtHaltCompiler) {
 	p.printToken(n.HaltCompilerTkn, []byte("__halt_compiler"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtIf(n *ast.StmtIf) {
+func (p *Printer) StmtIf(n *ast.StmtIf) {
 	p.printToken(n.IfTkn, []byte("if"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Cond)
@@ -490,7 +490,7 @@ func (p *printer) StmtIf(n *ast.StmtIf) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) StmtInlineHtml(n *ast.StmtInlineHtml) {
+func (p *Printer) StmtInlineHtml(n *ast.StmtInlineHtml) {
 	p.state = PrinterStatePHP
 	if p.last != nil && !bytes.HasSuffix(p.last, []byte("?>")) && !bytes.HasSuffix(p.last, []byte("?>\n")) {
 		p.write([]byte("?>"))
@@ -500,7 +500,7 @@ func (p *printer) StmtInlineHtml(n *ast.StmtInlineHtml) {
 	p.state = PrinterStateHTML
 }
 
-func (p *printer) StmtInterface(n *ast.StmtInterface) {
+func (p *Printer) StmtInterface(n *ast.StmtInterface) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.InterfaceTkn, []byte("interface"))
 	p.printNode(n.Name)
@@ -511,12 +511,12 @@ func (p *printer) StmtInterface(n *ast.StmtInterface) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtLabel(n *ast.StmtLabel) {
+func (p *Printer) StmtLabel(n *ast.StmtLabel) {
 	p.printNode(n.Name)
 	p.printToken(n.ColonTkn, []byte(":"))
 }
 
-func (p *printer) StmtNamespace(n *ast.StmtNamespace) {
+func (p *Printer) StmtNamespace(n *ast.StmtNamespace) {
 	p.printToken(n.NsTkn, []byte("namespace"))
 	p.printNode(n.Name)
 	p.printToken(n.OpenCurlyBracketTkn, p.ifNodeList(n.Stmts, []byte("{")))
@@ -525,49 +525,85 @@ func (p *printer) StmtNamespace(n *ast.StmtNamespace) {
 	p.printToken(n.SemiColonTkn, p.ifNotNodeList(n.Stmts, []byte(";")))
 }
 
-func (p *printer) StmtNop(n *ast.StmtNop) {
+func (p *Printer) StmtNop(n *ast.StmtNop) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtProperty(n *ast.StmtProperty) {
+func (p *Printer) StmtProperty(n *ast.StmtProperty) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, p.ifNode(n.Expr, []byte("=")))
 	p.printNode(n.Expr)
+
+	// It's for PHP 8.4 hooks
+	//if len(n.Hooks) > 0 {
+	//	p.printToken(n.OpenCurlyBracketTkn, []byte("{"))
+	//	p.printList(n.Hooks)
+	//	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
+	//}
 }
 
-func (p *printer) StmtPropertyList(n *ast.StmtPropertyList) {
+func (p *Printer) StmtPropertyList(n *ast.StmtPropertyList) {
 	p.printList(n.AttrGroups)
 	p.printList(n.Modifiers)
 	p.printNode(n.Type)
 	p.printSeparatedList(n.Props, n.SeparatorTkns, []byte(","))
+
+	/**
+	 * It's for php 8.4
+	 */
+	//if len(n.Props) > 0 {
+	//    if r, valid := n.Props[0].(*ast.StmtProperty); valid == true {
+	//        if r.Hooks == nil || len(r.Hooks) == 0 {
+	//            p.printToken(n.SemiColonTkn, []byte(";"))
+	//        }
+	//    } else {
+	//        p.printToken(n.SemiColonTkn, []byte(";"))
+	//    }
+	//} else {
 	p.printToken(n.SemiColonTkn, []byte(";"))
+	//}
+
 }
 
-func (p *printer) StmtReturn(n *ast.StmtReturn) {
+//func (p *Printer) StmtPropertyHook(n *ast.StmtPropertyHook) {
+//	p.printList(n.Modifiers)
+//	p.printToken(n.NameTkn, nil)
+//	p.printToken(n.OpenParenthesisTkn, p.ifNodeList(n.Params, []byte("(")))
+//	p.printSeparatedList(n.Params, n.SeparatorTkns, []byte(","))
+//	p.printToken(n.CloseParenthesisTkn, p.ifNodeList(n.Params, []byte(")")))
+//	p.printToken(n.OpenCurlyBracketTkn, nil)
+//	p.printList(n.Stmts)
+//	p.printToken(n.CloseCurlyBracketTkn, nil)
+//	p.printToken(n.DoubleArrowTkn, nil)
+//	p.printNode(n.Expr)
+//	p.printToken(n.SemiColonTkn, nil)
+//}
+
+func (p *Printer) StmtReturn(n *ast.StmtReturn) {
 	p.printToken(n.ReturnTkn, []byte("return"))
 	p.printNode(n.Expr)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtStatic(n *ast.StmtStatic) {
+func (p *Printer) StmtStatic(n *ast.StmtStatic) {
 	p.printToken(n.StaticTkn, []byte("static"))
 	p.printSeparatedList(n.Vars, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtStaticVar(n *ast.StmtStaticVar) {
+func (p *Printer) StmtStaticVar(n *ast.StmtStaticVar) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, p.ifNode(n.Expr, []byte("=")))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) StmtStmtList(n *ast.StmtStmtList) {
+func (p *Printer) StmtStmtList(n *ast.StmtStmtList) {
 	p.printToken(n.OpenCurlyBracketTkn, []byte("{"))
 	p.printList(n.Stmts)
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtSwitch(n *ast.StmtSwitch) {
+func (p *Printer) StmtSwitch(n *ast.StmtSwitch) {
 	p.printToken(n.SwitchTkn, []byte("switch"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Cond)
@@ -581,13 +617,13 @@ func (p *printer) StmtSwitch(n *ast.StmtSwitch) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) StmtThrow(n *ast.StmtThrow) {
+func (p *Printer) StmtThrow(n *ast.StmtThrow) {
 	p.printToken(n.ThrowTkn, []byte("throw"))
 	p.printNode(n.Expr)
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtTrait(n *ast.StmtTrait) {
+func (p *Printer) StmtTrait(n *ast.StmtTrait) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.TraitTkn, []byte("trait"))
 	p.printNode(n.Name)
@@ -596,7 +632,7 @@ func (p *printer) StmtTrait(n *ast.StmtTrait) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) StmtTraitUse(n *ast.StmtTraitUse) {
+func (p *Printer) StmtTraitUse(n *ast.StmtTraitUse) {
 	p.printToken(n.UseTkn, []byte("use"))
 	p.printSeparatedList(n.Traits, n.SeparatorTkns, []byte(","))
 	p.printToken(n.OpenCurlyBracketTkn, p.ifNodeList(n.Adaptations, []byte("{")))
@@ -605,7 +641,7 @@ func (p *printer) StmtTraitUse(n *ast.StmtTraitUse) {
 	p.printToken(n.SemiColonTkn, p.ifNotToken(n.OpenCurlyBracketTkn, p.ifNotNodeList(n.Adaptations, []byte(";"))))
 }
 
-func (p *printer) StmtTraitUseAlias(n *ast.StmtTraitUseAlias) {
+func (p *Printer) StmtTraitUseAlias(n *ast.StmtTraitUseAlias) {
 	p.printNode(n.Trait)
 	p.printToken(n.DoubleColonTkn, p.ifNode(n.Trait, []byte("::")))
 	p.printNode(n.Method)
@@ -615,7 +651,7 @@ func (p *printer) StmtTraitUseAlias(n *ast.StmtTraitUseAlias) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtTraitUsePrecedence(n *ast.StmtTraitUsePrecedence) {
+func (p *Printer) StmtTraitUsePrecedence(n *ast.StmtTraitUsePrecedence) {
 	p.printNode(n.Trait)
 	p.printToken(n.DoubleColonTkn, p.ifNode(n.Trait, []byte("::")))
 	p.printNode(n.Method)
@@ -624,7 +660,7 @@ func (p *printer) StmtTraitUsePrecedence(n *ast.StmtTraitUsePrecedence) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtTry(n *ast.StmtTry) {
+func (p *Printer) StmtTry(n *ast.StmtTry) {
 	p.printToken(n.TryTkn, []byte("try"))
 	p.printToken(n.OpenCurlyBracketTkn, []byte("{"))
 	p.printList(n.Stmts)
@@ -633,7 +669,7 @@ func (p *printer) StmtTry(n *ast.StmtTry) {
 	p.printNode(n.Finally)
 }
 
-func (p *printer) StmtUnset(n *ast.StmtUnset) {
+func (p *Printer) StmtUnset(n *ast.StmtUnset) {
 	p.printToken(n.UnsetTkn, []byte("unset"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Vars, n.SeparatorTkns, []byte(","))
@@ -641,14 +677,14 @@ func (p *printer) StmtUnset(n *ast.StmtUnset) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtUse(n *ast.StmtUseList) {
+func (p *Printer) StmtUse(n *ast.StmtUseList) {
 	p.printToken(n.UseTkn, []byte("use"))
 	p.printNode(n.Type)
 	p.printSeparatedList(n.Uses, n.SeparatorTkns, []byte(","))
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtGroupUse(n *ast.StmtGroupUseList) {
+func (p *Printer) StmtGroupUse(n *ast.StmtGroupUseList) {
 	p.printToken(n.UseTkn, []byte("use"))
 	p.printNode(n.Type)
 	p.printToken(n.LeadingNsSeparatorTkn, nil)
@@ -660,7 +696,7 @@ func (p *printer) StmtGroupUse(n *ast.StmtGroupUseList) {
 	p.printToken(n.SemiColonTkn, []byte(";"))
 }
 
-func (p *printer) StmtUseDeclaration(n *ast.StmtUse) {
+func (p *Printer) StmtUseDeclaration(n *ast.StmtUse) {
 	p.printNode(n.Type)
 	p.printToken(n.NsSeparatorTkn, nil)
 	p.printNode(n.Use)
@@ -668,7 +704,7 @@ func (p *printer) StmtUseDeclaration(n *ast.StmtUse) {
 	p.printNode(n.Alias)
 }
 
-func (p *printer) StmtWhile(n *ast.StmtWhile) {
+func (p *Printer) StmtWhile(n *ast.StmtWhile) {
 	p.printToken(n.WhileTkn, []byte("while"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Cond)
@@ -685,21 +721,21 @@ func (p *printer) StmtWhile(n *ast.StmtWhile) {
 	p.printToken(n.SemiColonTkn, p.ifToken(n.ColonTkn, []byte(";"), nil))
 }
 
-func (p *printer) ExprArray(n *ast.ExprArray) {
+func (p *Printer) ExprArray(n *ast.ExprArray) {
 	p.printToken(n.ArrayTkn, nil)
 	p.printToken(n.OpenBracketTkn, p.ifToken(n.ArrayTkn, []byte("("), []byte("[")))
 	p.printSeparatedList(n.Items, n.SeparatorTkns, []byte(","))
 	p.printToken(n.CloseBracketTkn, p.ifToken(n.ArrayTkn, []byte(")"), []byte("]")))
 }
 
-func (p *printer) ExprArrayDimFetch(n *ast.ExprArrayDimFetch) {
+func (p *Printer) ExprArrayDimFetch(n *ast.ExprArrayDimFetch) {
 	p.printNode(n.Var)
 	p.printToken(n.OpenBracketTkn, []byte("["))
 	p.printNode(n.Dim)
 	p.printToken(n.CloseBracketTkn, []byte("]"))
 }
 
-func (p *printer) ExprArrayItem(n *ast.ExprArrayItem) {
+func (p *Printer) ExprArrayItem(n *ast.ExprArrayItem) {
 	p.printToken(n.EllipsisTkn, nil)
 	p.printNode(n.Key)
 	p.printToken(n.DoubleArrowTkn, p.ifNode(n.Key, []byte("=>")))
@@ -707,7 +743,7 @@ func (p *printer) ExprArrayItem(n *ast.ExprArrayItem) {
 	p.printNode(n.Val)
 }
 
-func (p *printer) ExprArrowFunction(n *ast.ExprArrowFunction) {
+func (p *Printer) ExprArrowFunction(n *ast.ExprArrowFunction) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.StaticTkn, nil)
 	p.printToken(n.FnTkn, []byte("fn"))
@@ -721,34 +757,34 @@ func (p *printer) ExprArrowFunction(n *ast.ExprArrowFunction) {
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprBitwiseNot(n *ast.ExprBitwiseNot) {
+func (p *Printer) ExprBitwiseNot(n *ast.ExprBitwiseNot) {
 	p.printToken(n.TildaTkn, []byte("~"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprBooleanNot(n *ast.ExprBooleanNot) {
+func (p *Printer) ExprBooleanNot(n *ast.ExprBooleanNot) {
 	p.printToken(n.ExclamationTkn, []byte("!"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprBrackets(n *ast.ExprBrackets) {
+func (p *Printer) ExprBrackets(n *ast.ExprBrackets) {
 	p.printToken(n.OpenParenthesisTkn, nil)
 	p.printNode(n.Expr)
 	p.printToken(n.CloseParenthesisTkn, nil)
 }
 
-func (p *printer) ExprClassConstFetch(n *ast.ExprClassConstFetch) {
+func (p *Printer) ExprClassConstFetch(n *ast.ExprClassConstFetch) {
 	p.printNode(n.Class)
 	p.printToken(n.DoubleColonTkn, []byte("::"))
 	p.printNode(n.Const)
 }
 
-func (p *printer) ExprClone(n *ast.ExprClone) {
+func (p *Printer) ExprClone(n *ast.ExprClone) {
 	p.printToken(n.CloneTkn, []byte("clone"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprClosure(n *ast.ExprClosure) {
+func (p *Printer) ExprClosure(n *ast.ExprClosure) {
 	p.printList(n.AttrGroups)
 	p.printToken(n.StaticTkn, nil)
 	p.printToken(n.FunctionTkn, []byte("function"))
@@ -767,42 +803,42 @@ func (p *printer) ExprClosure(n *ast.ExprClosure) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) ExprClosureUse(n *ast.ExprClosureUse) {
+func (p *Printer) ExprClosureUse(n *ast.ExprClosureUse) {
 	p.printToken(n.AmpersandTkn, nil)
 	p.printNode(n.Var)
 }
 
-func (p *printer) ExprConstFetch(n *ast.ExprConstFetch) {
+func (p *Printer) ExprConstFetch(n *ast.ExprConstFetch) {
 	p.printNode(n.Const)
 }
 
-func (p *printer) ExprEmpty(n *ast.ExprEmpty) {
+func (p *Printer) ExprEmpty(n *ast.ExprEmpty) {
 	p.printToken(n.EmptyTkn, []byte("empty"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Expr)
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprErrorSuppress(n *ast.ExprErrorSuppress) {
+func (p *Printer) ExprErrorSuppress(n *ast.ExprErrorSuppress) {
 	p.printToken(n.AtTkn, []byte("@"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprEval(n *ast.ExprEval) {
+func (p *Printer) ExprEval(n *ast.ExprEval) {
 	p.printToken(n.EvalTkn, []byte("eval"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Expr)
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprExit(n *ast.ExprExit) {
+func (p *Printer) ExprExit(n *ast.ExprExit) {
 	p.printToken(n.ExitTkn, []byte("exit"))
 	p.printToken(n.OpenParenthesisTkn, nil)
 	p.printNode(n.Expr)
 	p.printToken(n.CloseParenthesisTkn, p.ifToken(n.OpenParenthesisTkn, []byte(")"), nil))
 }
 
-func (p *printer) ExprFunctionCall(n *ast.ExprFunctionCall) {
+func (p *Printer) ExprFunctionCall(n *ast.ExprFunctionCall) {
 	p.printNode(n.Function)
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Args, n.SeparatorTkns, []byte(","))
@@ -810,37 +846,37 @@ func (p *printer) ExprFunctionCall(n *ast.ExprFunctionCall) {
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprInclude(n *ast.ExprInclude) {
+func (p *Printer) ExprInclude(n *ast.ExprInclude) {
 	p.printToken(n.IncludeTkn, []byte("include"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprIncludeOnce(n *ast.ExprIncludeOnce) {
+func (p *Printer) ExprIncludeOnce(n *ast.ExprIncludeOnce) {
 	p.printToken(n.IncludeOnceTkn, []byte("include_once"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprInstanceOf(n *ast.ExprInstanceOf) {
+func (p *Printer) ExprInstanceOf(n *ast.ExprInstanceOf) {
 	p.printNode(n.Expr)
 	p.printToken(n.InstanceOfTkn, []byte("instanceof"))
 	p.printNode(n.Class)
 }
 
-func (p *printer) ExprIsset(n *ast.ExprIsset) {
+func (p *Printer) ExprIsset(n *ast.ExprIsset) {
 	p.printToken(n.IssetTkn, []byte("isset"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printSeparatedList(n.Vars, n.SeparatorTkns, []byte(","))
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprList(n *ast.ExprList) {
+func (p *Printer) ExprList(n *ast.ExprList) {
 	p.printToken(n.ListTkn, p.ifToken(n.OpenBracketTkn, nil, []byte("list")))
 	p.printToken(n.OpenBracketTkn, []byte("("))
 	p.printSeparatedList(n.Items, n.SeparatorTkns, []byte(","))
 	p.printToken(n.CloseBracketTkn, []byte(")"))
 }
 
-func (p *printer) ExprMethodCall(n *ast.ExprMethodCall) {
+func (p *Printer) ExprMethodCall(n *ast.ExprMethodCall) {
 	p.printNode(n.Var)
 	p.printToken(n.ObjectOperatorTkn, []byte("->"))
 	p.printToken(n.OpenCurlyBracketTkn, nil)
@@ -852,7 +888,7 @@ func (p *printer) ExprMethodCall(n *ast.ExprMethodCall) {
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprNullsafeMethodCall(n *ast.ExprNullsafeMethodCall) {
+func (p *Printer) ExprNullsafeMethodCall(n *ast.ExprNullsafeMethodCall) {
 	p.printNode(n.Var)
 	p.printToken(n.ObjectOperatorTkn, []byte("?->"))
 	p.printToken(n.OpenCurlyBracketTkn, nil)
@@ -864,7 +900,7 @@ func (p *printer) ExprNullsafeMethodCall(n *ast.ExprNullsafeMethodCall) {
 	p.printToken(n.CloseParenthesisTkn, []byte(")"))
 }
 
-func (p *printer) ExprNew(n *ast.ExprNew) {
+func (p *Printer) ExprNew(n *ast.ExprNew) {
 	p.printToken(n.NewTkn, []byte("new"))
 	p.printNode(n.Class)
 	p.printToken(n.OpenParenthesisTkn, p.ifNodeList(n.Args, []byte("(")))
@@ -872,32 +908,32 @@ func (p *printer) ExprNew(n *ast.ExprNew) {
 	p.printToken(n.CloseParenthesisTkn, p.ifNodeList(n.Args, []byte(")")))
 }
 
-func (p *printer) ExprPostDec(n *ast.ExprPostDec) {
+func (p *Printer) ExprPostDec(n *ast.ExprPostDec) {
 	p.printNode(n.Var)
 	p.printToken(n.DecTkn, []byte("--"))
 }
 
-func (p *printer) ExprPostInc(n *ast.ExprPostInc) {
+func (p *Printer) ExprPostInc(n *ast.ExprPostInc) {
 	p.printNode(n.Var)
 	p.printToken(n.IncTkn, []byte("++"))
 }
 
-func (p *printer) ExprPreDec(n *ast.ExprPreDec) {
+func (p *Printer) ExprPreDec(n *ast.ExprPreDec) {
 	p.printToken(n.DecTkn, []byte("--"))
 	p.printNode(n.Var)
 }
 
-func (p *printer) ExprPreInc(n *ast.ExprPreInc) {
+func (p *Printer) ExprPreInc(n *ast.ExprPreInc) {
 	p.printToken(n.IncTkn, []byte("++"))
 	p.printNode(n.Var)
 }
 
-func (p *printer) ExprPrint(n *ast.ExprPrint) {
+func (p *Printer) ExprPrint(n *ast.ExprPrint) {
 	p.printToken(n.PrintTkn, []byte("print"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprPropertyFetch(n *ast.ExprPropertyFetch) {
+func (p *Printer) ExprPropertyFetch(n *ast.ExprPropertyFetch) {
 	p.printNode(n.Var)
 	p.printToken(n.ObjectOperatorTkn, []byte("->"))
 	p.printToken(n.OpenCurlyBracketTkn, nil)
@@ -905,7 +941,7 @@ func (p *printer) ExprPropertyFetch(n *ast.ExprPropertyFetch) {
 	p.printToken(n.CloseCurlyBracketTkn, nil)
 }
 
-func (p *printer) ExprNullsafePropertyFetch(n *ast.ExprNullsafePropertyFetch) {
+func (p *Printer) ExprNullsafePropertyFetch(n *ast.ExprNullsafePropertyFetch) {
 	p.printNode(n.Var)
 	p.printToken(n.ObjectOperatorTkn, []byte("?->"))
 	p.printToken(n.OpenCurlyBracketTkn, nil)
@@ -913,23 +949,23 @@ func (p *printer) ExprNullsafePropertyFetch(n *ast.ExprNullsafePropertyFetch) {
 	p.printToken(n.CloseCurlyBracketTkn, nil)
 }
 
-func (p *printer) ExprRequire(n *ast.ExprRequire) {
+func (p *Printer) ExprRequire(n *ast.ExprRequire) {
 	p.printToken(n.RequireTkn, []byte("require"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprRequireOnce(n *ast.ExprRequireOnce) {
+func (p *Printer) ExprRequireOnce(n *ast.ExprRequireOnce) {
 	p.printToken(n.RequireOnceTkn, []byte("require_once"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprShellExec(n *ast.ExprShellExec) {
+func (p *Printer) ExprShellExec(n *ast.ExprShellExec) {
 	p.printToken(n.OpenBacktickTkn, []byte("`"))
 	p.printList(n.Parts)
 	p.printToken(n.CloseBacktickTkn, []byte("`"))
 }
 
-func (p *printer) ExprStaticCall(n *ast.ExprStaticCall) {
+func (p *Printer) ExprStaticCall(n *ast.ExprStaticCall) {
 	p.printNode(n.Class)
 	p.printToken(n.DoubleColonTkn, []byte("::"))
 	p.printToken(n.OpenCurlyBracketTkn, nil)
@@ -941,13 +977,13 @@ func (p *printer) ExprStaticCall(n *ast.ExprStaticCall) {
 	p.printToken(n.CloseParenthesisTkn, p.ifNodeList(n.Args, []byte(")")))
 }
 
-func (p *printer) ExprStaticPropertyFetch(n *ast.ExprStaticPropertyFetch) {
+func (p *Printer) ExprStaticPropertyFetch(n *ast.ExprStaticPropertyFetch) {
 	p.printNode(n.Class)
 	p.printToken(n.DoubleColonTkn, []byte("::"))
 	p.printNode(n.Prop)
 }
 
-func (p *printer) ExprTernary(n *ast.ExprTernary) {
+func (p *Printer) ExprTernary(n *ast.ExprTernary) {
 	p.printNode(n.Cond)
 	p.printToken(n.QuestionTkn, []byte("?"))
 	p.printNode(n.IfTrue)
@@ -955,324 +991,324 @@ func (p *printer) ExprTernary(n *ast.ExprTernary) {
 	p.printNode(n.IfFalse)
 }
 
-func (p *printer) ExprUnaryMinus(n *ast.ExprUnaryMinus) {
+func (p *Printer) ExprUnaryMinus(n *ast.ExprUnaryMinus) {
 	p.printToken(n.MinusTkn, []byte("-"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprUnaryPlus(n *ast.ExprUnaryPlus) {
+func (p *Printer) ExprUnaryPlus(n *ast.ExprUnaryPlus) {
 	p.printToken(n.PlusTkn, []byte("+"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprVariable(n *ast.ExprVariable) {
+func (p *Printer) ExprVariable(n *ast.ExprVariable) {
 	p.printToken(n.DollarTkn, nil)
 	p.printToken(n.OpenCurlyBracketTkn, nil)
 	p.printNode(n.Name)
 	p.printToken(n.CloseCurlyBracketTkn, nil)
 }
 
-func (p *printer) ExprYield(n *ast.ExprYield) {
+func (p *Printer) ExprYield(n *ast.ExprYield) {
 	p.printToken(n.YieldTkn, []byte("yield"))
 	p.printNode(n.Key)
 	p.printToken(n.DoubleArrowTkn, p.ifNode(n.Key, []byte("=>")))
 	p.printNode(n.Val)
 }
 
-func (p *printer) ExprYieldFrom(n *ast.ExprYieldFrom) {
+func (p *Printer) ExprYieldFrom(n *ast.ExprYieldFrom) {
 	p.printToken(n.YieldFromTkn, []byte("yield from"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssign(n *ast.ExprAssign) {
+func (p *Printer) ExprAssign(n *ast.ExprAssign) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignReference(n *ast.ExprAssignReference) {
+func (p *Printer) ExprAssignReference(n *ast.ExprAssignReference) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("="))
 	p.printToken(n.AmpersandTkn, []byte("&"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignBitwiseAnd(n *ast.ExprAssignBitwiseAnd) {
+func (p *Printer) ExprAssignBitwiseAnd(n *ast.ExprAssignBitwiseAnd) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("&="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignBitwiseOr(n *ast.ExprAssignBitwiseOr) {
+func (p *Printer) ExprAssignBitwiseOr(n *ast.ExprAssignBitwiseOr) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("|="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignBitwiseXor(n *ast.ExprAssignBitwiseXor) {
+func (p *Printer) ExprAssignBitwiseXor(n *ast.ExprAssignBitwiseXor) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("^="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignCoalesce(n *ast.ExprAssignCoalesce) {
+func (p *Printer) ExprAssignCoalesce(n *ast.ExprAssignCoalesce) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("??="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignConcat(n *ast.ExprAssignConcat) {
+func (p *Printer) ExprAssignConcat(n *ast.ExprAssignConcat) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte(".="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignDiv(n *ast.ExprAssignDiv) {
+func (p *Printer) ExprAssignDiv(n *ast.ExprAssignDiv) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("/="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignMinus(n *ast.ExprAssignMinus) {
+func (p *Printer) ExprAssignMinus(n *ast.ExprAssignMinus) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("-="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignMod(n *ast.ExprAssignMod) {
+func (p *Printer) ExprAssignMod(n *ast.ExprAssignMod) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("%="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignMul(n *ast.ExprAssignMul) {
+func (p *Printer) ExprAssignMul(n *ast.ExprAssignMul) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("*="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignPlus(n *ast.ExprAssignPlus) {
+func (p *Printer) ExprAssignPlus(n *ast.ExprAssignPlus) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("+="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignPow(n *ast.ExprAssignPow) {
+func (p *Printer) ExprAssignPow(n *ast.ExprAssignPow) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("**="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignShiftLeft(n *ast.ExprAssignShiftLeft) {
+func (p *Printer) ExprAssignShiftLeft(n *ast.ExprAssignShiftLeft) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte("<<="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprAssignShiftRight(n *ast.ExprAssignShiftRight) {
+func (p *Printer) ExprAssignShiftRight(n *ast.ExprAssignShiftRight) {
 	p.printNode(n.Var)
 	p.printToken(n.EqualTkn, []byte(">>="))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprBinaryBitwiseAnd(n *ast.ExprBinaryBitwiseAnd) {
+func (p *Printer) ExprBinaryBitwiseAnd(n *ast.ExprBinaryBitwiseAnd) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("&"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryBitwiseOr(n *ast.ExprBinaryBitwiseOr) {
+func (p *Printer) ExprBinaryBitwiseOr(n *ast.ExprBinaryBitwiseOr) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("|"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryBitwiseXor(n *ast.ExprBinaryBitwiseXor) {
+func (p *Printer) ExprBinaryBitwiseXor(n *ast.ExprBinaryBitwiseXor) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("^"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryBooleanAnd(n *ast.ExprBinaryBooleanAnd) {
+func (p *Printer) ExprBinaryBooleanAnd(n *ast.ExprBinaryBooleanAnd) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("&&"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryBooleanOr(n *ast.ExprBinaryBooleanOr) {
+func (p *Printer) ExprBinaryBooleanOr(n *ast.ExprBinaryBooleanOr) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("||"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryCoalesce(n *ast.ExprBinaryCoalesce) {
+func (p *Printer) ExprBinaryCoalesce(n *ast.ExprBinaryCoalesce) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("??"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryConcat(n *ast.ExprBinaryConcat) {
+func (p *Printer) ExprBinaryConcat(n *ast.ExprBinaryConcat) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("."))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryDiv(n *ast.ExprBinaryDiv) {
+func (p *Printer) ExprBinaryDiv(n *ast.ExprBinaryDiv) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("/"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryEqual(n *ast.ExprBinaryEqual) {
+func (p *Printer) ExprBinaryEqual(n *ast.ExprBinaryEqual) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("=="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryGreater(n *ast.ExprBinaryGreater) {
+func (p *Printer) ExprBinaryGreater(n *ast.ExprBinaryGreater) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte(">"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryGreaterOrEqual(n *ast.ExprBinaryGreaterOrEqual) {
+func (p *Printer) ExprBinaryGreaterOrEqual(n *ast.ExprBinaryGreaterOrEqual) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte(">="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryIdentical(n *ast.ExprBinaryIdentical) {
+func (p *Printer) ExprBinaryIdentical(n *ast.ExprBinaryIdentical) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("==="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryLogicalAnd(n *ast.ExprBinaryLogicalAnd) {
+func (p *Printer) ExprBinaryLogicalAnd(n *ast.ExprBinaryLogicalAnd) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("and"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryLogicalOr(n *ast.ExprBinaryLogicalOr) {
+func (p *Printer) ExprBinaryLogicalOr(n *ast.ExprBinaryLogicalOr) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("or"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryLogicalXor(n *ast.ExprBinaryLogicalXor) {
+func (p *Printer) ExprBinaryLogicalXor(n *ast.ExprBinaryLogicalXor) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("xor"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryMinus(n *ast.ExprBinaryMinus) {
+func (p *Printer) ExprBinaryMinus(n *ast.ExprBinaryMinus) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("-"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryMod(n *ast.ExprBinaryMod) {
+func (p *Printer) ExprBinaryMod(n *ast.ExprBinaryMod) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("%"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryMul(n *ast.ExprBinaryMul) {
+func (p *Printer) ExprBinaryMul(n *ast.ExprBinaryMul) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("*"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryNotEqual(n *ast.ExprBinaryNotEqual) {
+func (p *Printer) ExprBinaryNotEqual(n *ast.ExprBinaryNotEqual) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("!="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryNotIdentical(n *ast.ExprBinaryNotIdentical) {
+func (p *Printer) ExprBinaryNotIdentical(n *ast.ExprBinaryNotIdentical) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("!=="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryPlus(n *ast.ExprBinaryPlus) {
+func (p *Printer) ExprBinaryPlus(n *ast.ExprBinaryPlus) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("+"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryPow(n *ast.ExprBinaryPow) {
+func (p *Printer) ExprBinaryPow(n *ast.ExprBinaryPow) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("**"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryShiftLeft(n *ast.ExprBinaryShiftLeft) {
+func (p *Printer) ExprBinaryShiftLeft(n *ast.ExprBinaryShiftLeft) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("<<"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinaryShiftRight(n *ast.ExprBinaryShiftRight) {
+func (p *Printer) ExprBinaryShiftRight(n *ast.ExprBinaryShiftRight) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte(">>"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinarySmaller(n *ast.ExprBinarySmaller) {
+func (p *Printer) ExprBinarySmaller(n *ast.ExprBinarySmaller) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("<"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinarySmallerOrEqual(n *ast.ExprBinarySmallerOrEqual) {
+func (p *Printer) ExprBinarySmallerOrEqual(n *ast.ExprBinarySmallerOrEqual) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("<="))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprBinarySpaceship(n *ast.ExprBinarySpaceship) {
+func (p *Printer) ExprBinarySpaceship(n *ast.ExprBinarySpaceship) {
 	p.printNode(n.Left)
 	p.printToken(n.OpTkn, []byte("<=>"))
 	p.printNode(n.Right)
 }
 
-func (p *printer) ExprCastArray(n *ast.ExprCastArray) {
+func (p *Printer) ExprCastArray(n *ast.ExprCastArray) {
 	p.printToken(n.CastTkn, []byte("(array)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastBool(n *ast.ExprCastBool) {
+func (p *Printer) ExprCastBool(n *ast.ExprCastBool) {
 	p.printToken(n.CastTkn, []byte("(bool)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastDouble(n *ast.ExprCastDouble) {
+func (p *Printer) ExprCastDouble(n *ast.ExprCastDouble) {
 	p.printToken(n.CastTkn, []byte("(float)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastInt(n *ast.ExprCastInt) {
+func (p *Printer) ExprCastInt(n *ast.ExprCastInt) {
 	p.printToken(n.CastTkn, []byte("(int)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastObject(n *ast.ExprCastObject) {
+func (p *Printer) ExprCastObject(n *ast.ExprCastObject) {
 	p.printToken(n.CastTkn, []byte("(object)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastString(n *ast.ExprCastString) {
+func (p *Printer) ExprCastString(n *ast.ExprCastString) {
 	p.printToken(n.CastTkn, []byte("(string)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprCastUnset(n *ast.ExprCastUnset) {
+func (p *Printer) ExprCastUnset(n *ast.ExprCastUnset) {
 	p.printToken(n.CastTkn, []byte("(unset)"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ExprMatch(n *ast.ExprMatch) {
+func (p *Printer) ExprMatch(n *ast.ExprMatch) {
 	p.printToken(n.MatchTkn, []byte("match"))
 	p.printToken(n.OpenParenthesisTkn, []byte("("))
 	p.printNode(n.Expr)
@@ -1282,26 +1318,26 @@ func (p *printer) ExprMatch(n *ast.ExprMatch) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) ExprThrow(n *ast.ExprThrow) {
+func (p *Printer) ExprThrow(n *ast.ExprThrow) {
 	p.printToken(n.ThrowTkn, []byte("throw"))
 	p.printNode(n.Expr)
 }
 
-func (p *printer) ScalarDnumber(n *ast.ScalarDnumber) {
+func (p *Printer) ScalarDnumber(n *ast.ScalarDnumber) {
 	p.printToken(n.NumberTkn, n.Value)
 }
 
-func (p *printer) ScalarEncapsed(n *ast.ScalarEncapsed) {
+func (p *Printer) ScalarEncapsed(n *ast.ScalarEncapsed) {
 	p.printToken(n.OpenQuoteTkn, []byte("\""))
 	p.printList(n.Parts)
 	p.printToken(n.CloseQuoteTkn, []byte("\""))
 }
 
-func (p *printer) ScalarEncapsedStringPart(n *ast.ScalarEncapsedStringPart) {
+func (p *Printer) ScalarEncapsedStringPart(n *ast.ScalarEncapsedStringPart) {
 	p.printToken(n.EncapsedStrTkn, n.Value)
 }
 
-func (p *printer) ScalarEncapsedStringVar(n *ast.ScalarEncapsedStringVar) {
+func (p *Printer) ScalarEncapsedStringVar(n *ast.ScalarEncapsedStringVar) {
 	p.printToken(n.DollarOpenCurlyBracketTkn, []byte("${"))
 	p.printNode(n.Name)
 	p.printToken(n.OpenSquareBracketTkn, p.ifNode(n.Dim, []byte("[")))
@@ -1310,46 +1346,46 @@ func (p *printer) ScalarEncapsedStringVar(n *ast.ScalarEncapsedStringVar) {
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) ScalarEncapsedStringBrackets(n *ast.ScalarEncapsedStringBrackets) {
+func (p *Printer) ScalarEncapsedStringBrackets(n *ast.ScalarEncapsedStringBrackets) {
 	p.printToken(n.OpenCurlyBracketTkn, []byte("{"))
 	p.printNode(n.Var)
 	p.printToken(n.CloseCurlyBracketTkn, []byte("}"))
 }
 
-func (p *printer) ScalarHeredoc(n *ast.ScalarHeredoc) {
+func (p *Printer) ScalarHeredoc(n *ast.ScalarHeredoc) {
 	p.printToken(n.OpenHeredocTkn, []byte("<<<EOT\n"))
 	p.printList(n.Parts)
 	p.printToken(n.CloseHeredocTkn, []byte("EOT"))
 }
 
-func (p *printer) ScalarLnumber(n *ast.ScalarLnumber) {
+func (p *Printer) ScalarLnumber(n *ast.ScalarLnumber) {
 	p.printToken(n.NumberTkn, n.Value)
 }
 
-func (p *printer) ScalarMagicConstant(n *ast.ScalarMagicConstant) {
+func (p *Printer) ScalarMagicConstant(n *ast.ScalarMagicConstant) {
 	p.printToken(n.MagicConstTkn, n.Value)
 }
 
-func (p *printer) ScalarString(n *ast.ScalarString) {
+func (p *Printer) ScalarString(n *ast.ScalarString) {
 	p.printToken(n.MinusTkn, nil)
 	p.printToken(n.StringTkn, n.Value)
 }
 
-func (p *printer) NameName(n *ast.Name) {
+func (p *Printer) NameName(n *ast.Name) {
 	p.printSeparatedList(n.Parts, n.SeparatorTkns, []byte("\\"))
 }
 
-func (p *printer) NameFullyQualified(n *ast.NameFullyQualified) {
+func (p *Printer) NameFullyQualified(n *ast.NameFullyQualified) {
 	p.printToken(n.NsSeparatorTkn, []byte("\\"))
 	p.printSeparatedList(n.Parts, n.SeparatorTkns, []byte("\\"))
 }
 
-func (p *printer) NameRelative(n *ast.NameRelative) {
+func (p *Printer) NameRelative(n *ast.NameRelative) {
 	p.printToken(n.NsTkn, []byte("namespace"))
 	p.printToken(n.NsSeparatorTkn, []byte("\\"))
 	p.printSeparatedList(n.Parts, n.SeparatorTkns, []byte("\\"))
 }
 
-func (p *printer) NameNamePart(n *ast.NamePart) {
+func (p *Printer) NameNamePart(n *ast.NamePart) {
 	p.printToken(n.StringTkn, n.Value)
 }
